@@ -1,2 +1,16 @@
-couvertures/
+# images de couverture : seules celles listées ci-dessous sont publiées
+couvertures/*
+!couvertures/annees-70.webp
+!couvertures/aquarelle-eclats.webp
+!couvertures/aquarelle-lune.webp
+!couvertures/aquarelle-pinceaux.webp
+!couvertures/aquarelle-terre.webp
+!couvertures/confettis.webp
+!couvertures/diagonales.webp
+!couvertures/folk-lune.webp
+!couvertures/folk.webp
+!couvertures/foret.webp
+!couvertures/nuit-doree.webp
+!couvertures/pop-grilles.webp
+!couvertures/vagues-70.webp
 .DS_Store

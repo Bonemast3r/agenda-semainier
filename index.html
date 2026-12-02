@@ -391,6 +391,7 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
       <option value="collage">Collage joyeux</option><option value="memphis">Pop années 80</option><option value="sobre">Sobre (texte seul)</option>
       <option value="galets">Galets et herbes</option><option value="visage">Visage au trait</option><option value="primaires">Formes primaires</option><option value="fleurs70">Fleurs 70</option>
       <option value="affiche">Affiche moderne</option><option value="pinceau">Pinceau et lune</option><option value="papiers">Papiers déchirés</option>
+      <option value="aqua1">Aquarelle et lune</option><option value="aqua2">Aquarelle éclaboussée</option><option value="aqua3">Grands coups de pinceau</option><option value="aqua4">Aquarelle terre cuite</option><option value="confettis">Confettis 80</option><option value="popgrille">Pop et grilles</option><option value="vagues">Vagues 70</option><option value="diagonales">Diagonales Bauhaus</option>
       <option value="folklune">Lune et champignons</option><option value="folk">Folk fleuri</option><option value="nuit">Nuit dorée</option><option value="retro">Années 70</option><option value="foret">Forêt gravée</option>
       <option value="img2027">Ma couverture 2027 (image)</option><option value="perso">Ma propre image…</option></select>
     <div class="aide" id="avisCouv" role="status"></div>
@@ -701,11 +702,13 @@ const pageNotes = n => page(n,"",
 /* Couvertures : dessinées ici, ou images (fichiers du dossier couvertures/, ou image choisie) */
 let IMAGE_PERSO="";
 const IMAGES_ABSENTES=new Set();   // couvertures personnelles dont le fichier ne se charge pas ici
-const IMAGES={folklune:"couvertures/folk-lune.webp",img2027:"couvertures/2027-deuxieme-semestre.png",
+const IMAGES={aqua1:"couvertures/aquarelle-lune.webp",aqua2:"couvertures/aquarelle-eclats.webp",aqua3:"couvertures/aquarelle-pinceaux.webp",aqua4:"couvertures/aquarelle-terre.webp",confettis:"couvertures/confettis.webp",popgrille:"couvertures/pop-grilles.webp",vagues:"couvertures/vagues-70.webp",diagonales:"couvertures/diagonales.webp",
+  folklune:"couvertures/folk-lune.webp",img2027:"couvertures/2027-deuxieme-semestre.png",
   folk:"couvertures/folk.webp",nuit:"couvertures/nuit-doree.webp",retro:"couvertures/annees-70.webp",foret:"couvertures/foret.webp"};   // images complètes, titre et année compris
-const ANNEE_IMAGE={folklune:2027,img2027:2027,folk:2027,nuit:2027,retro:2027,foret:2027};
+const ANNEE_IMAGE={aqua1:2027,aqua2:2027,aqua3:2027,aqua4:2027,confettis:2027,popgrille:2027,vagues:2027,diagonales:2027,folklune:2027,img2027:2027,folk:2027,nuit:2027,retro:2027,foret:2027};
 const STYLES=[["Épuré",["galets","visage"]],["Artistique",["pinceau","papiers"]],["Botanique",["olivier","eucalyptus"]],["Géométrique",["affiche","primaires","bauhaus","cercles","geo3","geo2","grille","soleil"]],
-  ["Coloré",["fleurs70","collage","memphis"]],["Illustré (images)",["folklune","folk","nuit","retro","foret"]],["Sobre",["sobre"]],["Mes images",["img2027","perso"]]];
+  ["Coloré",["fleurs70","collage","memphis"]],["Aquarelle (images)",["aqua1","aqua2","aqua3","aqua4"]],["Pop et rétro (images)",["confettis","popgrille","vagues","diagonales"]],
+  ["Illustré (images)",["folklune","folk","nuit","retro","foret"]],["Sobre",["sobre"]],["Mes images",["img2027","perso"]]];
 
 function couverture(n){
   const [nom,m1,m2]=PERIODES[O.periode];
@@ -823,6 +826,7 @@ const POLICES={sans:"'Hanken Grotesk',system-ui,sans-serif",serif:"'Bodoni Moda'
 /* chaque couverture donne à tout l'agenda : couleur principale (foncée), accent, teinte de fond, police des grands textes.
    Les couleurs restent assez soutenues pour être lues sur papier. */
 const HABILLAGE={
+  aqua1:["#34455c","#a0553c","#ece6d8","cormorant"],aqua2:["#34455c","#8d5f14","#ede5d3","cormorant"],aqua3:["#2f4058","#8d5f14","#e6e4dc","cormorant"],aqua4:["#34455c","#9c4a33","#eee2d7","cormorant"],confettis:["#25306f","#b81f6e","#fff1c4","sans"],popgrille:["#1d3a8f","#b8392f","#fff0bd","sans"],vagues:["#5a2a18","#b0471c","#f5dfb4","fraunces"],diagonales:["#17496b","#ad3a24","#efe6c8","etroit"],
   affiche:["#22407a","#b5432a","#e9e4c9","etroit"],pinceau:["#34455c","#a0553c","#ece6d8","cormorant"],
   papiers:["#34455c","#9c4a33","#eee2d7","cormorant"],folklune:["#14234a","#a4472f","#f1e3c4","fraunces"],
   galets:["#3f5247","#a4543a","#f0ede2","cormorant"],visage:["#2f4a48","#8a6414","#f8f0da","cormorant"],
@@ -1197,7 +1201,8 @@ function couvAffiche(n){
 }
 
 /* ============ Rappels du thème : quelques pièces tirées de la couverture, dix arrangements ============ */
-const fondTheme=couv=>({galets:"#f9f7f1",visage:"#f7f6f0",primaires:"#f5f3ec",fleurs70:"#fbfaf3",affiche:"#f3f1e0",pinceau:"#f5f2e9",papiers:"#f5f0e7",
+const fondTheme=couv=>({aqua1:"#f5efe6",aqua2:"#f5efe6",aqua3:"#f3eee5",aqua4:"#f5efe6",confettis:"#ffffff",popgrille:"#ffffff",vagues:"#fbeac8",diagonales:"#f5f6ee",
+  galets:"#f9f7f1",visage:"#f7f6f0",primaires:"#f5f3ec",fleurs70:"#fbfaf3",affiche:"#f3f1e0",pinceau:"#f5f2e9",papiers:"#f5f0e7",
   bauhaus:"#f1eedb",cercles:"#f7f4e8",collage:"#f8f3e8",memphis:"#e8e6f1",soleil:"#fffaee",olivier:"#fcf8f4",eucalyptus:"#f8f9f7",
   folklune:"#f8f0dc",folk:"#fcf5e1",nuit:"#f8f2e2",retro:"#f9edd1",foret:"#f8f5ec",img2027:"#f8f9f2"})[IMAGES_ABSENTES.has(couv)?"geo3":couv]||"#fbfaf6";
 /* déclarations CSS du fond choisi (vide pour blanc et crème) : le grisé et les lignes sont recalculés d'après ce papier */
@@ -1238,7 +1243,7 @@ const PIECES={
   lune:c=>plein("M1 -5A5 5 0 1 0 5 3A4 4 0 0 1 1 -5Z",c),
   tache:c=>plein("M-4.6 -1L-3 -3.6L0 -3L2.6 -4L4.8 -1.4L3.8 1L4.6 3L1 4.2L-1.6 3.4L-4 4L-3.8 1.4Z",c),
   point:c=>`<circle r="1.8" fill="${c}"/>`};
-const CHARGEES=["fleurs70","collage","memphis","bauhaus","affiche","folklune","folk","nuit","retro","foret"];
+const CHARGEES=["confettis","popgrille","vagues","diagonales","fleurs70","collage","memphis","bauhaus","affiche","folklune","folk","nuit","retro","foret"];
 const botanique=["feuille","tige","ronde","point"], geometrie=["quart","disque","carre","triangle"];
 const MOTIFS={
   galets:[["galet","herbe","galet","point"],["#ca8161","#3b3a35","#a4ac98","#ca8161"]],
@@ -1261,6 +1266,7 @@ const MOTIFS={
   foret:[["triangle","feuille","tige","point"],["#3d5a4a","#a2441f","#24272e","#a2441f"]],
   geo:[geometrie,["var(--c1)","var(--c2)","var(--c1)","var(--c2)"]],
   sobre:[["point","disque","point","carre"],["var(--c2)","var(--c1)","var(--c1)","var(--c2)"]]};
+Object.assign(MOTIFS,{aqua1:MOTIFS.pinceau,aqua2:MOTIFS.papiers,aqua3:MOTIFS.pinceau,aqua4:MOTIFS.papiers,confettis:MOTIFS.memphis,popgrille:MOTIFS.memphis,vagues:MOTIFS.retro,diagonales:MOTIFS.bauhaus});
 /* arrangements dans une bande de 64 × 7 : [pièce, x, y, taille, angle] */
 const ARRANGEMENTS=[
   [[0,25,3.8,.6,0],[1,32,3.4,.7,0],[2,39,3.8,.55,15]],

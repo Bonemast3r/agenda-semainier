@@ -12,7 +12,7 @@ Un agenda à composer puis à imprimer ou enregistrer en PDF, en un seul fichier
 
 ## Ce qu'on peut régler
 
-- Couverture à choisir en vignettes, classées par style (épuré, artistique, botanique, géométrique, coloré, sobre) ou à partir de votre propre image : les couleurs et les polices de tout l'agenda s'accordent avec elle
+- Couverture à choisir en vignettes, classées par style (épuré, artistique, botanique, géométrique, coloré, aquarelle, pop et rétro, illustré, sobre) ou à partir de votre propre image : les couleurs et les polices de tout l'agenda s'accordent avec elle
 - Fond de page à la couleur du papier de la couverture (clair pour les couvertures bleu nuit), plus coloré, d'une couleur au choix, blanc ou crème ; rappels de ses motifs discrets, généreux ou absents
 - Page de semaine : lundi à jeudi à gauche, vendredi et notes à droite, heure par heure ; samedi et dimanche en petites cases, en colonnes ou absents
 - Années 2026 à 2040, par trimestre, semestre ou année complète
