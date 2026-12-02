@@ -393,6 +393,7 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
       <option value="fleurs">Bouquet d'automne</option><option value="sobre">Sobre (texte seul)</option>
       <option value="img2027">Ma couverture 2027 (image)</option><option value="img2026">Ma couverture 2026 (image)</option>
       <option value="perso">Ma propre image…</option></select></label>
+    <div class="aide" id="avisCouv" role="status"></div>
     <div id="zoneImage" class="champ" style="display:none"><span>Ton image</span><input type="file" id="fichier" accept="image/*">
       <select id="imgmode"><option value="pleine">Image pleine page</option><option value="titre">Sous le titre</option></select></div>
     <label class="champ"><span>Fond des pages</span><select id="papier">
@@ -718,6 +719,7 @@ function fleurs(annee){
 
 /* Couverture : 4 choix — bouquet dessiné, sobre (texte seul), ma couverture 2026, ou n'importe quelle image */
 let IMAGE_PERSO="";
+const IMAGES_ABSENTES=new Set();   // couvertures personnelles dont le fichier ne se charge pas ici
 const IMAGE_2026="couvertures/2026-second-semestre.jpg", IMAGE_2027="couvertures/2027-deuxieme-semestre.png";   // couverture déjà complète (titre compris)
 
 /* silhouette d'eucalyptus : une tige courbe, des feuilles rondes en alternance */
@@ -749,6 +751,7 @@ function couverture(n){
   const [nom,m1,m2]=PERIODES[O.periode];
   const titre=`<div><div class="coll">${txt(O.collection)}</div><h1>${txt(O.titre).toUpperCase()} ${O.annee}</h1><div class="per">${nom}</div></div>`;
   const dates=`<div class="dates">${MOIS[m1]} — ${MOIS[m2]}</div>`;
+  if(IMAGES_ABSENTES.has(O.couv)) return couvMarine(n);   // le choix reste mémorisé
   const imageFixe=O.couv==="img2026"||O.couv==="img2027";
   const src = O.couv==="img2027" ? IMAGE_2027 : O.couv==="img2026" ? IMAGE_2026 : O.couv==="perso" ? IMAGE_PERSO : "";
   if(imageFixe || O.couv==="perso"){
@@ -1050,6 +1053,7 @@ function rendre(){
   document.body.dataset.reliure=O.reliure?O.mode:"";
   el("zoneImage").style.display = O.couv==="perso" ? "" : "none";
   const p=construire().map((h,i)=>h.replace("<section ",`<section data-i="${i}" `)), N=p.length;
+  el("avisCouv").textContent=IMAGES_ABSENTES.has(O.couv)?"Cette image de couverture ne se charge pas ici : « Marine » est affichée à sa place. Votre choix est conservé.":"";
   majCalendriers();
   let feuilles="", doubles="";
   if(O.mode==="livret"){
@@ -1086,6 +1090,7 @@ function rendre(){
       :choix==="interieur"?" → Seul l'intérieur sortira : remettez le papier normal."
       :" Pour le carton : lancez d'abord « les couvertures seules », puis « l'intérieur seul ».";
   }
+  if(IMAGES_ABSENTES.has(O.couv)) el("aide").textContent+=" Attention : votre image de couverture ne se charge pas ici, c'est « Marine » qui sortira.";
   document.body.dataset.imprime=choix;
   const d=SECTIONS[REPERE.partie];
   const i=Math.min(N-1,d===undefined?REPERE.page:d+REPERE.decalage);
@@ -1177,7 +1182,7 @@ el("presFile").addEventListener("change",e=>{
 creerChoix();
 majPresets();
 // les deux couvertures personnelles ne sont proposées que si leurs fichiers sont là (ils ne sont pas partagés)
-[["img2027",IMAGE_2027],["img2026",IMAGE_2026]].forEach(([v,src])=>{ const i=new Image(); i.onerror=()=>{ el("couv").querySelector(`option[value="${v}"]`)?.remove(); rendre(); }; i.src=src; });
+[["img2027",IMAGE_2027],["img2026",IMAGE_2026]].forEach(([v,src])=>{ const i=new Image(); i.onerror=()=>{ IMAGES_ABSENTES.add(v); el("couv").querySelector(`option[value="${v}"]`).hidden=true; rendre(); }; i.src=src; });
 chargerVacances();
 [...IDS_LISTES,...IDS_COCHES].forEach(id=>el(id).addEventListener("change",()=>{ rendre(); cibler(id); }));
 IDS_TEXTES.forEach(id=>el(id).addEventListener("input",()=>{ rendre(); cibler(id); }));
