@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Agenda semainier 2027 à imprimer","url":"https://bonemast3r.github.io/agenda-semainier/","inLanguage":"fr","applicationCategory":"LifestyleApplication","operatingSystem":"Navigateur web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"screenshot":"https://bonemast3r.github.io/agenda-semainier/captures/semaine.png"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cormorant+Garamond:wght@500;600;700&family=Fraunces:opsz,wght@9..144,400..900&family=Hanken+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
 :root{
   /* identité « Marine » : bleu nuit + une seule couleur d'accent, papier crème */
@@ -28,9 +28,6 @@
   --serif:'Bodoni Moda','Bodoni 72','Didot',Georgia,serif;
   --sans:'Hanken Grotesk',system-ui,sans-serif;
 }
-:root[data-theme="sauge"]{--c1:#2f4a3d;--teinte:#eef2ec}
-:root[data-theme="terracotta"]{--c1:#9c4a38;--c2:#2f4a5c;--teinte:#f6ece7}
-:root[data-theme="prune"]{--c1:#5e3450;--c2:#4f7a6b;--teinte:#f3ecf1}
 *{box-sizing:border-box}
 body{margin:0;background:#e9e8e4;font-family:var(--sans);color:var(--encre);
   font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
@@ -71,7 +68,7 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 .feuille::before{content:attr(data-face);position:absolute;top:-8mm;left:0;font-size:4mm;color:var(--doux)}
 
 /* ---------- page A4 ---------- */
-.page{width:210mm;height:297mm;background:var(--papier);position:relative;overflow:hidden;
+.page{font-variant-numeric:lining-nums;width:210mm;height:297mm;background:var(--papier);position:relative;overflow:hidden;
   display:flex;flex-direction:column;padding:max(6mm,calc(var(--marge) - 4mm)) var(--marge) 11mm}
 .page.droite{padding-left:calc(var(--marge) + var(--gouttiere))}
 .page.gauche{padding-right:calc(var(--marge) + var(--gouttiere))}
@@ -208,30 +205,18 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 .couverture h1{margin:7mm 0 0;font-family:var(--serif);font-weight:500;font-size:21mm;letter-spacing:.3mm;line-height:1}
 .couverture .per{font-family:var(--serif);font-size:9mm;margin-top:3mm;color:var(--c2)}
 .fleurs{width:150mm;height:152mm}
-.fleurs svg{width:100%;height:100%;display:block}
 .fleurs img{width:100%;height:100%;object-fit:contain;display:block}
 .fleurs.vide-img{border:.4mm dashed var(--ligne);display:flex;align-items:center;justify-content:center;color:var(--doux);font-size:3.4mm;line-height:1.6}
-.page.couv-image,.page.couv-marine{padding:0 !important}
+.page.couv-image{padding:0 !important}
 .couv-image img{width:100%;height:100%;object-fit:cover;display:block}
 .couverture .dates{font-size:3.4mm;letter-spacing:1.3mm;text-transform:uppercase;font-weight:500}
-.couverture .pied,.couv-marine .pied,.couv-image .pied{display:none}
+.couverture .pied,.couv-image .pied{display:none}
 .couverture.sobre{padding-top:34mm;padding-bottom:30mm}
 .sobre .grand{font-family:var(--serif);font-size:62mm;line-height:1;color:var(--c1);letter-spacing:-.5mm}
 .sobre .filet{width:36mm;height:.8mm;background:var(--c2);margin:9mm auto 8mm}
 .dos{background:var(--c1);color:#fff;align-items:center;justify-content:center}
 .dos span{font-family:var(--serif);font-size:8mm}
 
-/* couverture « Marine » */
-.cm-haut{position:absolute;left:22mm;top:20mm;color:var(--c1)}
-.cm-haut .coll{font-family:var(--serif);font-size:3.5mm;letter-spacing:.9mm;text-transform:uppercase}
-.cm-haut h1{margin:5mm 0 0;font-family:var(--serif);font-weight:500;font-size:25mm;line-height:1;letter-spacing:.2mm}
-.cm-haut .per{margin-top:5mm;font-size:7.2mm;color:var(--encre)}
-.cm-trait{position:absolute;left:150mm;top:18mm;height:242mm;border-left:.35mm solid var(--c1)}
-.cm-annee{position:absolute;left:30mm;top:98mm;font-family:var(--serif);font-weight:600;font-size:84mm;line-height:.82;color:var(--c1);letter-spacing:-1mm}
-.cm-annee span{display:block}
-.cm-feuille{position:absolute;left:126mm;top:48mm;width:78mm;height:214mm}
-.cm-feuille svg{width:100%;height:100%;display:block}
-.cm-dates{position:absolute;left:0;right:0;bottom:19mm;text-align:center;font-family:var(--serif);font-size:4.6mm;letter-spacing:1.6mm;text-transform:uppercase;color:var(--c1)}
 
 /* ---------- vue du mois / pages de fin ---------- */
 .mois-tete{display:flex;align-items:baseline;gap:4mm;height:17mm;padding:0 .5mm}
@@ -308,7 +293,39 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 .cg-agenda{position:absolute;left:16mm;top:17mm;font-size:4.8mm;letter-spacing:2.4mm;text-transform:uppercase;color:var(--c1)}
 .cg-periode{position:absolute;left:16mm;top:26mm;font-size:3.4mm;letter-spacing:.6mm;color:var(--doux)}
 .cg-an{position:absolute;left:14.5mm;bottom:15mm;font-family:var(--serif);font-weight:500;font-size:50mm;line-height:1;color:var(--c1);letter-spacing:-.4mm}
-.page.couv-geo{padding:0 !important}.couv-geo .pied{display:none}
+.page.couv-geo,.page.couv-forme{padding:0 !important}.couv-geo .pied,.couv-forme .pied{display:none}
+/* couvertures « Lignes » et « Soleil levant » : dessinées en millimètres */
+.cg-forme text{text-transform:uppercase}
+.cg-forme .serif{font-family:var(--serif);font-weight:700}
+.cg-forme .gras{font-family:var(--sans);font-weight:800}
+.cg-forme .fin{font-family:var(--sans);font-weight:500}
+
+/* ---------- galerie des couvertures ---------- */
+#ouvrirGalerie{width:100%;padding:8px 10px;border:1px solid #cdc9c0;border-radius:6px;background:#fff;color:var(--encre);font:500 13px var(--sans);text-align:left;cursor:pointer}
+#ouvrirGalerie:hover{border-color:var(--c1)}
+#galerie{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0 max(24px,calc(50vw - 560px)) 48px;border:0;background:#fbfaf7;color:var(--encre)}
+.gal-tete{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:28px 0 18px;background:#fbfaf7;border-bottom:1px solid var(--ligne)}
+.gal-tete h2{margin:0;font:500 30px/1.15 var(--serif);color:var(--c1)}
+.gal-tete p{margin:6px 0 0;font:400 13px var(--sans);color:#6b7280}
+#fermerGalerie{flex:none;padding:10px 18px;border:1px solid var(--c1);border-radius:6px;background:var(--c1);color:#fff;font:600 13px var(--sans);cursor:pointer}
+#galerie h3{margin:30px 0 14px;font:600 11px var(--sans);letter-spacing:1.4px;text-transform:uppercase;color:var(--encre)}
+.vignettes{display:flex;flex-wrap:wrap;gap:22px 18px}
+.vig{position:relative;box-sizing:content-box;width:190px;padding:6px;border:2px solid transparent;border-radius:8px}
+.vig.choisie{border-color:var(--c1)}
+.vig .gal-page{position:relative;width:190px;height:269px;overflow:hidden;background:#fff;box-shadow:0 2px 12px rgba(16,28,46,.16);transition:transform .15s,box-shadow .15s}
+.vig:hover .gal-page{transform:translateY(-3px);box-shadow:0 8px 22px rgba(16,28,46,.22)}
+.vig .gal-page .page{position:absolute;left:0;top:0;transform:scale(.2394);transform-origin:0 0;box-shadow:none}
+.vig .gal-page .pied{display:none}
+.vig button{position:absolute;inset:0;z-index:2;width:100%;border:0;border-radius:6px;background:transparent;cursor:pointer}
+.vig button:focus-visible{outline:2px solid var(--c2)}
+.vig .nom{padding-top:10px;font:500 12.5px/1.3 var(--sans)}
+.vig .accord{display:flex;align-items:center;gap:5px;padding-top:6px;color:var(--c1)}
+.vig .accord i{width:13px;height:13px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.vig .accord b{margin-left:5px;font:600 15px/1 var(--serif)}
+@media (prefers-reduced-motion:reduce){.vig .gal-page{transition:none}}
+
+/* couvertures illustrées au trait : texte posé en millimètres */
+.cv-ligne{position:absolute;font-size:2.7mm;letter-spacing:.5mm;text-transform:uppercase;color:#4a4a46;line-height:1.6}
 
 /* ---------- impression ---------- */
 @media screen{#planches{display:none !important}}
@@ -317,6 +334,7 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
   body[data-planches] #scene{display:none}
   body{background:#fff}
   body{display:block}
+  #galerie{display:none !important}
   .reglages,.navvue{display:none}
   .scene{display:block;padding:0;gap:0;zoom:1 !important}
   .double{display:block;box-shadow:none}
@@ -329,6 +347,7 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
   .double .p-fin,.feuille.p-fin{break-after:auto !important}
 }
 </style>
+<style id="habillage"></style>
 <style id="format-page">@page{size:A4 portrait;margin:0}</style>
 </head>
 <body>
@@ -347,7 +366,27 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
     <div class="aide">Vos réglages se mémorisent déjà tout seuls dans ce navigateur. Le fichier sert à les garder ailleurs ou à les partager.</div>
   </details>
 
-  <details open><summary>1 · Mon agenda<small>Quelle année, quelle période, comment l'imprimer</small></summary>
+  <details open><summary>1 · Ma couverture<small>Elle donne les couleurs et les polices</small></summary>
+    <div class="champ"><span>Modèle</span><button type="button" id="ouvrirGalerie"></button></div>
+    <select id="couv" hidden><option value="geo3">Grand disque</option><option value="geo2">Disque en retrait</option>
+      <option value="grille">Lignes et bande de couleur</option><option value="soleil">Soleil levant</option><option value="bauhaus">Formes multicolores</option>
+      <option value="cercles">Cercles et colonne</option><option value="olivier">Branche d'olivier</option><option value="eucalyptus">Eucalyptus au trait</option>
+      <option value="collage">Collage joyeux</option><option value="memphis">Pop années 80</option><option value="sobre">Sobre (texte seul)</option>
+      <option value="folk">Folk fleuri</option><option value="nuit">Nuit dorée</option><option value="retro">Années 70</option><option value="foret">Forêt gravée</option>
+      <option value="img2027">Ma couverture 2027 (image)</option><option value="perso">Ma propre image…</option></select>
+    <div class="aide" id="avisCouv" role="status"></div>
+    <div id="zoneImage" class="champ" style="display:none"><span>Ton image</span><input type="file" id="fichier" accept="image/*">
+      <select id="imgmode"><option value="pleine">Image pleine page</option><option value="titre">Sous le titre</option></select></div>
+    <label class="champ"><span>Titre de l'agenda</span><input type="text" id="titre" value="Agenda" maxlength="24"></label>
+    <label class="champ"><span>Nom ou marque (couverture et dos)</span><input type="text" id="collection" value="Collection Chérie" maxlength="40" placeholder="Laisser vide pour ne rien afficher"></label>
+    <label class="champ"><span>Fond des pages</span><select id="papier">
+      <option value="blanc">Blanc (conseillé : choisir le papier)</option><option value="creme">Crème imprimé</option></select></label>
+    <label class="champ"><span>Couleurs</span><select id="theme">
+      <option value="auto">Assorties à la couverture</option><option value="marine">Marine</option><option value="sauge">Sauge</option>
+      <option value="terracotta">Terracotta</option><option value="prune">Prune</option></select></label>
+  </details>
+
+  <details open><summary>2 · Mon agenda<small>Quelle année, quelle période, comment l'imprimer</small></summary>
     <label class="champ"><span>Année</span><select id="annee"></select></label>
     <div class="aide" id="avisAnnee"></div>
     <label class="champ"><span>Période</span><select id="periode"></select></label>
@@ -360,7 +399,7 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
       <option value="tout">Tout l'agenda</option><option value="couv">1. Les couvertures seules (sur carton)</option><option value="interieur">2. L'intérieur seul (papier normal)</option></select></label>
   </details>
 
-  <details open><summary>2 · Calendriers et objectifs<small>Dans l'ordre du carnet, tout est facultatif</small></summary>
+  <details open><summary>3 · Calendriers et objectifs<small>Dans l'ordre du carnet, tout est facultatif</small></summary>
     <div class="aide">Pour chaque calendrier : des <b>colonnes</b> (une ligne par jour) ou des <b>grandes cases</b> (un mois par page).</div>
     <div class="groupe">Avant les semaines</div>
     <div class="cal"><span class="cal-t" id="lblCour"></span><span class="cal-s">Pour voir loin</span>
@@ -376,7 +415,7 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
       <select id="anneeSuiv" hidden><option value="aucune">Non</option><option value="mois6">6 mois par page</option><option value="mois3" selected>3 mois par page</option><option value="mois1">Grandes cases</option></select></div>
   </details>
 
-  <details><summary>3 · Dans chaque jour<small>Ce qui s'écrit sous la date</small></summary>
+  <details><summary>4 · Dans chaque jour<small>Ce qui s'écrit sous la date</small></summary>
     <label class="coche"><input type="checkbox" id="feries" checked><span>Jours fériés</span></label>
     <label class="coche"><input type="checkbox" id="vacances" checked><span>Vacances scolaires</span></label>
     <div class="aide" id="etatVac"></div>
@@ -384,23 +423,6 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
     <label class="coche"><input type="checkbox" id="semaine" checked><span>Numéro de semaine</span></label>
     <label class="coche"><input type="checkbox" id="fetes"><span>Fêtes<small>Saint-Valentin, fête des mères…</small></span></label>
     <label class="coche"><input type="checkbox" id="saints"><span>Saint du jour</span></label>
-  </details>
-
-  <details><summary>4 · Couverture et couleurs</summary>
-    <label class="champ"><span>Titre de l'agenda</span><input type="text" id="titre" value="Agenda" maxlength="24"></label>
-    <label class="champ"><span>Nom ou marque (couverture et dos)</span><input type="text" id="collection" value="Collection Chérie" maxlength="40" placeholder="Laisser vide pour ne rien afficher"></label>
-    <label class="champ"><span>Couverture</span><select id="couv"><option value="marine">Marine (feuillage)</option><option value="geo">Géométrique (arc)</option>
-      <option value="fleurs">Bouquet d'automne</option><option value="sobre">Sobre (texte seul)</option>
-      <option value="img2027">Ma couverture 2027 (image)</option><option value="img2026">Ma couverture 2026 (image)</option>
-      <option value="perso">Ma propre image…</option></select></label>
-    <div class="aide" id="avisCouv" role="status"></div>
-    <div id="zoneImage" class="champ" style="display:none"><span>Ton image</span><input type="file" id="fichier" accept="image/*">
-      <select id="imgmode"><option value="pleine">Image pleine page</option><option value="titre">Sous le titre</option></select></div>
-    <label class="champ"><span>Fond des pages</span><select id="papier">
-      <option value="blanc">Blanc (conseillé : choisir le papier)</option><option value="creme">Crème imprimé</option></select></label>
-    <label class="champ"><span>Couleurs</span><select id="theme">
-      <option value="marine">Marine</option><option value="sauge">Sauge</option>
-      <option value="terracotta">Terracotta</option><option value="prune">Prune</option></select></label>
   </details>
 
   <details><summary>5 · Page de semaine<small>Heures, week-end, notes</small></summary>
@@ -443,6 +465,10 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
   <div><span id="msg" role="status"></span><button id="prec" aria-label="Double page précédente">‹</button><span id="ou"></span><button id="suiv" aria-label="Double page suivante">›</button><button id="tout">Voir tout l'agenda</button></div>
 </nav>
 <main class="scene" id="scene"></main>
+<dialog id="galerie" aria-labelledby="galTitre">
+  <div class="gal-tete"><div><h2 id="galTitre">Choisissez votre couverture</h2><p>Les couleurs et les polices de tout l'agenda s'accordent avec elle.</p></div><button type="button" id="fermerGalerie">Fermer</button></div>
+  <div id="galContenu"></div>
+</dialog>
 <div class="scene" id="planches"></div>
 </div>
 
@@ -648,125 +674,42 @@ const pageNotes = n => page(n,"",
   `<div class="entete"><span class="sem">Notes</span></div><div class="jours" style="grid-template-columns:1fr"><div class="notes" style="grid-column:1">
    <div class="points f-${O.fond}" style="margin-top:0"></div></div></div>`);
 
-/* ---- Illustration de couverture : chiffres de l'année cachés dans un bouquet d'automne, dessiné en SVG ---- */
-function aleatoire(graine){ return ()=>{ graine|=0; graine=graine+0x6D2B79F5|0; let t=Math.imul(graine^graine>>>15,1|graine);
-  t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
-
-function fleurs(annee){
-  const R=aleatoire(annee*7+3), entre=(a,b)=>a+(b-a)*R();
-  const rot=(x,y,a)=>`transform="translate(${x} ${y}) rotate(${a})"`;
-  const VERTS=["#4f7d5a","#5f8f62","#6b9a63","#3f6b50"];
-  const choix=t=>t[Math.floor(R()*t.length)];
-
-  const feuille=(x,y,a,l,w,c)=>`<g ${rot(x,y,a)}><path d="M0 0C${l*.25} ${-w} ${l*.75} ${-w} ${l} 0C${l*.75} ${w} ${l*.25} ${w} 0 0Z" fill="${c}"/>
-    <path d="M0 0L${l*.92} 0" stroke="#fff" stroke-opacity=".35" stroke-width=".3" fill="none"/></g>`;
-  const eucalyptus=(x,y,a,long,n)=>{
-    let s=`<g ${rot(x,y,a)}><path d="M0 0Q${long*.5} ${entre(-4,4)} ${long} 0" stroke="#7d9470" stroke-width=".5" fill="none"/>`;
-    for(let i=1;i<=n;i++){ const r=entre(2.5,4.4)*(1-.3*i/n);
-      s+=`<circle cx="${long*i/(n+1)}" cy="${(i%2?-1:1)*r*.85}" r="${r}" fill="${i%3?"#8fb39f":"#a9c8b4"}"/>`; }
-    return s+"</g>";
-  };
-  const erable=(x,y,a,s,c)=>{ const pts=[]; for(let i=0;i<20;i++){ const ang=i*Math.PI/10-Math.PI/2, r=i%2?.42:(i%4===0?1:.8); pts.push(`${(Math.cos(ang)*r*s).toFixed(1)},${(Math.sin(ang)*r*s).toFixed(1)}`); }
-    return `<g ${rot(x,y,a)}><polygon points="${pts.join(" ")}" fill="${c}" stroke="#a24d1f" stroke-opacity=".35" stroke-width=".3"/><path d="M0 ${s*.1}L0 ${s*1.25}" stroke="#a24d1f" stroke-width=".5"/></g>`; };
-  const chene=(x,y,a,s,c)=>{ let g=`<g ${rot(x,y,a)}><path d="M0 0L${s*2.4} 0" stroke="#8a5a2b" stroke-width=".5"/>`;
-    for(let i=0;i<5;i++){ const cx=s*(.4+i*.42), r=s*(.5-.04*Math.abs(i-2)); g+=`<circle cx="${cx}" cy="${-r*.65}" r="${r*.75}" fill="${c}"/><circle cx="${cx}" cy="${r*.65}" r="${r*.75}" fill="${c}"/>`; }
-    return g+`<circle cx="${s*1.2}" cy="0" r="${s*.6}" fill="${c}"/></g>`; };
-  const baies=(x,y,a)=>{ let s=`<g ${rot(x,y,a)}>`;
-    for(let k=0;k<4;k++){ const ang=-30+k*20, l=entre(7,10); s+=`<path d="M0 0L${l} ${(ang/60)*l*.5}" stroke="#8a5a3c" stroke-width=".35" fill="none"/>`;
-      for(let j=0;j<4;j++) s+=`<circle cx="${l+Math.cos(j*1.7)*1.6}" cy="${(ang/60)*l*.5+Math.sin(j*1.7)*1.6}" r="1.35" fill="#b3342f"/><circle cx="${l+Math.cos(j*1.7)*1.6-.4}" cy="${(ang/60)*l*.5+Math.sin(j*1.7)*1.6-.4}" r=".35" fill="#fff" fill-opacity=".5"/>`; }
-    return s+"</g>"; };
-
-  const petales=(n,L,c,decal,larg)=>{ let s=""; for(let i=0;i<n;i++)
-    s+=`<path d="M0 0C${L*.3} ${-L*larg} ${L*.78} ${-L*larg*.7} ${L} 0C${L*.78} ${L*larg*.7} ${L*.3} ${L*larg} 0 0Z" ${rot(0,0,i*360/n+decal)} fill="${c}" stroke="#7a1f1a" stroke-opacity=".22" stroke-width=".25"/>`; return s; };
-  const dahlia=(x,y,r,c1,c2,c3)=>`<g transform="translate(${x} ${y})">${petales(15,r,c1,0,.26)}${petales(12,r*.8,c2,10,.27)}${petales(10,r*.58,c3,5,.3)}${petales(7,r*.36,c2,20,.34)}
-    <circle r="${r*.1}" fill="#f2b632"/></g>`;
-  const pivoine=(x,y,r,c1,c2)=>{ let s=`<g transform="translate(${x} ${y}) rotate(${entre(0,360)})">`;
-    const anneau=(n,rr,e,c,dec)=>{ for(let i=0;i<n;i++) s+=`<ellipse cx="${rr}" cy="0" rx="${e}" ry="${e*.85}" ${rot(0,0,i*360/n+dec)} fill="${c}" stroke="#7a1f4a" stroke-opacity=".28" stroke-width=".3"/>`; };
-    anneau(8,r*.58,r*.46,c1,0); anneau(7,r*.4,r*.4,c1,20); anneau(6,r*.24,r*.3,c2,10); anneau(5,r*.1,r*.2,c2,40);
-    for(let i=0;i<9;i++) s+=`<circle cx="${Math.cos(i)*r*.1}" cy="${Math.sin(i)*r*.1}" r=".55" fill="#f2c84b"/>`; return s+"</g>"; };
-  const chrysantheme=(x,y,r,c1,c2)=>{ let s=`<g transform="translate(${x} ${y})">`;
-    [[30,r,c1,0,.075],[26,r*.8,c2,6,.085],[20,r*.58,c1,9,.1],[14,r*.36,c2,3,.12]].forEach(([n,L,c,d,w])=>{
-      for(let i=0;i<n;i++) s+=`<ellipse cx="${L*.52}" cy="0" rx="${L*.48}" ry="${L*w}" ${rot(0,0,i*360/n+d)} fill="${c}" stroke="#a8620a" stroke-opacity=".2" stroke-width=".2"/>`; });
-    return s+`<circle r="${r*.08}" fill="#c8741a"/></g>`; };
-
-  const corail=["#f08a68","#e2664b","#cf4a3a"], orange=["#f6a76a","#ea7a3c","#d95a2a"];
-  const rose=["#ec8fae","#c9487f"], magenta=["#cf5b8f","#8f2560"], clair=["#f3b4bd","#e0808f"];
-  const jaune=["#f5cf55","#dca024"], dore=["#ecb53a","#c9801a"];
-
-  const fleursListe=[
-    ["d",75,76,19,corail],["d",20,36,15,orange],["p",118,12,13,rose],["p",130,72,13,magenta],["p",20,118,14,clair],
-    ["c",124,120,13,jaune],["c",36,76,11,dore],["d",136,38,8,corail],["c",66,6,10,jaune],["p",98,146,12,rose],
-    ["c",46,148,10,dore],["d",6,90,8,orange],["p",44,8,9,clair]
-  ];
-  let fond="", haut="";
-  [[8,60,200,34,6],[132,8,115,30,6],[142,60,-20,32,6],[6,100,170,30,6],[20,146,-70,34,6],[140,146,-110,32,6],
-   [60,3,-10,32,6],[90,146,-100,30,6],[4,38,-95,26,5],[146,112,60,26,5]]
-    .forEach(([x,y,a,l,n])=>fond+=eucalyptus(x,y,a,l,n));
-  [[137,16,18,10,"#e58a2d"],[14,14,-20,9,"#d9622b"],[10,140,30,9,"#e0a22e"],[142,138,-30,10,"#d9622b"],[84,5,10,8,"#e0a22e"]]
-    .forEach(([x,y,a,s,c])=>fond+=erable(x,y,a,s,c));
-  [[8,76,0,5,"#b7791f"],[138,62,160,5,"#c9892a"],[40,146,-20,5,"#b7791f"]].forEach(([x,y,a,s,c])=>fond+=chene(x,y,a,s,c));
-  fleursListe.forEach(([,x,y,r])=>{ for(let k=0;k<3;k++) fond+=feuille(x,y,entre(0,360),r*entre(1.3,1.9),r*.38,choix(VERTS)); });
-  fleursListe.forEach(([t,x,y,r,c])=>{ haut+= t==="d"?dahlia(x,y,r,...c): t==="p"?pivoine(x,y,r,...c): chrysantheme(x,y,r,...c); });
-  [[58,60,40],[92,112,200],[30,100,150],[104,24,-60],[110,96,100],[64,128,60]].forEach(([x,y,a])=>haut+=baies(x,y,a));
-
-  const [haut2,bas2]=[String(annee).slice(0,2),String(annee).slice(2)];
-  const chiffre=(t,y)=>`<text x="75" y="${y}" text-anchor="middle" font-family="Bodoni Moda,Didot,Georgia,serif" style="font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1" font-weight="900" font-size="94" letter-spacing="-2" fill="var(--c1)" stroke="var(--c1)" stroke-width="2.4" stroke-linejoin="round">${t}</text>`;
-  return `<svg viewBox="0 0 150 152" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs><filter id="aq" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4"/>
-      <feDisplacementMap in="SourceGraphic" scale="1.1"/><feDropShadow dx=".3" dy=".4" stdDeviation=".45" flood-color="#3a2a20" flood-opacity=".22"/></filter></defs>
-    <g filter="url(#aq)">${fond}</g>${chiffre(haut2,72)}${chiffre(bas2,145)}<g filter="url(#aq)">${haut}</g></svg>`;
-}
-
-/* Couverture : 4 choix — bouquet dessiné, sobre (texte seul), ma couverture 2026, ou n'importe quelle image */
+/* Couvertures : dessinées ici, ou images (fichiers du dossier couvertures/, ou image choisie) */
 let IMAGE_PERSO="";
 const IMAGES_ABSENTES=new Set();   // couvertures personnelles dont le fichier ne se charge pas ici
-const IMAGE_2026="couvertures/2026-second-semestre.jpg", IMAGE_2027="couvertures/2027-deuxieme-semestre.png";   // couverture déjà complète (titre compris)
-
-/* silhouette d'eucalyptus : une tige courbe, des feuilles rondes en alternance */
-function feuillage(){
-  const P=[[32,206],[24,150],[46,80],[38,8]];
-  const pt=t=>{const u=1-t; return [0,1].map(k=>u*u*u*P[0][k]+3*u*u*t*P[1][k]+3*u*t*t*P[2][k]+t*t*t*P[3][k]);};
-  const dv=t=>{const u=1-t; return [0,1].map(k=>3*u*u*(P[1][k]-P[0][k])+6*u*t*(P[2][k]-P[1][k])+3*t*t*(P[3][k]-P[2][k]));};
-  const feuille=(x,y,ang,l)=>{ const w=l*.46;
-    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})"><path d="M0 0C${l*.12} ${-w} ${l*.8} ${-w*1.05} ${l} 0C${l*.8} ${w*1.05} ${l*.12} ${w} 0 0Z"/><path d="M${l*.06} 0L${l*.82} 0" stroke="var(--papier)" stroke-width=".55" fill="none" opacity=".9"/></g>`; };
-  let g=`<path d="M${P[0]}C${P[1]} ${P[2]} ${P[3]}" fill="none" stroke="var(--c1)" stroke-width="1.5" stroke-linecap="round"/>`;
-  for(let i=0;i<12;i++){ const t=.17+i*.068, [x,y]=pt(t), [dx,dy]=dv(t), a=Math.atan2(dy,dx)*180/Math.PI;
-    g+=feuille(x,y,a+(i%2?1:-1)*(48-10*t),19*(1-.45*t)+4); }
-  const [tx,ty]=pt(1), [ex,ey]=dv(1); g+=feuille(tx,ty,Math.atan2(ey,ex)*180/Math.PI,9);
-  const [bx,by]=pt(.22);
-  g+=`<path d="M${bx} ${by}C${bx-8} ${by+14} ${bx-12} ${by+30} ${bx-14} ${by+44}" fill="none" stroke="var(--c1)" stroke-width="1"/>`+feuille(bx-14,by+44,100,10)+feuille(bx-9,by+22,-155,8);
-  return `<svg viewBox="0 0 76 208" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="var(--c1)">${g}</g></svg>`;
-}
-function couvMarine(n){
-  const [nom,m1,m2]=PERIODES[O.periode], a=String(O.annee);
-  return page(n,"couv-marine",
-    `<div class="cm-haut"><div class="coll">${txt(O.collection)}</div><h1>${txt(O.titre).toUpperCase()}</h1><div class="per">${nom}</div></div>
-     <div class="cm-trait"></div>
-     <div class="cm-annee"><span>${a.slice(0,2)}</span><span>${a.slice(2)}</span></div>
-     <div class="cm-feuille">${feuillage()}</div>
-     <div class="cm-dates">${MOIS[m1]} — ${MOIS[m2]}</div>`);
-}
+const IMAGES={img2027:"couvertures/2027-deuxieme-semestre.png",
+  folk:"couvertures/folk.webp",nuit:"couvertures/nuit-doree.webp",retro:"couvertures/annees-70.webp",foret:"couvertures/foret.webp"};   // images complètes, titre et année compris
+const ANNEE_IMAGE={img2027:2027,folk:2027,nuit:2027,retro:2027,foret:2027};
+const STYLES=[["Botanique",["olivier","eucalyptus"]],["Géométrique",["bauhaus","cercles","geo3","geo2","grille","soleil"]],
+  ["Coloré",["collage","memphis"]],["Illustré (images)",["folk","nuit","retro","foret"]],["Sobre",["sobre"]],["Mes images",["img2027","perso"]]];
 
 function couverture(n){
   const [nom,m1,m2]=PERIODES[O.periode];
-  const titre=`<div><div class="coll">${txt(O.collection)}</div><h1>${txt(O.titre).toUpperCase()} ${O.annee}</h1><div class="per">${nom}</div></div>`;
+  const titre=`<div><div class="coll">${txt(O.collection)}</div><h1 style="font-size:${Math.min(21,230/(O.titre.length+5)).toFixed(1)}mm">${txt(O.titre).toUpperCase()} ${O.annee}</h1><div class="per">${nom}</div></div>`;
   const dates=`<div class="dates">${MOIS[m1]} — ${MOIS[m2]}</div>`;
-  if(IMAGES_ABSENTES.has(O.couv)) return couvMarine(n);   // le choix reste mémorisé
-  const imageFixe=O.couv==="img2026"||O.couv==="img2027";
-  const src = O.couv==="img2027" ? IMAGE_2027 : O.couv==="img2026" ? IMAGE_2026 : O.couv==="perso" ? IMAGE_PERSO : "";
+  if(IMAGES_ABSENTES.has(O.couv)) return couvGeo(n,"geo3");   // le choix reste mémorisé
+  const imageFixe=O.couv in IMAGES;
+  const src = imageFixe ? IMAGES[O.couv] : O.couv==="perso" ? IMAGE_PERSO : "";
   if(imageFixe || O.couv==="perso"){
     if(!src) return page(n,"couverture",`${titre}<div class="fleurs vide-img">Choisis une image<br>avec le bouton « Parcourir »</div>${dates}`);
     if(imageFixe || O.imgmode==="pleine") return page(n,"couv-image",`<img src="${src}" alt="">`);
     return page(n,"couverture",`${titre}<div class="fleurs"><img src="${src}" alt=""></div>${dates}`);
   }
-  if(O.couv==="marine") return couvMarine(n);
-  if(O.couv==="geo") return couvGeo(n);
+  if(O.couv.startsWith("geo")) return couvGeo(n,O.couv);
+  if(O.couv==="grille") return couvGrille(n);
+  if(O.couv==="soleil") return couvSoleil(n);
+  if(O.couv==="bauhaus") return couvBauhaus(n);
+  if(O.couv==="olivier") return couvOlivier(n);
+  if(O.couv==="eucalyptus") return couvEucalyptus(n);
+  if(O.couv==="collage") return couvCollage(n);
+  if(O.couv==="memphis") return couvMemphis(n);
+  if(O.couv==="cercles") return couvCercles(n);
   if(O.couv==="sobre")
     return page(n,"couverture sobre",
       `<div class="coll">${txt(O.collection)}</div>
-       <div><div class="grand">${O.annee}</div><div class="filet"></div><div class="per">Agenda · ${nom}</div></div>
+       <div><div class="grand">${O.annee}</div><div class="filet"></div><div class="per">${txt(O.titre)} · ${nom}</div></div>
        ${dates}`);
-  return page(n,"couverture",`${titre}<div class="fleurs">${fleurs(O.annee)}</div>${dates}`);
+  return couvGeo(n,"geo3");
 }
 const dosCouv = n => page(n,"dos",`<span>${txt(O.collection)}</span>`);
 
@@ -825,16 +768,243 @@ function pageAnnee(n,moitie,y){
   return pageMois3(n,Array.from({length:6},(_,i)=>[y,moitie*6+i]));
 }
 
-/* couverture « Géométrique » : un quart d'anneau, un filet, l'année en grand */
-function couvGeo(n){
+/* couvertures « Géométrique » : un quart de disque, un filet, l'année en grand */
+function couvGeo(n,forme){
   const [nom,m1,m2]=PERIODES[O.periode];
   return page(n,"couv-geo",
     `<svg class="cg-forme" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-       <path d="M105 0V34A70.5 70.5 0 0 1 175.5 104.5H210A104.5 104.5 0 0 0 105 0Z" fill="var(--c1)"/>
-       <line x1="16" y1="104.5" x2="175.5" y2="104.5" stroke="var(--c1)" stroke-width=".3"/></svg>
-     <div class="cg-agenda">${txt(O.titre)}</div>
+       ${forme==="geo2"
+         ? `<path d="M110 18.5H193.5V113A83.5 94.5 0 0 1 110 18.5Z" fill="var(--c1)"/>
+            <line x1="17" y1="32" x2="100" y2="32" stroke="var(--c1)" stroke-width=".35"/>`
+         : `<path d="M105 0H210V114.5A105 114.5 0 0 1 105 0Z" fill="var(--c1)"/>
+            <line x1="17" y1="32.5" x2="109" y2="32.5" stroke="var(--c1)" stroke-width=".35"/>`}</svg>
+     <svg class="cg-forme" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg">${titreSVG({x:16,y:21,l:86,t:4.8,poids:500,ecart:2.4,couleur:"var(--c1)"})}</svg>
      <div class="cg-periode">${nom} · ${MOIS[m1]} — ${MOIS[m2]}</div>
-     <div class="cg-an">${O.annee}</div>`);
+     <div class="cg-an">${O.annee}</div>
+     <div class="coll cv-ligne" style="right:16mm;bottom:19mm;width:68mm;text-align:right">${txt(O.collection)}</div>`);
+}
+
+/* titre ajusté à la place disponible : on écarte les lettres (sans excès) ou on réduit le corps, jamais de déformation */
+const mesure=document.createElement("canvas").getContext("2d");
+const POLICES={sans:"'Hanken Grotesk',system-ui,sans-serif",serif:"'Bodoni Moda','Didot',Georgia,serif",
+  cormorant:"'Cormorant Garamond',Georgia,serif",fraunces:"'Fraunces',Georgia,serif"};
+/* chaque couverture donne à tout l'agenda : couleur principale (foncée), accent, teinte de fond, police des grands textes.
+   Les couleurs restent assez soutenues pour être lues sur papier. */
+const HABILLAGE={
+  geo3:["#16283f","#a9523d","#edf0f4","serif"],geo2:["#16283f","#a9523d","#edf0f4","serif"],grille:["#1f2a37","#a94f3a","#f2eeea","serif"],
+  soleil:["#1846a8","#8f6200","#fdf3d9","sans"],bauhaus:["#1d3f6e","#b8432a","#f4efdc","sans"],cercles:["#1546ad","#8f6200","#fdf3d9","sans"],
+  olivier:["#3f5f58","#94654f","#f1eae3","cormorant"],eucalyptus:["#3d5a66","#94654f","#f1eae3","cormorant"],
+  collage:["#1f2f47","#b3440f","#f8efe2","fraunces"],memphis:["#1f1a42","#b3306a","#eeebf8","sans"],sobre:["#16283f","#a9523d","#edf0f4","serif"],
+  folk:["#2c4a38","#a4432a","#f8efdf","fraunces"],nuit:["#141c33","#846320","#f4efe0","cormorant"],
+  retro:["#3b2316","#b0471c","#f8eeda","fraunces"],foret:["#24272e","#a2441f","#f2eee2","fraunces"],
+  img2027:["#16283f","#a9523d","#edf0f4","serif"],perso:["#16283f","#a9523d","#edf0f4","serif"]};
+const COULEURS={marine:["#16283f","#b5604a","#edf0f4"],sauge:["#2f4a3d","#b5604a","#eef2ec"],
+  terracotta:["#9c4a38","#2f4a5c","#f6ece7"],prune:["#5e3450","#4f7a6b","#f3ecf1"]};
+function habillage(couv,theme){
+  const [a1,a2,at,police]=HABILLAGE[IMAGES_ABSENTES.has(couv)?"geo3":couv];
+  const [c1,c2,teinte]=COULEURS[theme]||[a1,a2,at];
+  return `--c1:${c1};--c2:${c2};--teinte:${teinte};--serif:${POLICES[police]};--zA:var(--c1);--zB:color-mix(in srgb,var(--c1) 55%,#fff);--zC:color-mix(in srgb,var(--c1) 25%,#fff)`;
+}
+function titreSVG({x,y,l,t,couleur,poids=500,famille="sans",ecart=t*.6,ancre="start"}){
+  const mot=O.titre.toUpperCase(), nb=Math.max(1,[...mot].length-1);
+  mesure.font=`${poids} 100px ${POLICES[famille]}`;
+  let large=mesure.measureText(mot).width*t/100, corps=t;
+  if(large>l){ corps=t*l/large*.97; large=l*.97; }
+  const esp=Math.max(0,Math.min(ecart,(l-large)/nb)), total=large+esp*nb;
+  const gauche=ancre==="end"?x+l-total:ancre==="middle"?x+(l-total)/2:x;
+  return `<text class="cg-titre" x="${gauche}" y="${y}" font-family="${POLICES[famille].replace(/"/g,"'")}" font-weight="${poids}" font-size="${corps}" letter-spacing="${esp}" fill="${couleur}">${txt(mot)}</text>`;
+}
+const periodeCouv=()=>{ const [nom,m1,m2]=PERIODES[O.periode]; return `${nom} · ${MOIS[m1]} — ${MOIS[m2]}`; };
+const anneeSVG=(x,y,t,l,couleur,famille,poids,extra="")=>
+  `<text x="${x}" y="${y}" font-family="${POLICES[famille]}" font-weight="${poids}" font-size="${t}" fill="${couleur}" textLength="${l}" lengthAdjust="spacingAndGlyphs" ${extra}>${O.annee}</text>`;
+/* page de couverture dessinée : un SVG plein format, puis les petites lignes de texte */
+const formeSVG=(n,dessin,textes,boite="0 0 210 297")=>page(n,"couv-forme",
+  `<svg class="cg-forme" viewBox="${boite}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">${dessin}</svg>${textes}`);
+const legendeCouv=(style,sep="<br>")=>`<div class="cv-ligne" style="${style}">${periodeCouv()}${O.collection?`${sep}<span class="coll">${txt(O.collection)}</span>`:""}</div>`;
+
+function couvGrille(n){
+  return formeSVG(n,
+    `<path d="M0 148.5H105M0 223H196M0 278.5H105M34.5 148.5V297M61.5 148.5V297M105 148.5V297" stroke="var(--doux)" stroke-width=".2" fill="none"/>
+     <rect x="34.5" y="148.5" width="27" height="130" fill="var(--c2)"/>
+     <line x1="14" y1="240.5" x2="196" y2="240.5" stroke="var(--encre)" stroke-width=".55"/>
+     ${titreSVG({x:107,y:236,l:89,t:13,couleur:"var(--c2)",ancre:"end",ecart:7})}
+     ${anneeSVG(106,278.5,47,90,"var(--encre)","serif",700)}`,
+    legendeCouv("left:17mm;top:17mm"));
+}
+function couvSoleil(n){
+  return formeSVG(n,
+    `<path d="M78.5 77A57 57 0 0 1 192.5 77Z" fill="#f4b728"/>
+     <rect x="78.5" y="82.5" width="114" height="10.3" fill="#1846a8"/>
+     ${titreSVG({x:18,y:227,l:93,t:15,couleur:"#1846a8",poids:800,ecart:7})}
+     ${anneeSVG(17.5,277,62,94,"#1846a8","sans",800)}`,
+    legendeCouv("left:17mm;top:17mm"));
+}
+
+/* ---- les dessins suivants sont tracés sur une grille de 864 × 1216 ---- */
+const GRILLE="0 0 864 1216";
+const fond=c=>`<rect width="864" height="1216" fill="${c}"/>`;
+
+/* feuille : de sa base à sa pointe, avec une tache de couleur décalée sous le trait */
+function feuilleTrait(x1,y1,x2,y2,w,couleur,ronde){
+  const L=Math.hypot(x2-x1,y2-y1), a=Math.atan2(y2-y1,x2-x1)*180/Math.PI;
+  const d=ronde
+    ? `M0 0C${L*.08} ${-w*.75} ${L*.85} ${-w*.85} ${L} ${-w*.12}Q${L*.9} 0 ${L} ${w*.12}C${L*.85} ${w*.85} ${L*.08} ${w*.75} 0 0Z`
+    : `M0 0C${L*.12} ${-w*.8} ${L*.62} ${-w*.72} ${L} 0C${L*.8} ${w*.55} ${L*.28} ${w*.85} 0 0Z`;
+  return `<g transform="translate(${x1} ${y1}) rotate(${a.toFixed(1)})">
+    <path d="${d}" fill="${couleur}" opacity=".88" transform="translate(-5 7) scale(1.07)"/>
+    <path d="${d}M0 0Q${L*.4} ${-w*.1} ${L*.72} 0" fill="none" stroke="#33332f" stroke-width="2.2" stroke-linecap="round"/></g>`;
+}
+function branche(n,{cadre,tiges,feuilles,ronde,titre}){
+  const sauge="#c9d8c4", bleu="#b4c9d1", menthe="#c4e4d6", t=[sauge,bleu,menthe];
+  return formeSVG(n,
+    `<rect x="${cadre[0]}" y="${cadre[1]}" width="${cadre[2]}" height="${cadre[3]}" fill="#eaddd1"/>
+     <path d="${tiges}" fill="none" stroke="#33332f" stroke-width="2.4" stroke-linecap="round"/>
+     ${feuilles.map(([x1,y1,x2,y2,w,c])=>feuilleTrait(x1,y1,x2,y2,w,t[c],ronde)).join("")}
+     ${titreSVG({x:titre[0],y:titre[1],l:228,t:34,couleur:"#33332f",poids:400,ecart:15})}
+     ${anneeSVG(titre[0]-3,titre[1]+105,122,222,"#33332f","cormorant",500)}`,
+    legendeCouv("left:0;right:0;bottom:6mm;text-align:center"," · "),GRILLE);
+}
+const couvOlivier=n=>branche(n,{cadre:[179,219,508,801],titre:[214,880],
+  tiges:"M557 1079C530 1010 500 900 500 800C505 720 520 640 535 560C550 480 590 380 648 262M505 700C495 620 470 575 414 537M501 800C520 730 570 680 634 632M567 690Q585 682 598 684M580 668V652M556 497V462M605 365L640 335M578 445L605 428M588 378L587 362M448 578L440 575M444 555V535M618 318L620 294",
+  feuilles:[[646,262,724,150,58,2],[620,294,594,186,55,0],[587,362,520,278,56,0],[640,335,742,286,56,1],[556,462,494,370,58,1],[605,428,712,398,54,2],
+    [414,537,308,478,62,0],[444,535,463,423,62,2],[440,575,361,639,52,2],[580,652,588,542,55,0],[634,632,738,564,62,2],[598,684,714,710,56,1]]});
+const couvEucalyptus=n=>branche(n,{cadre:[156,187,553,865],ronde:true,titre:[198,897],
+  tiges:"M555 1105C600 1010 615 920 615 830C615 700 590 590 520 470C470 370 380 300 240 245L150 225M585 600C560 520 500 440 432 447M550 535Q515 498 472 495M613 740Q600 695 560 682M618 710C645 640 670 590 690 528M647 645Q662 590 652 566M632 690Q645 645 665 636M514 460Q500 420 487 335M500 440Q510 400 508 372M455 362Q420 340 372 342M355 295Q310 270 268 297M342 285L343 258M262 250Q245 215 232 208M215 240L188 240",
+  feuilles:[[150,225,92,196,44,0],[188,240,128,256,40,0],[232,208,200,130,58,0],[343,258,340,172,62,1],[268,297,200,306,52,0],[487,335,472,240,72,2],[508,372,562,324,54,2],
+    [372,342,296,358,62,1],[432,447,352,424,62,2],[472,495,402,516,52,0],[690,528,724,428,74,1],[652,566,608,484,64,1],[665,636,736,608,66,1],[560,682,474,624,72,0]]});
+
+/* bandes en diagonale, rognées par un cadre */
+const bandes=(x,y,w,h,liste)=>`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${liste.map(([c1,c2,c])=>`<path d="M${c1} 0H${c2}L${c2-h} ${h}H${c1-h}Z" fill="${c}"/>`).join("")}</svg>`;
+function couvBauhaus(n){
+  const B="#1d3f6e",J="#e3bd58",R="#cf4f32",V="#22414b",K="#262725";
+  let points="";
+  for(let y=800;y<=1170;y+=17) for(let x=300+((y-800)/17%2)*8.5;x<=826;x+=17){
+    if(Math.hypot(x-635,y-981)<190 && !(x>635&&y>981) && x+y<1617+180) points+=`<circle cx="${x}" cy="${y}" r="3.4"/>`;
+    else if(x>300&&x<450&&y>1040&&x+y>1470) points+=`<circle cx="${x}" cy="${y}" r="3.4"/>`;
+  }
+  let carres="";
+  for(let y=797;y<970;y+=13) for(let x=636;x<760;x+=13) if(x+y<1685) carres+=`<rect x="${x}" y="${y}" width="9" height="9"/>`;
+  return formeSVG(n,
+    `${fond("#f1eedb")}
+     <path d="M231 41A192 191.5 0 0 0 231 424Z" fill="${B}"/><path d="M231 41C342 41 433 126 433 232H231Z" fill="${J}"/>
+     <path d="M433 232C433 126 524 41 635 41V232Z" fill="${R}"/><path d="M445 232L635 41V232Z" fill="${V}"/>
+     <path d="M635 41H826V232H635Z" fill="${R}"/><path d="M826 41V232H635Z" fill="${J}"/><path d="M731 41H826L731 136Z" fill="${K}"/><path d="M673 168H730V232H673Z" fill="${K}"/>
+     <path d="M635 232H731A96 96 0 0 1 635 328Z" fill="${J}"/>
+     <path d="M231 232H635L443 424C326 424 231 338 231 232Z" fill="${R}"/><path d="M635 232V328L539 424H443Z" fill="${J}"/>
+     <path d="M250 424L313 361V424Z" fill="${V}"/><path d="M39 424L102 368V424Z" fill="${R}"/>
+     ${bandes(39,424,163,186,[[0,48,R],[48,92,J],[92,136,V],[136,186,R]])}
+     ${bandes(231,424,205,92,[[0,34,R],[34,68,K],[68,102,R],[102,136,K],[136,170,R],[170,206,K]])}
+     <path d="M39 790L150 679L178 707L95 790Z" fill="${K}"/><path d="M95 790L178 707L231 707V742L183 790Z" fill="${J}"/><circle cx="241" cy="618" r="133" fill="${V}"/>
+     <path d="M39 790H231V981H39Z" fill="${R}"/>${bandes(39,790,192,191,[[55,88,V],[100,135,J],[150,195,K]])}
+     <path d="M231 790A192 191 0 0 1 423 981H231Z" fill="${B}"/><path d="M423 981A192 192 0 0 1 231 1173V981Z" fill="${K}"/>
+     <path d="M231 1173A192 192 0 0 1 39 981H231Z" fill="${V}"/><path d="M108 981H143V1160Q124 1150 108 1136Z" fill="${J}"/>
+     <path d="M108 981V915C115 850 165 808 231 790V862C180 870 143 920 143 981Z" fill="${K}"/>
+     <path d="M231 861A123 120 0 0 1 354 981H231Z" fill="${K}"/><path d="M354 981A123 123 0 0 1 231 1104V981Z" fill="${B}"/><path d="M231 1104C163 1104 143 1050 143 981H231Z" fill="${K}"/>
+     <g fill="${V}">${points}${carres}</g>
+     <path d="M826 792V981H637Z" fill="${B}"/><path d="M635 981V1173C590 1173 548 1156 522 1128Z" fill="${R}"/>
+     <path d="M635 981H826V1173H635Z" fill="${B}"/><path d="M635 1173C635 1067 720 981 826 981C826 1087 741 1173 635 1173Z" fill="${K}"/><path d="M826 981V1173H635C741 1173 826 1087 826 981Z" fill="${J}"/>
+     <path d="M232 190C245 100 330 41 432 41V112M635 41C740 41 825 126 825 232C825 355 740 450 635 457M108 975V420C108 322 160 245 228 224M578 424H634V232H826M432 232L300 365M432 477L320 590M426 767L305 890M362 650C362 760 450 860 560 862M396 692L358 740" fill="none" stroke="${V}" stroke-width="1.6"/>
+     ${titreSVG({x:437,y:601,l:388,t:118,couleur:K,poids:800,ecart:3,ancre:"middle"})}
+     <text x="433" y="742" font-family="${POLICES.sans}" font-weight="800" font-size="160" fill="#0c0c0b" textLength="392" lengthAdjust="spacingAndGlyphs">${String(O.annee).slice(0,2)}<tspan fill="${R}">${String(O.annee)[2]}</tspan>${String(O.annee)[3]}</text>`,
+    legendeCouv("left:107mm;top:184.5mm;width:94mm;font-size:2.2mm;letter-spacing:.3mm;line-height:1.5"),GRILLE);
+}
+
+/* collage joyeux : formes découpées */
+function fronde(x,y,angle,L,c){
+  let f=`<path d="M0 0Q${L*.5} ${L*.04} ${L*.93} 0" stroke="${c}" stroke-width="${L*.045}" fill="none" stroke-linecap="round"/>`;
+  const folle=(px,a,l)=>`<path transform="translate(${px} 0) rotate(${a})" d="M0 0C${l*.2} ${-l*.2} ${l*.75} ${-l*.18} ${l} 0C${l*.75} ${l*.18} ${l*.2} ${l*.2} 0 0Z" fill="${c}"/>`;
+  [[.2,.46],[.4,.44],[.6,.36],[.76,.26]].forEach(([p,l])=>{ f+=folle(L*p,-46,L*l)+folle(L*p,46,L*l); });
+  return `<g transform="translate(${x} ${y}) rotate(${angle})">${f}${folle(L*.85,0,L*.25)}</g>`;
+}
+function couvCollage(n){
+  const O1="#cc4e12",J="#d6961c",B="#2a55a0",V="#2c6e4d",S="#486b55",N="#1f2f47",P="#eb9a88";
+  const points=(x,y,w,h,c)=>{ let p=""; for(let j=0;j<h;j+=17) for(let i=(j/17%2)*8;i<w;i+=17) p+=`<circle cx="${x+i}" cy="${y+j}" r="3.6"/>`; return `<g fill="${c}">${p}</g>`; };
+  const etoile=(x,y,r,c)=>`<path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="${c}"/>`;
+  const lune=(x,y,r,c)=>`<path d="M${x} ${y-r}A${r} ${r} 0 1 0 ${x+r} ${y+r*.2}A${r*.82} ${r*.82} 0 0 1 ${x} ${y-r}Z" fill="${c}"/>`;
+  const fleur=(x,y,r,c)=>[0,60,120,180,240,300].map(a=>`<ellipse cx="${x}" cy="${y-r*.6}" rx="${r*.3}" ry="${r*.62}" fill="${c}" transform="rotate(${a} ${x} ${y})"/>`).join("")+`<circle cx="${x}" cy="${y}" r="${r*.3}" fill="${O1}"/>`;
+  const an=String(O.annee);
+  return formeSVG(n,
+    `${fond("#f8f3e8")}
+     <path d="M0 0H235C235 120 130 200 0 185Z" fill="${J}"/><path d="M700 0H800C760 90 840 130 864 220V260C750 230 690 120 700 0Z" fill="${P}"/>
+     <path d="M415 340C425 100 755 90 765 345Z" fill="${J}"/>${points(430,355,200,140,J)}${points(500,10,150,100,J)}${points(752,335,112,220,N)}
+     <path d="M218 745V400C218 175 635 175 635 400V740H560V405C560 290 303 290 303 405V745Z" fill="${O1}"/><path d="M425 742Q455 660 558 645V742Z" fill="${J}"/>
+     ${fronde(405,742,-92,325,B)}${fronde(-15,35,33,330,B)}${fronde(385,40,205,150,S)}${fronde(880,175,198,235,S)}
+     ${fronde(790,690,215,255,V)}${fronde(-30,790,-40,245,V)}${fronde(95,1235,-93,260,V)}${fronde(815,1235,-100,300,B)}
+     <path d="M864 250L780 262L864 335Z" fill="${N}"/>${fleur(45,385,95,P)}
+     <path d="M0 515C50 470 90 560 140 520S200 480 218 495M0 562C50 517 90 607 140 567S200 527 218 542" stroke="${N}" stroke-width="17" fill="none"/>
+     <path d="M0 778H160M0 802H150M0 826H135M0 850H100" stroke="${P}" stroke-width="11"/>
+     <path d="M864 790C790 810 745 870 735 945C790 945 830 955 864 975Z" fill="${J}"/><path d="M864 845C820 860 790 900 780 945L864 960Z" fill="${O1}"/>
+     <path d="M0 910C90 930 110 1010 75 1080C150 1110 230 1100 260 1216H0Z" fill="${P}"/>
+     <path d="M325 1216C340 1085 640 1085 655 1216H590C575 1150 405 1150 390 1216Z" fill="${O1}"/>
+     ${points(715,640,149,150,N)}${points(270,1090,110,60,J)}
+     ${etoile(340,142,22,N)}${etoile(375,335,18,N)}${etoile(182,436,17,N)}${etoile(147,322,13,N)}${etoile(128,875,17,N)}${etoile(732,715,12,O1)}${etoile(733,822,13,N)}${etoile(415,1105,10,J)}
+     ${lune(185,365,26,J)}${lune(690,718,25,N)}${lune(605,1100,17,N)}
+     <rect x="150" y="765" width="565" height="320" rx="30" fill="#f8f3e8"/>
+     ${titreSVG({x:170,y:862,l:525,t:122,couleur:N,poids:900,famille:"fraunces",ecart:4,ancre:"middle"})}
+     <text x="165" y="1062" font-family="${POLICES.fraunces}" font-weight="900" font-size="228" fill="${N}" textLength="520" lengthAdjust="spacingAndGlyphs">${an.slice(0,2)}<tspan fill="${O1}">${an.slice(2)}</tspan></text>`,
+    `<div style="position:absolute;left:0;right:0;bottom:4mm;display:flex;justify-content:center">${legendeCouv("position:static;background:#f8f3e8;padding:.6mm 3mm;border-radius:3mm;white-space:nowrap;font-size:2.3mm;letter-spacing:.35mm"," · ")}</div>`,GRILLE);
+}
+
+function couvCercles(n){
+  const J="#f7b829", B="#1546ad", fondC="#f7f4e8";
+  return formeSVG(n,
+    `<rect x="0" y="-34" width="896" height="1267" fill="${fondC}"/>
+     <circle cx="640" cy="254" r="175" fill="${J}"/><rect x="455" y="302" width="132" height="150" fill="${fondC}"/>
+     <circle cx="456" cy="463" r="132" fill="${J}"/><rect x="587" y="242" width="90" height="358" fill="${B}"/>
+     <path d="M697 600V472C766 472 821 530 821 600Z" fill="${B}"/>
+     ${titreSVG({x:78,y:962,l:334,t:72,couleur:B,poids:800,ecart:5})}
+     <text x="74" y="1140" font-family="${POLICES.sans}" font-weight="800" font-size="200" fill="${B}" stroke="${B}" stroke-width="5" textLength="526" lengthAdjust="spacingAndGlyphs">${O.annee}</text>`,
+    legendeCouv("left:17mm;top:17mm"),"0 -34 896 1267");
+}
+
+/* pop années 80 : chaque forme est fermée, cernée de bleu nuit et doublée d'une ombre */
+function couvMemphis(n){
+  const N="#1f1a42", R="#fb7da6", M="#5fdcae", V="#a888d8", J="#f8e36a", F="#e8e6f1";
+  const forme=(d,c)=>`<path d="${d}" fill="${N}" stroke="${N}" stroke-width="6" stroke-linejoin="round" transform="translate(7 8)"/><path d="${d}" fill="${c}" stroke="${N}" stroke-width="6" stroke-linejoin="round"/>`;
+  const ruban=(d,c,e=26)=>{ const t=(coul,l,dx=0)=>`<path d="${d}" fill="none" stroke="${coul}" stroke-width="${l}" stroke-linecap="round" stroke-linejoin="round" transform="translate(${dx} ${dx})"/>`; return t(N,e+11,7)+t(N,e+11)+t(c,e); };
+  const gelule=(x,y,a,L,w,c1,c2)=>`<g transform="translate(${x} ${y}) rotate(${a})">${forme(`M${-L/2+w/2} ${-w/2}H${L/2-w/2}A${w/2} ${w/2} 0 0 1 ${L/2-w/2} ${w/2}H${-L/2+w/2}A${w/2} ${w/2} 0 0 1 ${-L/2+w/2} ${-w/2}Z`,c1)}<path d="M0 ${-w/2}H${L/2-w/2}A${w/2} ${w/2} 0 0 1 ${L/2-w/2} ${w/2}H0Z" fill="${c2}" stroke="${N}" stroke-width="6"/><path d="M${-L/2+w*.45} ${-w*.22}H${-w*.15}" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>`;
+  const arche=(x,y,r,ep,a,c,dedans)=>{ const q=r-ep; return `<g transform="translate(${x} ${y}) rotate(${a})">${forme(`M${-r} 0A${r} ${r} 0 0 1 ${r} 0H${q}A${q} ${q} 0 0 0 ${-q} 0Z`,c)}<path d="M${-(r-ep/2)} -3A${r-ep/2} ${r-ep/2} 0 0 1 ${r-ep/2} -3" fill="none" stroke="${dedans}" stroke-width="${ep*.34}" stroke-dasharray="${dedans==="#fff"?"4 9":"none"}"/></g>`; };
+  const damier=(x,y,w,h,a)=>{ let c=""; for(let j=0;j*24<h;j++) for(let i=0;i*24<w;i++) if((i+j)%2===0) c+=`<rect x="${i*24}" y="${j*24}" width="24" height="24"/>`; return `<g transform="translate(${x} ${y}) rotate(${a})"><svg width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="#fff"/><g fill="${N}">${c}</g></svg><rect width="${w}" height="${h}" fill="none" stroke="${N}" stroke-width="5"/></g>`; };
+  const pois=(x,y,w,h,pas,r,c)=>{ let p=""; for(let j=0;j*pas<h;j++) for(let i=0;i*pas<w;i++) p+=`<circle cx="${x+i*pas+(j%2)*pas/2}" cy="${y+j*pas}" r="${r}"/>`; return `<g fill="${c}">${p}</g>`; };
+  let grille=""; for(let x=24;x<864;x+=48) grille+=`M${x} 0V1216`; for(let y=28;y<1216;y+=48) grille+=`M0 ${y}H864`;
+  const confettis=[[362,186,55,N],[408,188,-60,J],[466,222,30,N],[508,262,-35,M],[532,213,15,V],[404,277,-75,J],[436,305,70,R],[457,335,-40,V],[505,336,0,V],[545,290,20,N],[568,322,-55,V],[622,333,35,R],[428,360,5,J],[450,385,-60,J],[420,440,-25,M],[392,470,-45,J],[470,482,20,R],[468,525,-60,N],[525,290,80,M],[730,474,-25,R],[795,470,-35,N],[835,445,65,"#4b4fa8"],[800,790,20,N],[828,796,35,R],[772,842,-55,J],[800,858,-30,M],[760,872,75,N],[832,852,-20,N],[52,832,50,V],[28,860,-20,R],[96,852,40,J],[385,1060,-35,N],[405,1040,60,N],[420,1093,-30,M],[655,1130,35,N],[300,955,0,"none"]]
+    .map(([x,y,a,c])=>`<rect x="-17" y="-5" width="34" height="10" rx="5" fill="${c}" transform="translate(${x} ${y}) rotate(${a})"/>`).join("");
+  const an=[...String(O.annee)], teintes=[R,V,M,J];
+  const chiffres=an.map((c,i)=>{ const x=181+i*128+(i>1?4:0), t=(plein,dx)=>`<text x="${x+dx}" y="${922+dx}" font-family="${POLICES.sans}" font-weight="800" font-size="218" textLength="120" lengthAdjust="spacingAndGlyphs" fill="${plein}" stroke="${N}" stroke-width="14" stroke-linejoin="round" paint-order="stroke">${c}</text>`; return t(N,11)+t(teintes[i],0); }).join("");
+  return formeSVG(n,
+    `${fond(F)}<path d="${grille}" stroke="#fff" stroke-width="3" fill="none"/>
+     ${forme("M0 137A81 81 0 0 1 0 297Z",M)}${pois(14,163,60,115,40,10,"#e8e6f1")}
+     ${ruban("M70 80C115 55 135 125 128 140S150 190 190 175S250 205 250 240",R)}
+     <g transform="translate(265 75) rotate(-22)">${forme("M-30 -80H32V80H-30Z",M)}<path d="M-30 -80H32L-30 -22Z" fill="${V}" stroke="${N}" stroke-width="5"/><path d="M-22 70L24 24M-22 40L8 10M-2 76L24 50" stroke="#fff" stroke-width="7"/></g>
+     ${gelule(442,87,-62,112,45,J,V)}${forme("M537 100L580 143L518 158Z",M)}${gelule(618,60,-24,58,25,V,V)}
+     ${ruban("M662 100C690 130 705 75 735 90S785 100 808 60",J,18)}${forme("M745 145L810 124L818 150L753 171Z",J)}
+     ${pois(655,155,200,150,52,16,R)}${pois(680,195,150,110,56,22,M)}
+     ${ruban("M590 178L608 220L630 190L650 238L668 215L702 244",M,17)}${ruban("M728 322C750 290 765 360 800 325S790 262 852 262",V,25)}
+     ${forme("M368 232L380 312L300 290Z",R)}${gelule(335,266,-45,90,38,J,M)}
+     ${ruban("M45 400L90 405L78 345L130 360L122 305L180 295",M,19)}${ruban("M675 372L712 370L700 395L730 392L722 422",V,13)}${gelule(822,382,-75,45,20,M,M)}
+     ${arche(258,485,92,50,-14,V,M)}${arche(562,463,93,54,12,V,J)}
+     ${gelule(318,520,25,50,32,J,J)}${ruban("M133 570C140 540 165 540 183 552",M,20)}${gelule(227,547,-50,40,20,M,M)}
+     ${damier(-30,505,72,96,-42)}<g transform="translate(95 515) rotate(-42)">${forme("M-48 -16H48V16H-48Z",M)}</g>
+     ${pois(8,585,110,150,42,13,R)}<circle cx="137" cy="628" r="15" fill="${R}" stroke="${N}" stroke-width="4"/>
+     ${gelule(62,757,-45,115,52,M,R)}
+     ${ruban("M590 523L612 548L637 515L660 548L686 515L710 548L735 515L752 545L775 518",J,17)}
+     ${arche(828,545,92,50,188,"#fff",M)}
+     <g transform="translate(795 725)">${forme("M-26 -37L40 0L-26 38Z",V)}<path d="M-26 -37L40 0L-4 0Z" fill="${J}"/><path d="M-26 38L40 0L-4 0Z" fill="${M}"/></g>
+     ${forme("M62 868L115 905L57 932Z",M)}
+     ${ruban("M-10 965L25 945L45 978",R,18)}${ruban("M-10 1035L22 995L55 1030L85 1012L125 1045",M,24)}
+     ${ruban("M195 1052C235 1020 285 1015 276 1048",J,18)}
+     ${forme("M165 1070L228 1045C245 1090 235 1140 190 1160L135 1140Z","#fff")}${pois(168,1080,55,70,13,3,N)}
+     ${gelule(132,1085,-52,150,68,J,V)}${forme("M62 1155L112 1175L72 1195Z",V)}
+     ${ruban("M240 1222C262 1180 270 1215 292 1180S300 1135 335 1132",M,24)}${forme("M318 1112L356 1108L350 1148Z",M)}
+     ${damier(585,995,170,68,-4)}<g transform="translate(790 975)">${arche(0,20,82,40,-30,R,R)}</g>${damier(752,1005,105,55,-24)}
+     ${forme("M590 1075L722 1035L735 1118L597 1128Z",V)}${forme("M722 1035L802 1138L720 1157Z",J)}${pois(730,1085,40,65,14,3.4,"#fff")}
+     ${forme("M525 1180L590 1108C615 1130 635 1180 640 1222H540Z",M)}${pois(550,1150,70,75,17,3.5,J)}${gelule(508,1152,-24,180,58,V,V)}
+     ${gelule(362,1070,40,28,20,R,R)}${gelule(483,1038,-35,62,18,R,R)}
+     ${confettis}
+     <g transform="translate(12 7)" opacity=".9">${titreSVG({x:175,y:722,l:515,t:116,couleur:M,poids:800,ecart:4,ancre:"middle"})}</g>
+     ${titreSVG({x:175,y:722,l:515,t:116,couleur:N,poids:800,ecart:4,ancre:"middle"})}
+     ${chiffres}`,
+    `<div style="position:absolute;left:0;right:0;top:233mm;display:flex;justify-content:center">${legendeCouv("position:static;background:#fff;color:#1f1a42;padding:.5mm 3mm;border-radius:3mm;white-space:nowrap;font-size:2.3mm;letter-spacing:.35mm"," · ")}</div>`,GRILLE);
 }
 
 /* trois mois côte à côte, une ligne par jour : pour écrire une réunion, surligner… */
@@ -990,8 +1160,8 @@ function majCalendriers(){
 }
 
 /* quelle partie montrer quand on touche un réglage, et quoi y surligner */
-const VERS={annee:["couv",".couverture, .couv-marine, .couv-geo"],periode:["couv",".couverture, .couv-marine, .couv-geo"],
-  couv:["couv"],imgmode:["couv"],theme:[null],papier:[null],titre:["couv","h1, .cg-agenda"],collection:["couv",".coll"],
+const VERS={annee:["couv",".couverture, .couv-geo, .couv-forme"],periode:["couv",".couverture, .couv-geo, .couv-forme"],
+  couv:["couv"],imgmode:["couv"],theme:[null],papier:[null],titre:["couv","h1, .cg-titre"],collection:["couv",".coll"],
   mode:["couv"],carton:["couv"],imprime:["couv"],gouttiere:["semaine"],marge:["semaine"],
   debut:["mois"],anneeCour:["annee"],objectifs:["objectifs"],fin:["finMois"],anneeSuiv:["finAnnee"],
   h1:["semaine",".hcol"],h2:["semaine",".hcol"],dens:["semaine",".hcol"],demi:["semaine",".h.demi"],pause:["semaine",".h.midi"],p1:["semaine",".h.midi"],p2:["semaine",".h.midi"],
@@ -1048,12 +1218,14 @@ function rendre(){
   try{ localStorage.setItem("agenda-options-v2",JSON.stringify(O)); }catch(e){}
   document.documentElement.style.setProperty("--gouttiere",O.gouttiere);
   document.documentElement.style.setProperty("--marge",O.marge);
-  document.documentElement.dataset.theme=O.theme;
+  el("habillage").textContent=`.scene{${habillage(O.couv,O.theme)}}`;
   document.documentElement.style.setProperty("--papier",O.papier==="creme"?"#fdfcf8":"#fff");
   document.body.dataset.reliure=O.reliure?O.mode:"";
   el("zoneImage").style.display = O.couv==="perso" ? "" : "none";
   const p=construire().map((h,i)=>h.replace("<section ",`<section data-i="${i}" `)), N=p.length;
-  el("avisCouv").textContent=IMAGES_ABSENTES.has(O.couv)?"Cette image de couverture ne se charge pas ici : « Marine » est affichée à sa place. Votre choix est conservé.":"";
+  el("ouvrirGalerie").textContent=`${el("couv").selectedOptions[0].textContent} — changer…`;
+  el("avisCouv").textContent=IMAGES_ABSENTES.has(O.couv)?"Cette image de couverture ne se charge pas ici : « Grand disque » est affichée à sa place. Votre choix est conservé."
+    :O.couv in IMAGES?"Cette image contient déjà son texte : titre, nom et période n'y sont pas ajoutés."+(ANNEE_IMAGE[O.couv]!==O.annee?` Elle affiche « ${ANNEE_IMAGE[O.couv]} », pas ${O.annee}.`:""):"";
   majCalendriers();
   let feuilles="", doubles="";
   if(O.mode==="livret"){
@@ -1090,7 +1262,7 @@ function rendre(){
       :choix==="interieur"?" → Seul l'intérieur sortira : remettez le papier normal."
       :" Pour le carton : lancez d'abord « les couvertures seules », puis « l'intérieur seul ».";
   }
-  if(IMAGES_ABSENTES.has(O.couv)) el("aide").textContent+=" Attention : votre image de couverture ne se charge pas ici, c'est « Marine » qui sortira.";
+  if(IMAGES_ABSENTES.has(O.couv)) el("aide").textContent+=" Attention : votre image de couverture ne se charge pas ici, c'est « Grand disque » qui sortira.";
   document.body.dataset.imprime=choix;
   const d=SECTIONS[REPERE.partie];
   const i=Math.min(N-1,d===undefined?REPERE.page:d+REPERE.decalage);
@@ -1128,15 +1300,21 @@ for(let h=11;h<=13;h++) el("p1").add(new Option(h+" h",h,false,h===12));
 for(let h=13;h<=15;h++) el("p2").add(new Option(h+" h",h,false,h===13));
 function appliquer(s){   // ne reprend que les valeurs encore valides : un réglage disparu est ignoré
   if(!s) return;
+  const remplacees={marine:"geo3",geo:"geo3",fleurs:"olivier",img2026:"geo3"};   // couvertures retirées
+  if(remplacees[s.couv]) s={...s,couv:remplacees[s.couv]};
   IDS_LISTES.forEach(id=>{ if(s[id]!=null && [...el(id).options].some(o=>o.value===String(s[id]))) el(id).value=s[id]; });
   IDS_COCHES.forEach(id=>{ if(typeof s[id]==="boolean") el(id).checked=s[id]; });
   IDS_TEXTES.forEach(id=>{ if(typeof s[id]==="string") el(id).value=s[id]; });
 }
+let PREMIERE_VISITE=false;
 try{
   const s=JSON.parse(localStorage.getItem("agenda-options-v2")||"null");
+  PREMIERE_VISITE=!s;
+  if(s&&s.theme==="marine"&&!localStorage.getItem("agenda-maj-habillage")) s.theme="auto";   // « Marine » était la valeur d'office
   if(s&&s.onglets==="non"&&!localStorage.getItem("agenda-maj-reperes")) s.onglets="marge";   // une seule fois : un « Aucun » choisi ensuite est gardé
   appliquer(s);
   localStorage.setItem("agenda-maj-reperes","1");
+  localStorage.setItem("agenda-maj-habillage","1");
 }catch(e){}
 
 /* réglages nommés */
@@ -1181,8 +1359,32 @@ el("presFile").addEventListener("change",e=>{
 });
 creerChoix();
 majPresets();
-// les deux couvertures personnelles ne sont proposées que si leurs fichiers sont là (ils ne sont pas partagés)
-[["img2027",IMAGE_2027],["img2026",IMAGE_2026]].forEach(([v,src])=>{ const i=new Image(); i.onerror=()=>{ IMAGES_ABSENTES.add(v); el("couv").querySelector(`option[value="${v}"]`).hidden=true; rendre(); }; i.src=src; });
+// les couvertures en images ne sont proposées que si leurs fichiers sont là (ils ne sont pas tous partagés)
+Object.entries(IMAGES).forEach(([v,src])=>{ const i=new Image(); i.onerror=()=>{ IMAGES_ABSENTES.add(v); rendre(); if(el("galerie").open) remplirGalerie(); }; i.src=src; });
+function remplirGalerie(){
+  const choisi=O.couv, vise=document.activeElement?.dataset?.couv;   // le redessin ne doit pas faire perdre la place au clavier
+  el("galContenu").innerHTML=STYLES.map(([style,liste])=>{
+    const vignettes=liste.filter(v=>!IMAGES_ABSENTES.has(v)||v===choisi).map(v=>{
+      const nom=el("couv").querySelector(`option[value="${v}"]`).textContent+(IMAGES_ABSENTES.has(v)?" (absente ici)":"");
+      O.couv=v; const apercu=couverture(1); O.couv=choisi;
+      return `<div class="vig${v===choisi?" choisie":""}" style="${habillage(v,"auto")}"><div class="gal-page" aria-hidden="true" inert>${apercu}</div><div class="nom">${nom}</div><div class="accord" aria-hidden="true"><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--teinte)"></i><b>Lundi 4</b></div>
+        <button type="button" data-couv="${v}" aria-label="${nom}" aria-pressed="${v===choisi}"></button></div>`;
+    });
+    return vignettes.length?`<h3>${style}</h3><div class="vignettes">${vignettes.join("")}</div>`:"";
+  }).join("");
+  if(vise) el("galContenu").querySelector(`[data-couv="${vise}"]`)?.focus({preventScroll:true});
+}
+function ouvrirGalerie(){ remplirGalerie(); el("galerie").showModal(); el("galContenu").querySelector('[aria-pressed="true"]')?.focus(); }
+el("ouvrirGalerie").addEventListener("click",ouvrirGalerie);
+el("fermerGalerie").addEventListener("click",()=>el("galerie").close());
+el("galerie").addEventListener("close",()=>{ el("galContenu").innerHTML=""; });
+el("galContenu").addEventListener("click",e=>{
+  const v=e.target.dataset.couv; if(!v) return;
+  el("galerie").close(); el("theme").value="auto"; el("couv").value=v; el("couv").dispatchEvent(new Event("change"));
+  if(v==="perso"&&!IMAGE_PERSO) el("fichier").click();
+});
+// les titres sont mesurés : on redessine une fois les polices arrivées
+Promise.all(["400","500","800"].map(p=>document.fonts.load(`${p} 20px "Hanken Grotesk"`)).concat(["400","700","900"].map(p=>document.fonts.load(`${p} 20px "Bodoni Moda"`)),document.fonts.load('900 20px "Fraunces"'),document.fonts.load('500 20px "Cormorant Garamond"'))).then(()=>{ rendre(); if(el("galerie").open) remplirGalerie(); }).catch(()=>{});
 chargerVacances();
 [...IDS_LISTES,...IDS_COCHES].forEach(id=>el(id).addEventListener("change",()=>{ rendre(); cibler(id); }));
 IDS_TEXTES.forEach(id=>el(id).addEventListener("input",()=>{ rendre(); cibler(id); }));
@@ -1191,7 +1393,7 @@ el("prec").addEventListener("click",()=>montrer(VUS[0]-1));
 el("suiv").addEventListener("click",()=>montrer(VUS[VUS.length-1]+1));
 el("scene").addEventListener("click",e=>{ if(TOUT||VUS.length<2) return; const k=blocs().findIndex(b=>b.contains(e.target)); if(k>=0) montrer(k); });
 el("tout").addEventListener("click",()=>{ TOUT=!TOUT; el("tout").textContent=TOUT?"Revenir à l'aperçu":"Voir tout l'agenda"; rendre(); if(TOUT) blocs()[BLOC].scrollIntoView({block:"center"}); else window.scrollTo(0,0); });
-addEventListener("keydown",e=>{ if(TOUT||/INPUT|SELECT/.test(e.target.tagName)||e.target.closest(".choix")) return; if(e.key==="ArrowLeft"&&VUS[0]>0) montrer(VUS[0]-1); if(e.key==="ArrowRight") montrer(VUS[VUS.length-1]+1); });
+addEventListener("keydown",e=>{ if(TOUT||el("galerie").open||/INPUT|SELECT/.test(e.target.tagName)||e.target.closest(".choix, dialog")) return; if(e.key==="ArrowLeft"&&VUS[0]>0) montrer(VUS[0]-1); if(e.key==="ArrowRight") montrer(VUS[VUS.length-1]+1); });
 el("reinit").addEventListener("click",()=>{ try{ localStorage.removeItem("agenda-options-v2"); }catch(e){} location.reload(); });
 el("imprimer").addEventListener("click",()=>window.print());
 // le navigateur nomme le PDF d'après le titre de la page : un nom court et exact le temps d'imprimer
@@ -1206,6 +1408,7 @@ el("fichier").addEventListener("change",e=>{
   r.readAsDataURL(f);
 });
 rendre();
+if(PREMIERE_VISITE) ouvrirGalerie();   // on commence par la couverture
 </script>
 </body>
 </html>

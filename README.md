@@ -6,12 +6,13 @@ Un agenda à composer puis à imprimer ou enregistrer en PDF, en un seul fichier
 
 ![Double page de semaine, avec la reliure spirale simulée](captures/semaine.png)
 
-| Couverture | L'année en un coup d'œil | Grandes cases |
+| Le choix de la couverture | L'année en un coup d'œil | Grandes cases |
 |---|---|---|
-| ![Couverture](captures/couverture.png) | ![Année sur une double page](captures/annee.png) | ![Mois en grandes cases](captures/grandes-cases.png) |
+| ![Page de choix des couvertures, classées par style](captures/couverture.png) | ![Année sur une double page](captures/annee.png) | ![Mois en grandes cases](captures/grandes-cases.png) |
 
 ## Ce qu'on peut régler
 
+- Couverture à choisir en vignettes, classées par style (botanique, géométrique, coloré, sobre) ou à partir de votre propre image : les couleurs et les polices de tout l'agenda s'accordent avec elle
 - Page de semaine : lundi à jeudi à gauche, vendredi et notes à droite, heure par heure ; samedi et dimanche en petites cases, en colonnes ou absents
 - Années 2026 à 2040, par trimestre, semestre ou année complète
 - Jours fériés, fêtes, saints du jour, numéros de semaine
@@ -29,5 +30,5 @@ Régler l'impression à 100 % (pas « ajuster à la page »), sans marges, coule
 
 - Code : licence MIT (voir `LICENSE`).
 - Vacances scolaires : calendrier scolaire, Ministère de l'Éducation nationale, via data.education.gouv.fr, sous Licence Ouverte 2.0 (Etalab). Chargées en direct, avec une copie intégrée hors connexion. Les dates publiées s'arrêtent pour l'instant à l'été 2028.
-- Polices : Bodoni Moda et Hanken Grotesk (Google Fonts), sous licence SIL Open Font License.
+- Polices : Bodoni Moda, Cormorant Garamond, Fraunces et Hanken Grotesk (Google Fonts), sous licence SIL Open Font License.
 - Les saints du jour sont saisis à la main et peuvent contenir des erreurs.
