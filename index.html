@@ -23,7 +23,6 @@
   /* identité « Marine » : bleu nuit + une seule couleur d'accent, papier crème */
   --c1:#16283f; --c2:#b5604a; --teinte:#edf0f4;
   --encre:#101c2e; --doux:#778092; --ligne:#dde1e7; --papier:#fff;
-  --zA:var(--c1); --zB:color-mix(in srgb,var(--c1) 55%,#fff); --zC:color-mix(in srgb,var(--c1) 25%,#fff);   /* zones de vacances : 3 tons de la même couleur */
   --gouttiere:8mm; --marge:10mm;
   --serif:'Bodoni Moda','Bodoni 72','Didot',Georgia,serif;
   --sans:'Hanken Grotesk',system-ui,sans-serif;
@@ -48,6 +47,7 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 .reglages input[type=file]{font-size:12px;max-width:100%}
 .deux{display:flex;align-items:center;gap:8px}
 .coche{display:flex;gap:8px;align-items:flex-start;margin-top:9px;cursor:pointer}
+.coche:has(input:disabled){opacity:.5;cursor:default}
 .coche input{margin-top:3px}
 .coche small{display:block;color:#7a7f87;font-size:12px}
 .zones{display:flex;gap:10px;align-items:center;margin:6px 0 0 24px;color:#5b6270;font-size:12px}
@@ -58,7 +58,17 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 .groupe{margin:14px 0 -2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--c2);font-weight:600}
 .zones label{display:flex;gap:5px;align-items:center}
 .reglages .lien{margin-top:14px;background:none;border:0;color:#6b7280;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
-@media (max-width:900px){ body{grid-template-columns:1fr} .reglages{position:static;height:auto} }
+.mob-tabs{display:none}
+@media (max-width:900px){
+  body{grid-template-columns:1fr}
+  .mob-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;position:sticky;top:0;z-index:10;background:#fbfaf6;border-bottom:1px solid #dedcd4;padding:8px 12px}
+  .mob-tabs button{padding:8px 10px;border:1px solid #cdccc4;border-radius:6px;background:#fff;font:600 13px var(--sans);color:var(--encre);cursor:pointer}
+  .mob-tabs button[aria-pressed="true"]{background:var(--c1);border-color:var(--c1);color:#fff}
+  .reglages{position:static;height:auto;border-right:0}
+  .navvue{position:static}
+  body[data-mobile="apercu"] .reglages{display:none}
+  body[data-mobile="reglages"] .vue{display:none}
+}
 
 /* ---------- scène ---------- */
 .scene{display:flex;flex-direction:column;align-items:center;gap:14mm;padding:12mm 0 30mm}
@@ -133,8 +143,6 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 .wbox .info{height:3.4mm;flex:none}
 /* lignes calées sur le bas : la dernière est toujours entière */
 .we-l{flex:1;background:repeating-linear-gradient(to top,var(--ligne) 0 .26mm,transparent .26mm 5.6mm)}
-.zp{display:inline-block;width:3.5mm;height:3.5mm;line-height:3.5mm;text-align:center;border-radius:50%;color:#fff;font-size:2.1mm;font-weight:700;margin-left:.6mm}
-.zp.zC{color:var(--c1)}
 
 /* ---------- vacances scolaires ---------- */
 .leg.creuse{visibility:hidden}
@@ -247,21 +255,10 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 .todo h5{margin:0 0 .5mm;font-size:2.7mm;letter-spacing:.4mm;text-transform:uppercase;font-weight:600;color:var(--c1)}
 .todo .lc{height:7.2mm}
 .lc em{font-family:var(--serif);font-style:normal;font-size:4.2mm;color:var(--c2);width:4mm}
-.annee-grille.demi{grid-template-columns:repeat(2,1fr);gap:7mm 9mm}
-.annee-grille.demi .pm{font-size:3.4mm}.annee-grille.demi .pm td{height:7.2mm}.annee-grille.demi .pm caption{font-size:6.4mm}
-.annee-grille{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:min-content;align-content:space-between;gap:5mm;margin-top:3mm}
-.pm{border-collapse:collapse;width:100%;font-size:2.8mm;text-align:center;color:var(--encre)}
-.pm caption{font-family:var(--serif);font-size:5.2mm;text-align:left;font-weight:600;color:var(--c1);padding-bottom:1.2mm;border-bottom:.35mm solid var(--c1);margin-bottom:1mm}
-.pm th{font-weight:600;color:var(--c2);font-size:2.4mm;padding:.8mm 0}
-.pm td{height:5.4mm;padding:0}
-.pm td.sem{color:var(--doux);font-size:2.1mm}
-.pm td.we{color:var(--doux)}
-.pm td.f{color:var(--c2);font-weight:700}
 
 /* 3 mois par page : une ligne par jour */
 .lms{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);column-gap:5mm;margin-top:1mm}
 .leg{display:flex;align-items:center;gap:2mm;font-size:2.8mm;color:var(--doux);margin:1mm 0 0}
-.leg .zp{margin-left:2mm}
 .lm{display:grid;grid-template-rows:12mm repeat(31,minmax(0,1fr));min-width:0;min-height:0;height:100%}
 .lm-t{display:flex;align-items:baseline;gap:2mm;border-top:.7mm solid var(--c1);padding-top:2.4mm}
 .lm-t span{font-family:var(--serif);font-size:7.4mm;font-weight:500;color:var(--c1);line-height:1}
@@ -291,7 +288,6 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 
 /* couverture « Géométrique » */
 .cg-forme{position:absolute;inset:0;width:100%;height:100%}
-.cg-agenda{position:absolute;left:16mm;top:17mm;font-size:4.8mm;letter-spacing:2.4mm;text-transform:uppercase;color:var(--c1)}
 .cg-periode{position:absolute;left:16mm;top:26mm;font-size:3.4mm;letter-spacing:.6mm;color:var(--doux)}
 .cg-an{position:absolute;left:14.5mm;bottom:15mm;font-family:var(--serif);font-weight:500;font-size:50mm;line-height:1;color:var(--c1);letter-spacing:-.4mm}
 .page.couv-geo,.page.couv-forme{padding:0 !important}.couv-geo .pied,.couv-forme .pied{display:none}
@@ -330,17 +326,17 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 .cv-ligne{position:absolute;font-size:2.7mm;letter-spacing:.5mm;text-transform:uppercase;color:#4a4a46;line-height:1.6}
 
 /* rappels du thème : en pied de page, dans la place libre des en-têtes, au dos */
-.decor{position:absolute;bottom:3.4mm;width:64mm;height:7mm;left:calc(50% - 32mm);overflow:visible;pointer-events:none}
+.decor{position:absolute;bottom:2.8mm;width:64mm;height:8.5mm;left:calc(50% - 32mm);overflow:visible;pointer-events:none}
 .gauche .decor{margin-left:calc(var(--gouttiere) / -2)}.droite .decor{margin-left:calc(var(--gouttiere) / 2)}
-.decor.frise{width:158mm;height:7.8mm;left:calc(50% - 79mm)}
-.coin~.decor.frise{width:128mm;left:calc(50% - 64mm)}   /* le coin repousse le numéro de page vers le centre */
+.decor.frise{width:96mm;height:8.8mm;left:calc(50% - 48mm)}
+.coin~.decor.frise{width:88mm;left:calc(50% - 44mm)}   /* le coin repousse le numéro de page vers le centre */
 /* en tête : le motif ne prend que la place que les textes laissent, il rétrécit plutôt que de les toucher */
-.decor.entre{position:static;flex:1 1 0;width:0;min-width:0;margin:0 3mm;align-self:center;height:8mm;overflow:hidden}
-.mois-tete .decor.entre{height:11mm}
+.decor.entre{position:static;flex:1 1 0;width:0;min-width:0;margin:0 3mm;align-self:center;height:8mm;overflow:visible}
+.mois-tete .decor.entre{height:10mm}
 .notes-tete{display:flex;align-items:flex-start}
-.notes-tete .decor.entre{height:7mm;margin:0 0 0 3mm;align-self:flex-start}
+.notes-tete .decor.entre{height:7.5mm;margin:0 0 0 3mm;align-self:flex-start}
 .dos.orne{background:var(--papier);color:var(--c1);gap:9mm}
-.dos.orne .decor{position:static;margin:0;width:130mm;height:30mm}
+.dos.orne .decor{position:static;margin:0;width:118mm;height:28mm}
 .dos.orne .pied{display:none}
 #fondCouleur{width:100%;height:34px;padding:2px;border:1px solid #cdccc4;border-radius:6px;background:#fff;cursor:pointer}
 
@@ -352,7 +348,8 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
   body{background:#fff}
   body{display:block}
   #galerie{display:none !important}
-  .reglages,.navvue{display:none}
+  .reglages,.navvue,.mob-tabs{display:none !important}
+  body[data-mobile] .vue{display:block !important}
   .scene{display:block;padding:0;gap:0;zoom:1 !important}
   .double{display:block;box-shadow:none}
   .double .vide{display:none}
@@ -367,7 +364,12 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 <style id="habillage"></style>
 <style id="format-page">@page{size:A4 portrait;margin:0}</style>
 </head>
-<body>
+<body data-mobile="reglages">
+
+<div class="mob-tabs" role="group" aria-label="Affichage mobile">
+  <button type="button" data-mob="reglages" aria-pressed="true">Réglages</button>
+  <button type="button" data-mob="apercu" aria-pressed="false">Aperçu</button>
+</div>
 
 <aside class="reglages">
   <h1>Agenda</h1>
@@ -461,6 +463,7 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
       <option value="grille">Quadrillage</option><option value="blanc">Blanc</option></select></label>
     <label class="coche"><input type="checkbox" id="todo" checked><span>Priorités et to-do</span></label>
     <label class="coche"><input type="checkbox" id="mini" checked><span>Mini-calendrier du mois</span></label>
+    <div class="aide" id="aideWe"></div>
     <label class="champ"><span>Repères de mois sur le côté</span><select id="onglets">
       <option value="non">Aucun</option><option value="marge" selected>Dans la marge (toute imprimante)</option><option value="bord">Jusqu'au bord (visible sur la tranche, à rogner)</option></select></label>
     <label class="coche"><input type="checkbox" id="coin"><span>Coin à découper<small>Pointillé en bas, côté extérieur, sur les semaines</small></span></label>
@@ -569,8 +572,7 @@ const saintDe = d => (SAINTS[d.getMonth()]||[])[d.getDate()-1] || "";
 
 /* Vacances scolaires : calendrier officiel de l'Éducation nationale (data.education.gouv.fr),
    [zone, nom, premier jour, jour de reprise (exclu)] — données disponibles jusqu'à l'été 2028. */
-const VACANCES = [["A","Vacances d'Été","2026-07-04","2026-09-01"],["B","Vacances d'Été","2026-07-04","2026-09-01"],["C","Vacances d'Été","2026-07-04","2026-09-01"],["A","Vacances de la Toussaint","2026-10-17","2026-11-02"],["B","Vacances de la Toussaint","2026-10-17","2026-11-02"],["C","Vacances de la Toussaint","2026-10-17","2026-11-02"],["A","Vacances de Noël","2026-12-19","2027-01-04"],["B","Vacances de Noël","2026-12-19","2027-01-04"],["C","Vacances de Noël","2026-12-19","2027-01-04"],["C","Vacances d'Hiver","2027-02-06","2027-02-22"],["A","Vacances d'Hiver","2027-02-13","2027-03-01"],["B","Vacances d'Hiver","2027-02-20","2027-03-08"],["C","Vacances de Printemps","2027-04-03","2027-04-19"],["A","Vacances de Printemps","2027-04-10","2027-04-26"],["B","Vacances de Printemps","2027-04-17","2027-05-03"],["A","Pont de l'Ascension","2027-05-07","2027-05-07"],["B","Pont de l'Ascension","2027-05-07","2027-05-07"],["C","Pont de l'Ascension","2027-05-07","2027-05-07"],["A","Vacances d'Été","2027-07-03","2027-09-02"],["B","Vacances d'Été","2027-07-03","2027-09-02"],["C","Vacances d'Été","2027-07-03","2027-09-02"],["A","Vacances de la Toussaint","2027-10-23","2027-11-08"],["B","Vacances de la Toussaint","2027-10-23","2027-11-08"],["C","Vacances de la Toussaint","2027-10-23","2027-11-08"],["A","Vacances de Noël","2027-12-18","2028-01-03"],["B","Vacances de Noël","2027-12-18","2028-01-03"],["C","Vacances de Noël","2027-12-18","2028-01-03"],["B","Vacances d'Hiver","2028-02-05","2028-02-21"],["C","Vacances d'Hiver","2028-02-12","2028-02-28"],["A","Vacances d'Hiver","2028-02-19","2028-03-06"],["B","Vacances de Printemps","2028-04-08","2028-04-24"],["C","Vacances de Printemps","2028-04-15","2028-05-02"],["A","Vacances de Printemps","2028-04-22","2028-05-09"],["A","Pont de l'Ascension","2028-05-25","2028-05-29"],["B","Pont de l'Ascension","2028-05-25","2028-05-29"],["C","Pont de l'Ascension","2028-05-25","2028-05-29"],["A","Début des Vacances d'Été","2028-07-04","2028-07-04"],["B","Début des Vacances d'Été","2028-07-04","2028-07-04"],["C","Début des Vacances d'Été","2028-07-04","2028-07-04"]];
-const COUL_ZONE = {A:"var(--zA)", B:"var(--zB)", C:"var(--zC)"};
+const VACANCES = [["A","Vacances de Noël","2025-12-20","2026-01-05"],["B","Vacances de Noël","2025-12-20","2026-01-05"],["C","Vacances de Noël","2025-12-20","2026-01-05"],["A","Vacances d'Hiver","2026-02-07","2026-02-23"],["B","Vacances d'Hiver","2026-02-14","2026-03-02"],["C","Vacances d'Hiver","2026-02-21","2026-03-09"],["A","Vacances de Printemps","2026-04-04","2026-04-20"],["B","Vacances de Printemps","2026-04-11","2026-04-27"],["C","Vacances de Printemps","2026-04-18","2026-05-04"],["A","Pont de l'Ascension","2026-05-14","2026-05-18"],["B","Pont de l'Ascension","2026-05-14","2026-05-18"],["C","Pont de l'Ascension","2026-05-14","2026-05-18"],["A","Vacances d'Été","2026-07-04","2026-09-01"],["B","Vacances d'Été","2026-07-04","2026-09-01"],["C","Vacances d'Été","2026-07-04","2026-09-01"],["A","Vacances de la Toussaint","2026-10-17","2026-11-02"],["B","Vacances de la Toussaint","2026-10-17","2026-11-02"],["C","Vacances de la Toussaint","2026-10-17","2026-11-02"],["A","Vacances de Noël","2026-12-19","2027-01-04"],["B","Vacances de Noël","2026-12-19","2027-01-04"],["C","Vacances de Noël","2026-12-19","2027-01-04"],["C","Vacances d'Hiver","2027-02-06","2027-02-22"],["A","Vacances d'Hiver","2027-02-13","2027-03-01"],["B","Vacances d'Hiver","2027-02-20","2027-03-08"],["C","Vacances de Printemps","2027-04-03","2027-04-19"],["A","Vacances de Printemps","2027-04-10","2027-04-26"],["B","Vacances de Printemps","2027-04-17","2027-05-03"],["A","Pont de l'Ascension","2027-05-07","2027-05-07"],["B","Pont de l'Ascension","2027-05-07","2027-05-07"],["C","Pont de l'Ascension","2027-05-07","2027-05-07"],["A","Vacances d'Été","2027-07-03","2027-09-02"],["B","Vacances d'Été","2027-07-03","2027-09-02"],["C","Vacances d'Été","2027-07-03","2027-09-02"],["A","Vacances de la Toussaint","2027-10-23","2027-11-08"],["B","Vacances de la Toussaint","2027-10-23","2027-11-08"],["C","Vacances de la Toussaint","2027-10-23","2027-11-08"],["A","Vacances de Noël","2027-12-18","2028-01-03"],["B","Vacances de Noël","2027-12-18","2028-01-03"],["C","Vacances de Noël","2027-12-18","2028-01-03"],["B","Vacances d'Hiver","2028-02-05","2028-02-21"],["C","Vacances d'Hiver","2028-02-12","2028-02-28"],["A","Vacances d'Hiver","2028-02-19","2028-03-06"],["B","Vacances de Printemps","2028-04-08","2028-04-24"],["C","Vacances de Printemps","2028-04-15","2028-05-02"],["A","Vacances de Printemps","2028-04-22","2028-05-09"],["A","Pont de l'Ascension","2028-05-25","2028-05-29"],["B","Pont de l'Ascension","2028-05-25","2028-05-29"],["C","Pont de l'Ascension","2028-05-25","2028-05-29"],["A","Début des Vacances d'Été","2028-07-04","2028-07-04"],["B","Début des Vacances d'Été","2028-07-04","2028-07-04"],["C","Début des Vacances d'Été","2028-07-04","2028-07-04"]];
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const nomCourt = n => n.replace(/^(Début des )?Vacances (de la |de |d')/i,"").replace(/^Pont de l'Ascension$/,"Pont");
 const zonesChoisies = () => ["A","B","C"].filter(z=>O["z"+z]);
@@ -601,9 +603,9 @@ function vacJour(d, suite, premier){
   if(!zs.length) return '<div class="vac"></div>';
   const avant=zonesEnVac(plusJours(d,-1)).length, apres=zonesEnVac(plusJours(d,1)).length;
   const cls=[classeVac(zs), (premier||!avant)?"d":"", (!suite||!apres)?"f":"", (suite&&apres)?"lie":""].join(" ");
-  return `<div class="vac"><i class="${cls}">${(premier||vacNouveau(d))?libVac(d):""}</i></div>`;
+  return `<div class="vac"><i class="${cls}">${(premier||vacNouveau(d))?txt(libVac(d)):""}</i></div>`;
 }
-const vacTexte = d => O.vacances&&zonesEnVac(d).length ? `<span class="vz ${classeVac(zonesEnVac(d))}">${libVac(d)}</span>` : "";
+const vacTexte = d => O.vacances&&zonesEnVac(d).length ? `<span class="vz ${classeVac(zonesEnVac(d))}">${txt(libVac(d))}</span>` : "";
 const legendeVac = () => zonesChoisies().length>1
   ? `Vacances scolaires : <span class="vz tout">toutes les zones (${zonesChoisies().join(" ")})</span> <span class="vz part">une partie des zones</span>`
   : `<span class="vz tout">Vacances scolaires, zone ${zonesChoisies()[0]||""}</span>`;
@@ -651,8 +653,9 @@ function colonneJour(d, nom, suite, premier){
 }
 
 function enteteSemaine(lundi){
-  const ven=plusJours(lundi,4), m1=MOIS[lundi.getMonth()], m2=MOIS[ven.getMonth()];
-  const mois = m1===m2 ? `${m1} ${lundi.getFullYear()}` : `${m1} — ${m2} ${ven.getFullYear()}`;
+  const finSem=plusJours(lundi,O.weekend==="aucun"?4:6), m1=MOIS[lundi.getMonth()], m2=MOIS[finSem.getMonth()];
+  const an1=lundi.getFullYear(), an2=finSem.getFullYear();
+  const mois = m1===m2 ? `${m1} ${an1}` : `${m1}${an1!==an2?" "+an1:""} — ${m2} ${an2}`;
   return `<div class="entete"><span class="sem">${O.semaine?'Semaine '+semaineISO(lundi):''}</span><span class="mois">${mois}</span></div>`;
 }
 
@@ -710,7 +713,8 @@ const STYLES=[["Épuré",["galets","visage"]],["Artistique",["pinceau","papiers"
   ["Coloré",["fleurs70","collage","memphis"]],["Aquarelle (images)",["aqua1","aqua2","aqua3","aqua4"]],["Pop et rétro (images)",["confettis","popgrille","vagues","diagonales"]],
   ["Illustré (images)",["folklune","folk","nuit","retro","foret"]],["Sobre",["sobre"]],["Mes images",["img2027","perso"]]];
 
-function couverture(n){
+let SVG_UID=0;
+function couverture(n, lazy=false){
   const [nom,m1,m2]=PERIODES[O.periode];
   const titre=`<div><div class="coll">${txt(O.collection)}</div><h1 style="font-size:${Math.min(21,230/(O.titre.length+5)).toFixed(1)}mm">${txt(O.titre).toUpperCase()} ${O.annee}</h1><div class="per">${nom}</div></div>`;
   const dates=`<div class="dates">${MOIS[m1]} — ${MOIS[m2]}</div>`;
@@ -719,8 +723,9 @@ function couverture(n){
   const src = imageFixe ? IMAGES[O.couv] : O.couv==="perso" ? IMAGE_PERSO : "";
   if(imageFixe || O.couv==="perso"){
     if(!src) return page(n,"couverture",`${titre}<div class="fleurs vide-img">Choisis une image<br>avec le bouton « Parcourir »</div>${dates}`);
-    if(imageFixe || O.imgmode==="pleine") return page(n,"couv-image",`<img src="${src}" alt="">`);
-    return page(n,"couverture",`${titre}<div class="fleurs"><img src="${src}" alt=""></div>${dates}`);
+    const attrImg=`${imageFixe?` data-img-couv="${O.couv}"`:""}${lazy?' loading="lazy"':""}`;
+    if(imageFixe || O.imgmode==="pleine") return page(n,"couv-image",`<img src="${src}" alt=""${attrImg}>`);
+    return page(n,"couverture",`${titre}<div class="fleurs"><img src="${src}" alt=""${attrImg}></div>${dates}`);
   }
   if(O.couv.startsWith("geo")) return couvGeo(n,O.couv);
   if(O.couv==="grille") return couvGrille(n);
@@ -761,7 +766,7 @@ function pageMois(n,y,m){
     for(let i=0;i<7;i++){
       const d=plusJours(l,i), hors=d.getMonth()!==m, k=cle(d);
       const zs=(!hors&&O.vacances)?zonesEnVac(d):[];
-      const barres=zs.length?`<div class="mv"><i class="${classeVac(zs)}">${(i===0||d.getDate()===1||vacNouveau(d))?libVac(d):""}</i></div>`:"";
+      const barres=zs.length?`<div class="mv"><i class="${classeVac(zs)}">${(i===0||d.getDate()===1||vacNouveau(d))?txt(libVac(d)):""}</i></div>`:"";
       const lab=hors?"":((O.feries&&ev.f[k]?`<em class="ferie">${ev.f[k]}</em>`:"")+(O.fetes&&ev.t[k]?`<em class="fete">${ev.t[k]}</em>`:"")+saintLab(d,ev));
       g+=`<div class="mc${hors?" hors":""}${i>4?" we":""}"><b>${hors?"":d.getDate()}</b>${lab}${barres}</div>`;
     }
@@ -778,22 +783,7 @@ const pageObjectifs = (n,label) => page(n,"",
    <div class="obj-b"><h4>À ne pas oublier</h4>${lignesCase(6)}</div>
    <div class="obj-b grand"><h4>Notes</h4><div class="points f-${O.fond}"></div></div></div>`);
 
-function petitMois(y,m){
-  const fin=new Date(y,m+1,0), ferie=evenements(y).f;
-  let rows="";
-  for(let l=lundiDe(new Date(y,m,1)); l<=fin; l=plusJours(l,7)){
-    let tr=O.semaine?`<td class="sem">${semaineISO(l)}</td>`:"";
-    for(let i=0;i<7;i++){
-      const d=plusJours(l,i), hors=d.getMonth()!==m;
-      tr+=`<td class="${i>4?"we ":""}${(!hors&&O.feries&&ferie[cle(d)])?"f":""}">${hors?"":d.getDate()}</td>`;
-    }
-    rows+=`<tr>${tr}</tr>`;
-  }
-  const th=(O.semaine?"<th></th>":"")+["L","M","M","J","V","S","D"].map(x=>`<th>${x}</th>`).join("");
-  return `<table class="pm"><caption>${MOIS[m]}</caption><thead><tr>${th}</tr></thead><tbody>${rows}</tbody></table>`;
-}
-
-/* mois restants jusqu'à la fin de l'année ; si la période finit en décembre, les 3 premiers mois de l'année suivante */
+/* mois restants jusqu'à la fin de l'année */
 function moisSuivants(){
   const m2=PERIODES[O.periode][2], r=[];
   for(let m=m2+1;m<=11;m++) r.push([O.annee,m]);
@@ -843,7 +833,7 @@ const COULEURS={marine:["#16283f","#b5604a","#edf0f4"],sauge:["#2f4a3d","#b5604a
 function habillage(couv,theme){
   const [a1,a2,at,police]=HABILLAGE[IMAGES_ABSENTES.has(couv)?"geo3":couv];
   const [c1,c2,teinte]=COULEURS[theme]||[a1,a2,at];
-  return `--c1:${c1};--c2:${c2};--teinte:${teinte};--serif:${POLICES[police]};--zA:var(--c1);--zB:color-mix(in srgb,var(--c1) 55%,#fff);--zC:color-mix(in srgb,var(--c1) 25%,#fff)`;
+  return `--c1:${c1};--c2:${c2};--teinte:${teinte};--serif:${POLICES[police]}`;
 }
 function titreSVG({x,y,l,t,couleur,poids=500,famille="sans",ecart=t*.6,ancre="start"}){
   const mot=O.titre.toUpperCase(), nb=Math.max(1,[...mot].length-1);
@@ -1103,10 +1093,11 @@ function couvFleurs70(n){
   const bras="M582 124V318M486 222H680M514 154L650 290M650 154L514 290";
   let large; mesure.font=`400 100px ${POLICES.pop}`; large=mesure.measureText(O.titre.toUpperCase()).width;
   const corps=Math.min(158,100*630/large);
-  const mot=(c,dx,dy,trait)=>`<text font-family="${POLICES.pop.replace(/"/g,"'")}" font-size="${corps}" fill="${c}" stroke="${trait}" stroke-width="6" paint-order="stroke" text-anchor="middle" transform="translate(${dx} ${dy})"><textPath href="#arc70" startOffset="50%">${txt(O.titre.toUpperCase())}</textPath></text>`;
+  const idArc="arc70-"+(++SVG_UID);
+  const mot=(c,dx,dy,trait)=>`<text font-family="${POLICES.pop.replace(/"/g,"'")}" font-size="${corps}" fill="${c}" stroke="${trait}" stroke-width="6" paint-order="stroke" text-anchor="middle" transform="translate(${dx} ${dy})"><textPath href="#${idArc}" startOffset="50%">${txt(O.titre.toUpperCase())}</textPath></text>`;
   const an=(dx,dy,fill,trait,w)=>anneeSVG(130+dx,1168+dy,205,590,fill,"pop",400,`stroke="${trait}" stroke-width="${w}" paint-order="stroke" stroke-linejoin="round"`);
   return formeSVG(n,
-    `<defs><path id="arc70" d="M40 982Q424 887 808 982"/></defs>
+    `<defs><path id="${idArc}" d="M40 982Q424 887 808 982"/></defs>
      <rect x="-23" y="0" width="894" height="1264" fill="#fbfaf3"/>
      <g stroke="${N}" stroke-width="3.5" stroke-linejoin="round">
      ${ronds(805,45,[[175,P],[143,V],[115,J],[85,P]])}
@@ -1181,13 +1172,14 @@ function couvAffiche(n){
   for(let k=0;k<17;k++) hach+=`M578 ${360+k*22}L792 ${146+k*22}`;
   for(let k=0;k<=9;k++) quad+=`M${578+k*15.5} 585V745M578 ${585+k*17.8}H718`;
   for(let k=0;k<9;k++){ const x=73+k*40; bandesV+=`M${x-190} 1150L${x+160} 800`; }
+  const idAff=++SVG_UID;
   return formeSVG(n,
     `<rect x="0" y="0" width="864" height="1232" fill="#f3f1e0"/>
-     <defs><clipPath id="aff-h"><path d="M578 580L792 322V580Z"/></clipPath><clipPath id="aff-v"><path d="M73 800H251V990L92 1150H73Z"/></clipPath></defs>
-     <path d="${hach}" stroke="${N}" stroke-width="2.4" clip-path="url(#aff-h)"/>
+     <defs><clipPath id="aff-h-${idAff}"><path d="M578 580L792 322V580Z"/></clipPath><clipPath id="aff-v-${idAff}"><path d="M73 800H251V990L92 1150H73Z"/></clipPath></defs>
+     <path d="${hach}" stroke="${N}" stroke-width="2.4" clip-path="url(#aff-h-${idAff})"/>
      <path d="${quad}" stroke="${N}" stroke-width="1.8"/>
      <path d="M433 828H519V745H610V663H703V580H792V914H433Z" fill="${V}"/>
-     <path d="${bandesV}" stroke="${V}" stroke-width="19" clip-path="url(#aff-v)"/>
+     <path d="${bandesV}" stroke="${V}" stroke-width="19" clip-path="url(#aff-v-${idAff})"/>
      <path d="M251 800C262 855 300 890 368 906C318 918 296 945 298 975C300 1012 322 1030 352 1036C398 1048 412 1095 412 1150H312C272 1122 251 1095 251 1045Z" fill="${J}"/>
      <path d="M328 626L792 126V275C755 295 722 325 692 360L420 722Z" fill="${B}"/>
      <path d="M73 799V537C73 400 185 289 325 289S578 400 578 537V828H433V537C433 478 383 428 322 428S210 478 210 537V799Z" fill="${R}" ${M}/>
@@ -1216,92 +1208,291 @@ function fondPages(couv){
   return `;--papier:${f};--teinte:${grise};--ligne:color-mix(in srgb,var(--c1) 18%,${f})`;
 }
 const clarte=hex=>{ const [r,v,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255); return .2126*r+.7152*v+.0722*b; };
-/* chaque pièce tient dans un carré de -5 à 5 ; c est sa couleur */
+/* chaque pièce tient dans un carré de -5 à 5 ; c = couleur principale, c2 = accent secondaire, k = trait d'encre */
 const trait=(d,c,w=.8)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const plein=(d,c)=>`<path d="${d}" fill="${c}"/>`;
+const plein=(d,c,op="")=>`<path d="${d}" fill="${c}"${op?` opacity="${op}"`:""}/>`;
+/* helper Memphis : forme fermée cernée d'encre avec ombre portée décalée */
+const mForme=(d,c,k="#1f1a42")=>`<path d="${d}" fill="${k}" stroke="${k}" stroke-width=".55" stroke-linejoin="round" transform="translate(.6 .7)"/><path d="${d}" fill="${c}" stroke="${k}" stroke-width=".55" stroke-linejoin="round"/>`;
 const PIECES={
-  galet:c=>plein("M-5 2C-5 -1 -2 -4 1 -4S5 -1 5 2Q5 4 0 4T-5 2Z",c),
-  herbe:c=>trait("M-2 5Q0 0 3 -5M-.8 2Q-3 1 -4 -1M.4 -.4Q3 0 4 -1.5M1.5 -2.5Q0 -4 0 -5",c,.55),
-  feuille:c=>plein("M-5 3Q-3 -4 5 -4Q3 4 -5 3Z",c)+trait("M-5 3Q0 0 3 -2.5","#33332f",.35),
-  ronde:c=>`<circle r="3.8" fill="${c}"/>`+trait("M-4.5 3Q0 1 2 -2","#33332f",.35),
-  tige:c=>trait("M-5 4Q0 2 5 -4M-2.5 2.8Q-3 0 -1.5 -1.5M.5 .8Q3 2 4 1M2 -.8Q1 -3 2.5 -4.5",c,.6),
-  arche:c=>plein("M-4 5V-1A4 4 0 0 1 4 -1V5Z",c),
-  oeil:c=>trait("M-5 0Q0 4 5 0M-5 0Q0 -3.5 5 0",c,.55),
-  boucle:c=>trait("M-5 2C-2 -6 2 -6 1 -1S-1 6 5 -2",c,.55),
-  demi:c=>plein("M0 -5A5 5 0 0 1 0 5Z",c),
-  pilule:c=>trait("M-3 3L3 -3",c,4),
-  disque:c=>`<circle r="4" fill="${c}"/>`,
-  quart:c=>plein("M-4 4V-4A8 8 0 0 1 4 4Z",c),
-  carre:c=>plein("M-3.6 -3.6H3.6V3.6H-3.6Z",c),
-  triangle:c=>plein("M0 -4.5L4.8 4H-4.8Z",c),
-  rayures:c=>trait("M-5 2L-1 -3M-1.5 3L2.5 -2M2 4L5 .2",c,1.2),
-  zigzag:c=>trait("M-5 2L-2.5 -2L0 2L2.5 -2L5 2",c,1),
-  vague:c=>trait("M-5 0Q-2.5 -4 0 0T5 0",c,1.2),
-  fleur:c=>[0,1,2,3,4,5].map(i=>`<circle cx="${(2.9*Math.cos(i*1.047)).toFixed(2)}" cy="${(2.9*Math.sin(i*1.047)).toFixed(2)}" r="2.1" fill="${c}"/>`).join("")+`<circle r="1.7" fill="#ffd23a"/>`,
-  etoile:c=>etoile4(0,0,5,c),
-  arc:c=>trait("M-4.4 3A4.4 4.4 0 0 1 4.4 3",c,1.1)+trait("M-1.8 3A1.8 1.8 0 0 1 1.8 3",c,1.1),
-  lune:c=>plein("M1 -5A5 5 0 1 0 5 3A4 4 0 0 1 1 -5Z",c),
-  tache:c=>plein("M-4.6 -1L-3 -3.6L0 -3L2.6 -4L4.8 -1.4L3.8 1L4.6 3L1 4.2L-1.6 3.4L-4 4L-3.8 1.4Z",c),
-  point:c=>`<circle r="1.8" fill="${c}"/>`};
+  /* --- Botanique & Forêt (18) --- */
+  feuille:(c,c2)=>plein("M-4.6 3Q-2.6 -3.8 4.8 -3.6Q2.8 3.8 -4.6 3Z",c)+trait("M-4.4 2.8Q0 .2 3.2 -2.2",c2||"#33332f",.35),
+  euca:(c,c2)=>`<circle cx=".3" cy="-.2" r="3.6" fill="${c}"/>`+trait("M-4.2 3.2Q-.4 .6 2.2 -1.8",c2||"#33332f",.35),
+  olive:(c,c2)=>trait("M-4.4 2.6Q-.4 -.6 4.4 -2.2M-1 .4L-2.4 2.8M1.6 -.8L2.6 1.8",c2||c,.5)+`<ellipse cx="-2.4" cy="3" rx="1.6" ry="1.1" transform="rotate(-25 -2.4 3)" fill="${c}"/><ellipse cx="2.7" cy="2" rx="1.5" ry="1" transform="rotate(20 2.7 2)" fill="${c}"/>`,
+  tige:c=>trait("M-4.6 3.8Q0 1.4 4.6 -3.8M-2.2 2.4Q-3.2 0 -1.8 -1.4M.2 .6Q2.6 1.6 3.8 .6M1.8 -1Q.8 -3 2.4 -4.2",c,.55),
+  herbe:c=>trait("M-2 4.6Q0 0 2.8 -4.6M-.8 2Q-2.8 .8 -3.8 -1M.4 -.4Q2.8 0 3.8 -1.6M1.4 -2.4Q0 -3.8 0 -4.6",c,.52),
+  fougere:c=>trait("M0 4.6V-4.2M0 2.6L-3.2 1.2M0 2.6L3.2 1.2M0 .4L-2.8 -.8M0 .4L2.8 -.8M0 -1.6L-2.1 -2.6M0 -1.6L2.1 -2.6M0 -3.2L-1.2 -3.9M0 -3.2L1.2 -3.9",c,.65),
+  sapin:c=>plein("M0 -4.8L2.6 -1.2H1.1L3.5 1.4H1.6L4.2 3.6H-4.2L-1.6 1.4H-3.5L-1.1 -1.2H-2.6Z",c)+trait("M0 3.5V4.8",c,.9),
+  sapinFin:c=>plein("M0 -4.8L1.8 -1.6H.8L2.6 1H1.2L3.2 3.5H-3.2L-1.2 1H-2.6L-.8 -1.6H-1.8Z",c)+trait("M0 3.4V4.8",c,.8),
+  oiseau:c=>plein("M-4.6 -.8Q-2 -3.6 0 -.8Q2 -3.6 4.6 -.8Q2.2 -1.2 0 1Q-2.2 -1.2 -4.6 -.8Z",c),
+  oiseauV:c=>trait("M-4.2 .4Q-2 -2.6 0 .4Q2 -2.6 4.2 .4",c,.75),
+  rameau:c=>trait("M-4.4 2.2Q0 0 4.4 -2.2",c,.5)+plein("M-2.2 1.1Q-3.2 -1.2 -1.2 -1.6Q-.6 .2 -2.2 1.1ZM.4 -.2Q-.4 -2.6 1.6 -3Q2.2 -1 .4 -.2ZM-.4 .2Q1.6 1.6 1.2 3.4Q-.8 2.6 -.4 .2ZM2.4 -1.2Q4.2 -.2 4.2 1.6Q2.4 1 2.4 -1.2Z",c),
+  baies:(c,c2)=>trait("M-3 3.6Q-.4 .8 2.4 -2M-.2 .6L2.2 1.4M-1 1.6L-2.2 -1.2",c2||c,.5)+`<circle cx="2.6" cy="-2.2" r="1.4" fill="${c}"/><circle cx="2.6" cy="1.6" r="1.3" fill="${c}"/><circle cx="-2.4" cy="-1.4" r="1.3" fill="${c}"/>`,
+  champi:(c,c2)=>plein("M-1.1 .4H1.1L1.5 4.4H-1.5Z",c2||"#e8dcc4")+plein("M-4.4 .8C-4.4 -3.2 -2 -4.6 0 -4.6S4.4 -3.2 4.4 .8Z",c)+`<circle cx="-1.8" cy="-1.6" r=".7" fill="#fff" opacity=".85"/><circle cx="1.5" cy="-2.2" r=".6" fill="#fff" opacity=".85"/><circle cx=".2" cy="-.5" r=".55" fill="#fff" opacity=".85"/>`,
+  champiFin:(c,c2)=>trait("M0 .4Q.4 2.6 -.4 4.5",c2||c,1.3)+plein("M-3.6 .8C-3.4 -2.6 -1.4 -4.4 0 -4.4S3.4 -2.6 3.6 .8Z",c)+trait("M-3 .8H3",c2||"#fff",.35),
+  tulipe:(c,c2)=>plein("M-3.6 -3.4C-3.8 1 -1.8 2.6 0 2.6S3.8 1 3.6 -3.4L1.6 -1.2L0 -4L-1.6 -1.2Z",c)+plein("M0 -2.4L1 .2L0 1.5L-1 .2Z",c2||"#ffd23a")+trait("M0 2.6V4.6",c,.65),
+  clochette:(c,c2)=>trait("M-2.2 -4.2Q.6 -4.2 .6 -1.6",c2||c,.55)+plein("M.6 -2.2C-2 -2.2 -3.2 .4 -3.6 3H4.6C4.2 .4 3.2 -2.2 .6 -2.2Z",c)+`<circle cx=".6" cy="3.6" r=".9" fill="${c2||c}"/>`,
+  feuilleDent:c=>plein("M-4.4 2.4Q-2.6 -1.6 -1 -1Q0 -3.8 2 -2.2Q3.8 -3.8 4.6 -1.4Q3.2 1.2 1.6 .8Q0 3.4 -2 2.2Z",c),
+  bourgeon:c=>plein("M0 -4.6C2.4 -1.6 2.8 1.2 0 4.4C-2.8 1.2 -2.4 -1.6 0 -4.6Z",c),
+  /* --- Fleurs & Folk (8) --- */
+  fleur:(c,c2)=>[0,1,2,3,4,5].map(i=>`<circle cx="${(2.8*Math.cos(i*1.047)).toFixed(2)}" cy="${(2.8*Math.sin(i*1.047)).toFixed(2)}" r="1.9" fill="${c}"/>`).join("")+`<circle r="1.6" fill="${c2||"#ffd23a"}"/>`,
+  marguerite:(c,c2)=>[0,1,2,3,4,5,6,7].map(i=>`<ellipse cx="0" cy="-2.8" rx=".95" ry="2.1" transform="rotate(${i*45})" fill="${c}"/>`).join("")+`<circle r="1.5" fill="${c2||"#f2b732"}"/>`,
+  rosette:(c,c2)=>[0,45,90,135,180,225,270,315].map(a=>`<path d="M0 0L-.9 -2.8L0 -4.6L.9 -2.8Z" fill="${c}" transform="rotate(${a})"/>`).join("")+`<circle r="1.4" fill="${c2||"#fff"}"/>`,
+  coeur:(c,c2)=>plein("M0 4.2C-4.8 1.2 -4.8 -3.4 -2.2 -4C-.8 -4.3 0 -3 0 -2C0 -3 .8 -4.3 2.2 -4C4.8 -3.4 4.8 1.2 0 4.2Z",c)+`<circle cy="-.4" r="1.1" fill="${c2||"#fff"}" opacity=".85"/>`,
+  fleurTrait:c=>[0,60,120,180,240,300].map(a=>`<ellipse cx="0" cy="-2.5" rx="1.1" ry="2" fill="none" stroke="${c}" stroke-width=".55" transform="rotate(${a})"/>`).join("")+`<circle r="1" fill="${c}"/>`,
+  palme:c=>trait("M0 4.4V-1.4M0 .2L-4 -2.4M0 .2L4 -2.4M0 -.4L-2.6 -4M0 -.4L2.6 -4M0 -.8V-4.6",c,.75),
+  rinceau:c=>trait("M-4.4 2.4C-2.4 2.4 -1.6 -2.4 1 -2.4C2.8 -2.4 3.6 -.4 2.4 .8C1.4 1.6 .2 .6 .8 -.6",c,.65)+`<circle cx="-3.6" cy="-1.2" r=".8" fill="${c}"/>`,
+  trefle:(c,c2)=>[0,90,180,270].map(a=>`<ellipse cx="0" cy="-2.4" rx="1.4" ry="2" fill="${c}" transform="rotate(${a})"/>`).join("")+`<circle r="1.1" fill="${c2||"#fff"}"/>`,
+  /* --- Céleste & Nuit dorée (12) --- */
+  lune:c=>plein("M1 -4.6A4.6 4.6 0 1 0 4.6 2.8A3.6 3.6 0 0 1 1 -4.6Z",c),
+  luneTrait:c=>trait("M1 -4.4A4.4 4.4 0 1 0 4.4 2.6A3.4 3.4 0 0 1 1 -4.4Z",c,.65),
+  phases:c=>`<circle r="2.2" fill="${c}"/>`+plein("M-3.6 -1.8A1.8 1.8 0 1 0 -3.6 1.8A1.4 1.4 0 0 1 -3.6 -1.8ZM3.6 -1.8A1.8 1.8 0 1 1 3.6 1.8A1.4 1.4 0 0 0 3.6 -1.8Z",c),
+  soleil:c=>`<circle r="2.1" fill="${c}"/>`+[0,30,60,90,120,150,180,210,240,270,300,330].map(a=>`<line x1="0" y1="-2.9" x2="0" y2="${a%60?"-4.1":"-4.8"}" stroke="${c}" stroke-width=".55" stroke-linecap="round" transform="rotate(${a})"/>`).join(""),
+  soleilOndo:(c,c2)=>`<circle r="2.2" fill="${c}"/>`+plein("M.6 -1.8A1.8 1.8 0 1 0 .6 1.8A1.3 1.3 0 0 1 .6 -1.8Z",c2||"#fff","0.8")+[0,45,90,135,180,225,270,315].map(a=>`<path d="M0 -2.7Q.6 -3.5 0 -4.7" fill="none" stroke="${c}" stroke-width=".55" stroke-linecap="round" transform="rotate(${a})"/>`).join(""),
+  soleilDemi:(c,c2)=>plein("M-4.2 1.4A4.2 4.2 0 0 1 4.2 1.4Z",c)+trait("M-4.8 2.8H4.8",c2||c,.85),
+  etoile:c=>etoile4(0,0,4.8,c),
+  etoile5:c=>plein("M0 -4.6L1.3 -1.4L4.7 -1.2L2 1L2.9 4.4L0 2.4L-2.9 4.4L-2 1L-4.7 -1.2L-1.3 -1.4Z",c),
+  etoile8:c=>etoile4(0,0,4.8,c)+`<g transform="rotate(45)">${etoile4(0,0,3.2,c)}</g>`,
+  aster:c=>trait("M0 -4.2V4.2M-3.6 -2.1L3.6 2.1M3.6 -2.1L-3.6 2.1",c,.55),
+  planete:(c,c2)=>`<circle r="2.2" fill="${c}"/><ellipse rx="4.6" ry="1.5" fill="none" stroke="${c2||c}" stroke-width=".6" transform="rotate(-24)"/>`,
+  constell:c=>trait("M-4.2 1.6L-.6 -2.2L4 .8",c,.4)+`<circle cx="-4.2" cy="1.6" r="1.1" fill="${c}"/><circle cx="-.6" cy="-2.2" r="1.3" fill="${c}"/><circle cx="4" cy=".8" r="1" fill="${c}"/>`,
+  /* --- Aquarelle, Pinceau & Organique (12) --- */
+  tache:c=>plein("M-4.4 -1L-2.8 -3.6L.2 -3L2.8 -3.8L4.6 -1.2L3.6 1.2L4.2 3L.8 4L-1.8 3.2L-4 3.8L-3.6 1.2Z",c,".72"),
+  lavis:(c,c2)=>plein("M-4.6 .6C-4.8 -2.4 -1.6 -4 1 -3.4C3.6 -2.8 4.8 -.8 4.4 1.6C4 3.6 .6 4.2 -2.2 3.4C-3.8 3 -4.5 2 -4.6 .6Z",c,".58")+plein("M-2.2 -1.2C-.4 -3.2 2.8 -2.4 3.6 -.2C4.2 1.6 1.8 3.2 -.6 2.4C-2.6 1.8 -3.2 0 -2.2 -1.2Z",c2||c,".45"),
+  pinceau:c=>plein("M-4.8 1.6C-2.2 -.8 1.6 -2.4 4.8 -2C4.2 -.2 1.4 2 -3.8 3.4Z",c,".85")+trait("M-4.2 2.4Q.2 -.2 4.4 -1.2",c,.45),
+  pinceauDoub:(c,c2)=>trait("M-4.4 2.4Q0 -1.2 4.4 -2.2",c,1.7)+trait("M-3.6 3.6Q.6 .6 4.6 -.2",c2||c,1.1),
+  eclats:(c,c2)=>`<circle cx="-3.2" cy="-1.2" r="1.2" fill="${c}" opacity=".8"/><circle cx=".4" cy="-2.6" r=".8" fill="${c}"/><circle cx="2.6" cy="-.2" r="1.4" fill="${c2||c}" opacity=".75"/><circle cx="-1" cy="2.2" r=".9" fill="${c}" opacity=".7"/><circle cx="3.8" cy="2.4" r=".6" fill="${c2||c}"/>`,
+  goutte:c=>plein("M0 -4.4C2.4 -1.2 3.2 1.2 2.8 2.4A2.8 2.4 0 0 1 -2.8 2.4C-3.2 1.2 -2.4 -1.2 0 -4.4Z",c,".78"),
+  griffon:c=>trait("M-4.4 2.4L-2.6 -2.6L-1.4 2.4L.2 -2.8L1.4 2.2L3 -2.2L4.2 1.8",c,.48),
+  papier:c=>plein("M-4.4 -2.6L-1.6 -3.4L1.4 -2.8L4.4 -3.2L4 0L4.5 2.8L1.2 3.4L-1.8 2.6L-4.4 3.2L-3.8 .2Z",c),
+  galet:c=>plein("M-4.8 1.8C-4.8 -1 -1.8 -3.8 1 -3.8S4.8 -1 4.8 1.8Q4.8 3.8 0 3.8T-4.8 1.8Z",c),
+  galetCreux:c=>trait("M-4.4 1.6C-4.4 -1 -1.6 -3.4 1 -3.4S4.4 -1 4.4 1.6Q4.4 3.4 0 3.4T-4.4 1.6Z",c,.65),
+  oeil:c=>trait("M-4.8 0Q0 3.8 4.8 0M-4.8 0Q0 -3.4 4.8 0",c,.58)+`<circle r="1.1" fill="${c}"/>`,
+  boucle:c=>trait("M-4.8 2C-2 -5.4 2 -5.4 1 -1S-1 5.4 4.8 -2",c,.58),
+  /* --- Pop 70s, Memphis & Confettis (14) --- */
+  zigzag:c=>trait("M-4.8 2L-2.4 -2L0 2L2.4 -2L4.8 2",c,1.15),
+  zigzagDoub:(c,c2)=>trait("M-4.6 .6L-2.3 -2.4L0 .6L2.3 -2.4L4.6 .6",c,.95)+trait("M-4.6 3L-2.3 0L0 3L2.3 0L4.6 3",c2||c,.85),
+  vague:c=>trait("M-4.8 0Q-2.4 -3.6 0 0T4.8 0",c,1.2),
+  vagueDoub:(c,c2)=>trait("M-4.8 -1.2Q-2.4 -4.2 0 -1.2T4.8 -1.2",c,1.05)+trait("M-4.8 1.6Q-2.4 -1.4 0 1.6T4.8 1.6",c2||c,1.05),
+  volute:c=>trait("M-4.4 2.4C-4.4 -2.2 -1 -4 1.8 -3.4C4.2 -2.8 4.4 .6 2.4 1.8C.6 2.8 -1.4 1.4 -.8 -.4C-.4 -1.6 1 -1.4 1.2 -.4",c,.95),
+  arc:(c,c2)=>trait("M-4.4 3A4.4 4.4 0 0 1 4.4 3",c,1.1)+trait("M-2.4 3A2.4 2.4 0 0 1 2.4 3",c2||c,1),
+  gelule:(c,c2)=>`<g transform="rotate(-28)">${plein("M-3.6 -1.8H0V1.8H-3.6A1.8 1.8 0 0 1 -3.6 -1.8Z",c)}${plein("M0 -1.8H3.6A1.8 1.8 0 0 1 3.6 1.8H0Z",c2||c)}${trait("M-3.6 -1.8H3.6A1.8 1.8 0 0 1 3.6 1.8H-3.6A1.8 1.8 0 0 1 -3.6 -1.8Z","#1f1a42",.55)}</g>`,
+  confetti:c=>plein("M-3.8 -1.2Q0 -3.6 3.8 -1L2.6 1.6Q0 -.6 -2.8 1.4Z",c),
+  serpentin:(c,c2)=>trait("M-4.4 2.4C-2.6 2.4 -2.2 -2.2 0 -2.2S2.6 2.2 4.4 2.2",c2||"#1f1a42",2.1)+trait("M-4.4 2.4C-2.6 2.4 -2.2 -2.2 0 -2.2S2.6 2.2 4.4 2.2",c,1.1),
+  croix:c=>trait("M-3.2 0H3.2M0 -3.2V3.2",c,1.25),
+  equerre:c=>trait("M-2.4 -3.2V2.6H3.2",c,1.35),
+  fanion:(c,c2)=>plein("M-3.8 -2.8H4L1.8 0L4 2.8H-3.8Z",c)+trait("M-3.8 -2.8H4L1.8 0L4 2.8H-3.8Z",c2||"#1f1a42",.55),
+  cible:(c,c2)=>`<circle r="4" fill="${c}"/><circle r="2.4" fill="${c2||"#fff"}"/><circle r="1.1" fill="${c}"/>`,
+  pois:c=>`<circle cx="-2.4" cy="-1.6" r="1.1" fill="${c}"/><circle cx="1.6" cy="-2.2" r="1.1" fill="${c}"/><circle cx="-.6" cy="1.8" r="1.1" fill="${c}"/><circle cx="2.8" cy="1.4" r="1.1" fill="${c}"/>`,
+  /* --- Géométrique, Bauhaus, Affiche & Sobre (16) --- */
+  disque:c=>`<circle r="3.6" fill="${c}"/>`,
+  anneau:c=>`<circle r="3.4" fill="none" stroke="${c}" stroke-width=".9"/>`,
+  demi:c=>plein("M0 -4.4A4.4 4.4 0 0 1 0 4.4Z",c),
+  demiRaye:(c,c2)=>plein("M-4.2 2A4.2 4.2 0 0 1 4.2 2Z",c)+trait("M-2.6 2L0 -1.8M-.2 2L2 -1.2M2 2L3.2 .2",c2||"#fff",.65),
+  quart:c=>plein("M-3.8 3.8V-3.8A7.6 7.6 0 0 1 3.8 3.8Z",c),
+  arche:c=>plein("M-3.6 4.4V-.8A3.6 3.6 0 0 1 3.6 -.8V4.4Z",c),
+  pilule:c=>trait("M-2.8 2.8L2.8 -2.8",c,3.6),
+  carre:c=>plein("M-3.2 -3.2H3.2V3.2H-3.2Z",c),
+  carreFin:c=>`<rect x="-3.2" y="-3.2" width="6.4" height="6.4" fill="none" stroke="${c}" stroke-width=".85"/>`,
+  triangle:c=>plein("M0 -4.2L4.4 3.6H-4.4Z",c),
+  losange:c=>plein("M0 -4.2L3.4 0L0 4.2L-3.4 0Z",c),
+  grille:c=>trait("M-3.6 -3.6V3.6M-1.2 -3.6V3.6M1.2 -3.6V3.6M3.6 -3.6V3.6M-3.6 -3.6H3.6M-3.6 -1.2H3.6M-3.6 1.2H3.6M-3.6 3.6H3.6",c,.42),
+  damier:(c,c2)=>plein("M-3.6 -2.4H-1.2V0H-3.6ZM1.2 -2.4H3.6V0H1.2ZM-1.2 0H1.2V2.4H-1.2Z",c)+trait("M-3.6 -2.4H3.6V2.4H-3.6Z",c2||c,.4),
+  escalier:c=>plein("M-4 3.6V1.2H-1.4V-1.2H1.4V-3.6H4V3.6Z",c),
+  rayures:c=>trait("M-4.6 2L-.8 -2.8M-1.4 3L2.4 -1.8M1.8 3.8L4.6 .4",c,1.1),
+  point:c=>`<circle r="1.5" fill="${c}"/>`,
+  /* --- Pack dédié « Pop années 80 » (Memphis : 28 pièces fidèles cernées + ombres) --- */
+  mGelule:(c,c2,k)=>`<g transform="rotate(-24)">${mForme("M-2.2 -1.7H2.2A1.7 1.7 0 0 1 2.2 1.7H-2.2A1.7 1.7 0 0 1 -2.2 -1.7Z",c,k)}<path d="M0 -1.7H2.2A1.7 1.7 0 0 1 2.2 1.7H0Z" fill="${c2}" stroke="${k}" stroke-width=".55"/>${trait("M-2.2 -.7H-.6","#fff",.55)}</g>`,
+  mGeluleVert:(c,c2,k)=>`<g transform="rotate(32)">${mForme("M-2 -1.5H2A1.5 1.5 0 0 1 2 1.5H-2A1.5 1.5 0 0 1 -2 -1.5Z",c2,k)}<path d="M-1 -1.5H1V1.5H-1Z" fill="${c}" stroke="${k}" stroke-width=".5"/></g>`,
+  mArche:(c,c2,k)=>mForme("M-4.2 2.4A4.2 4.2 0 0 1 4.2 2.4H2A2 2 0 0 0 -2 2.4Z",c,k)+`<path d="M-3.1 2.2A3.1 3.1 0 0 1 3.1 2.2" fill="none" stroke="#fff" stroke-width=".65" stroke-dasharray=".8 1.1"/>`,
+  mArcheBi:(c,c2,k)=>mForme("M-4.2 2.6A4.2 4.2 0 0 1 4.2 2.6H2.2A2.2 2.2 0 0 0 -2.2 2.6Z",c,k)+`<path d="M-3.2 2.4A3.2 3.2 0 0 1 3.2 2.4" fill="none" stroke="${c2}" stroke-width=".85"/>`,
+  mDamier:(c,c2,k)=>`<g transform="rotate(-10)"><rect x="-3.4" y="-2" width="7.2" height="4.4" fill="${k}" transform="translate(.5 .6)"/><rect x="-3.6" y="-2.2" width="7.2" height="4.4" fill="#fff" stroke="${k}" stroke-width=".55"/><path d="M-3.6 -2.2H-1.8V0H-3.6ZM0 -2.2H1.8V0H0ZM-1.8 0H0V2.2H-1.8ZM1.8 0H3.6V2.2H1.8Z" fill="${k}"/></g>`,
+  mDamierDemi:(c,c2,k)=>mForme("M-4 2.2A4 4 0 0 1 4 2.2Z","#fff",k)+`<path d="M-2.2 0H0V2.2H-2.2ZM0 -1.8H2V0H0ZM2 0H3.6V2.2H2Z" fill="${c}"/><path d="M-4 2.2A4 4 0 0 1 4 2.2Z" fill="none" stroke="${k}" stroke-width=".55"/>`,
+  mRuban:(c,c2,k)=>{ const d="M-4.2 1.6C-2.4 -2 -1.2 2.6 .6 -1.2S3 2.4 4.2 -1"; return `<path d="${d}" fill="none" stroke="${k}" stroke-width="2.1" stroke-linecap="round" transform="translate(.55 .6)"/><path d="${d}" fill="none" stroke="${k}" stroke-width="2.1" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="1.15" stroke-linecap="round"/>`; },
+  mZigzag:(c,c2,k)=>{ const d="M-4.2 1.8L-2.1 -1.8L0 1.8L2.1 -1.8L4.2 1.8"; return `<path d="${d}" fill="none" stroke="${k}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(.55 .6)"/><path d="${d}" fill="none" stroke="${k}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>`; },
+  mZigzagDoub:(c,c2,k)=>trait("M-4.2 .4L-2.1 -2.2L0 .4L2.1 -2.2L4.2 .4",k,1.4)+trait("M-4.2 .4L-2.1 -2.2L0 .4L2.1 -2.2L4.2 .4",c,.75)+trait("M-4.2 2.6L-2.1 0L0 2.6L2.1 0L4.2 2.6",c2,.85),
+  mTriangle:(c,c2,k)=>mForme("M0 -3.8L4 3.2H-4Z",c,k),
+  mTriangle3:(c,c2,k)=>mForme("M-3 -3.4L4 0L-3 3.4Z",c,k)+`<path d="M-3 -3.4L4 0L-.5 0Z" fill="${c2}"/><path d="M-3 3.4L4 0L-.5 0Z" fill="#fff" opacity=".65"/><path d="M-3 -3.4L4 0L-3 3.4Z" fill="none" stroke="${k}" stroke-width=".55" stroke-linejoin="round"/>`,
+  mRectRaye:(c,c2,k)=>`<g transform="rotate(-18)">${mForme("M-2.2 -3.6H2.2V3.6H-2.2Z",c,k)}<path d="M-2.2 -3.6H2.2L-2.2 -.4Z" fill="${c2}" stroke="${k}" stroke-width=".5"/>${trait("M-1.5 2.8L1.6 -.3M-1.5 1L.3 -.8M-.1 3L1.6 1.3","#fff",.6)}</g>`,
+  mDemiPois:(c,c2,k)=>mForme("M-3.8 -3.4A3.6 3.6 0 0 1 -3.8 3.4Z",c,k)+`<circle cx="-2.2" cy="-1.2" r=".6" fill="#fff"/><circle cx="-1.3" cy=".6" r=".6" fill="#fff"/><circle cx="-2.6" cy="1.8" r=".55" fill="#fff"/>`,
+  mEventail:(c,c2,k)=>mForme("M-2.8 -2.8L2.8 -3.6C4 -1 3.2 2.4 .2 3.8L-3.6 2Z","#fff",k)+`<circle cx="-.6" cy="-1.2" r=".55" fill="${k}"/><circle cx="1.2" cy="-1.4" r=".55" fill="${c}"/><circle cx="-1.2" cy=".8" r=".55" fill="${c}"/><circle cx=".8" cy="1" r=".55" fill="${k}"/>`,
+  mEclair:(c,c2,k)=>mForme("M.6 -4.2L-2.8 .4H-.2L-1.2 4.2L2.8 -.6H.2Z",c,k),
+  mEtoilePop:(c,c2,k)=>mForme("M0 -4.2Q.9 -.9 4.2 0Q.9 .9 0 4.2Q-.9 .9 -4.2 0Q-.9 -.9 0 -4.2Z",c,k),
+  mCercleOmbre:(c,c2,k)=>mForme("M3.4 0A3.4 3.4 0 1 1 -3.4 0A3.4 3.4 0 1 1 3.4 0Z",c,k)+trait("M-1.8 -1.4A2.2 2.2 0 0 1 .4 -2.2","#fff",.65),
+  mAnneauPop:(c,c2,k)=>`<circle cx=".5" cy=".6" r="3" fill="none" stroke="${k}" stroke-width="1.8"/><circle r="3" fill="none" stroke="${k}" stroke-width="1.8"/><circle r="3" fill="none" stroke="${c}" stroke-width="1"/>`,
+  mLosangePop:(c,c2,k)=>mForme("M0 -3.8L3.4 0L0 3.8L-3.4 0Z",c,k)+`<path d="M0 -3.8L3.4 0L0 3.8Z" fill="${c2}" opacity=".85"/><path d="M0 -3.8L3.4 0L0 3.8L-3.4 0Z" fill="none" stroke="${k}" stroke-width=".55"/>`,
+  mEscalierPop:(c,c2,k)=>mForme("M-3.6 3.2V1H-1.2V-1.2H1.2V-3.4H3.6V3.2Z",c,k),
+  mConfettiMix:(c,c2,k)=>`<rect x="-3.8" y="-2.2" width="2.8" height="1" rx=".5" fill="${c}" transform="rotate(-30 -2.4 -1.7)"/><rect x=".8" y="-2.8" width="2.8" height="1" rx=".5" fill="${k}" transform="rotate(28 2.2 -2.3)"/><rect x="-2.4" y="1.4" width="2.8" height="1" rx=".5" fill="${c2}" transform="rotate(42 -1 1.9)"/><rect x="1.2" y="1" width="2.6" height="1" rx=".5" fill="${c}" transform="rotate(-48 2.5 1.5)"/>`,
+  mPoisPop:(c,c2,k)=>`<circle cx="-2.4" cy="-1.6" r="1.2" fill="${c}" stroke="${k}" stroke-width=".45"/><circle cx="1.6" cy="-2" r="1" fill="${c2}" stroke="${k}" stroke-width=".45"/><circle cx="-.4" cy="1.8" r="1.3" fill="${k}"/><circle cx="2.6" cy="1.4" r=".95" fill="${c}"/>`,
+  mGrillePop:(c,c2,k)=>trait("M-3.2 -3.2V3.2M-1.1 -3.2V3.2M1.1 -3.2V3.2M3.2 -3.2V3.2M-3.2 -3.2H3.2M-3.2 -1.1H3.2M-3.2 1.1H3.2M-3.2 3.2H3.2",k,.42)+`<rect x=".2" y=".2" width="3.2" height="3.2" fill="${c}" stroke="${k}" stroke-width=".5"/>`,
+  mVagueTri:(c,c2,k)=>trait("M-3.8 -2.2Q-1.9 -4 0 -2.2T3.8 -2.2",c,.9)+trait("M-3.8 0Q-1.9 -1.8 0 0T3.8 0",k,.9)+trait("M-3.8 2.2Q-1.9 .4 0 2.2T3.8 2.2",c2,.9),
+  mCroixPop:(c,c2,k)=>{ const d="M-2.4 -2.4L2.4 2.4M2.4 -2.4L-2.4 2.4"; return `<path d="${d}" fill="none" stroke="${k}" stroke-width="2" stroke-linecap="round" transform="translate(.5 .6)"/><path d="${d}" fill="none" stroke="${k}" stroke-width="2" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="1.1" stroke-linecap="round"/>`; },
+  mEquerrePop:(c,c2,k)=>mForme("M-3 -3.4H-1V1H3.2V3H-3Z",c,k),
+  mDrapeauPop:(c,c2,k)=>mForme("M-3.6 -2.6H3.8L1.6 0L3.8 2.6H-3.6Z",c,k),
+  mSpiralePop:(c,c2,k)=>{ const d="M-3.4 2.4C-3.4 -1.6 -.6 -3.2 1.6 -2.6C3.6 -2 3.8 .8 2 1.8C.4 2.6 -1.2 1.4 -.6 -.2C-.2 -1.2 .8 -1 1 -.2"; return `<path d="${d}" fill="none" stroke="${k}" stroke-width="1.6" stroke-linecap="round" transform="translate(.45 .5)"/><path d="${d}" fill="none" stroke="${k}" stroke-width="1.6" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width=".85" stroke-linecap="round"/>`; }
+};
+/* pièces qui doivent rester orientées vers le haut (jamais retournées à 180°/90°) */
+const DROITES=new Set(["sapin","sapinFin","champi","champiFin","tulipe","clochette","coeur","soleilDemi","escalier","arche","grille","damier","palme","oiseau","oiseauV","herbe","fougere","phases","mArche","mArcheBi","mDamierDemi","mEscalierPop","mGrillePop","mDrapeauPop","mEclair"]);
 const CHARGEES=["confettis","popgrille","vagues","diagonales","fleurs70","collage","memphis","bauhaus","affiche","folklune","folk","nuit","retro","foret"];
-const botanique=["feuille","tige","ronde","point"], geometrie=["quart","disque","carre","triangle"];
+/* chaque couverture possède son propre vocabulaire (6 à 8 pièces fidèles), sa palette et sa famille de compositions */
 const MOTIFS={
-  galets:[["galet","herbe","galet","point"],["#ca8161","#3b3a35","#a4ac98","#ca8161"]],
-  visage:[["arche","boucle","galet","oeil"],["#e6c17b","#262522","#405958","#262522"]],
-  primaires:[["demi","pilule","disque","demi"],["#ff6e48","#215ce0","#fcd02c","#ff6e48"]],
-  affiche:[["arche","disque","rayures","lune"],["#c24a30","#d6a02e","#3b573b","#22407a"]],
-  pinceau:[["tache","tige","lune","etoile"],["#c0816a","#2b2a28","#3a4a60","#bd8a37"]],
-  papiers:[["tache","herbe","tache","point"],["#b4674c","#2b2a28","#394b63","#9dab94"]],
-  folklune:[["fleur","feuille","lune","etoile"],["#c9705c","#6f8044","#c2952f","#14234a"]],
-  fleurs70:[["fleur","etoile","arc","point"],["#f42a86","#fb6a0d","#1450c8","#10a85c"]],
-  olivier:[botanique,["#a9c3a4","#56705f","#b4c9d1","#c4a58c"]],eucalyptus:[botanique,["#b4c9d1","#4f6b76","#c4e4d6","#c4a58c"]],
-  bauhaus:[["quart","disque","rayures","triangle"],["#d04a2f","#1d3f6e","#e0b64e","#23424c"]],
-  cercles:[["disque","pilule","quart","point"],["#f7b829","#1546ad","#1546ad","#f7b829"]],
-  soleil:[["arc","disque","carre","point"],["#f4b728","#f4b728","#1846a8","#1846a8"]],
-  collage:[["feuille","quart","vague","disque"],["#2f6b57","#d9622b","#1f2f47","#e9b23c"]],
-  memphis:[["triangle","zigzag","vague","point"],["#ee5a9b","#1f1a42","#37b6b0","#f2b32b"]],
-  folk:[["fleur","feuille","fleur","point"],["#c4533a","#3f6a49","#d99a2b","#c4533a"]],
-  nuit:[["etoile","lune","point","etoile"],["#b8943f","#141c33","#b8943f","#141c33"]],
-  retro:[["arc","vague","disque","fleur"],["#b0471c","#d98a23","#6b4a2b","#b0471c"]],
-  foret:[["triangle","feuille","tige","point"],["#3d5a4a","#a2441f","#24272e","#a2441f"]],
-  geo:[geometrie,["var(--c1)","var(--c2)","var(--c1)","var(--c2)"]],
-  sobre:[["point","disque","point","carre"],["var(--c2)","var(--c1)","var(--c1)","var(--c2)"]]};
-Object.assign(MOTIFS,{aqua1:MOTIFS.pinceau,aqua2:MOTIFS.papiers,aqua3:MOTIFS.pinceau,aqua4:MOTIFS.papiers,confettis:MOTIFS.memphis,popgrille:MOTIFS.memphis,vagues:MOTIFS.retro,diagonales:MOTIFS.bauhaus});
-/* arrangements dans une bande de 64 × 7 : [pièce, x, y, taille, angle] */
-const ARRANGEMENTS=[
-  [[0,25,3.8,.6,0],[1,32,3.4,.7,0],[2,39,3.8,.55,15]],
-  [[3,18,3.5,.35,0],[0,25,3.5,.45,0],[1,32,3.5,.65,0],[0,39,3.5,.45,180],[3,46,3.5,.35,0]],
-  [[2,32,3.5,.7,0],[3,24,4.5,.4,0],[3,40,2.5,.4,0]],
-  [[0,13,4.2,.45,-20],[3,21,2,.35,0],[1,28,4,.55,10],[2,38,3,.5,45],[3,45,5,.4,0],[0,52,3,.4,90]],
-  [[1,17,3.5,.65,0],["-",24,3.5,16],[1,47,3.5,.65,180]],
-  [["-",8,3.5,18],[2,32,3.5,.7,0],["-",38,3.5,18]],
-  [[0,18,4.6,.3,0],[0,25,4.1,.42,15],[0,33,3.6,.55,30],[0,43,3.2,.7,45]],
-  [[2,20,2.4,.45,0],[0,28,4.6,.45,90],[2,36,2.4,.45,180],[0,44,4.6,.45,270]],
-  [[0,12,3.5,.55,0],[3,18,4.5,.35,0],[3,46,2.5,.35,0],[1,52,3.5,.55,90]],
-  [[0,32,3.5,.75,0],[3,23,3.5,.3,0],[3,41,3.5,.3,0]]];
+  /* Aquarelles */
+  aqua1:[["lavis","tige","luneTrait","aster","eclats","pinceau","etoile5","griffon"],["#bd8a37","#3a4a60","#b4674c","#8fa389"],"organique"],
+  aqua2:[["eclats","lavis","tache","griffon","pinceau","goutte","point"],["#bd8a37","#b4674c","#8fa389","#3a4a60"],"organique"],
+  aqua3:[["pinceau","pinceauDoub","lavis","eclats","griffon","tache","goutte"],["#3a4a60","#bd8a37","#b4674c","#8fa389"],"organique"],
+  aqua4:[["tache","lavis","pinceau","griffon","eclats","galet","goutte"],["#b4674c","#bd8a37","#3a4a60","#8fa389"],"organique"],
+  /* Pop & rétro (images) */
+  confettis:[["confetti","grille","zigzag","demiRaye","croix","equerre","serpentin","pois"],["#25306f","#f05d5e","#f4c93d","#57c59d"],"pop"],
+  popgrille:[["grille","triangle","demi","vagueDoub","zigzagDoub","fanion","rayures","anneau"],["#1d3a8f","#e8544b","#f2c938","#4ac495"],"pop"],
+  vagues:[["vagueDoub","damier","arc","etoile","etoile8","marguerite","volute","bourgeon"],["#b0471c","#d98a23","#6f8242","#5a2a18"],"pop"],
+  diagonales:[["rayures","grille","demi","triangle","disque","escalier","pilule","carre"],["#17496b","#ad3a24","#d9a52c","#1d1f21"],"geo"],
+  /* Illustré (images) */
+  folklune:[["champi","lune","fougere","soleil","baies","tulipe","etoile","etoile8"],["#c9705c","#c2952f","#6f8044","#14234a"],"folk"],
+  folk:[["tulipe","clochette","coeur","rosette","fleur","rameau","rinceau","baies"],["#c4533a","#3f6a49","#d99a2b","#1f304a"],"folk"],
+  nuit:[["soleil","planete","phases","palme","etoile8","etoile","losange","constell"],["#b8943f","#141c33","#d4b464","#2e3a59"],"celeste"],
+  retro:[["marguerite","champi","volute","vagueDoub","etoile5","feuilleDent","pois","fleur"],["#c85224","#d99a2b","#6c7c3e","#4d291a"],"pop"],
+  foret:[["sapin","fougere","oiseau","soleilOndo","rameau","sapinFin","oiseauV","herbe"],["#24272e","#a2441f","#c8962e","#3d5a4a"],"folk"],
+  /* Épuré & Artistique (dessinés) */
+  galets:[["galet","herbe","galetCreux","feuille","boucle","point"],["#ca8161","#3b3a35","#a4ac98","#8c543e"],"epure"],
+  visage:[["oeil","boucle","arche","galet","galetCreux","vague","point"],["#e6c17b","#262522","#405958","#8a6414"],"epure"],
+  pinceau:[["tache","pinceau","luneTrait","aster","etoile5","tige","griffon"],["#c0816a","#3a4a60","#bd8a37","#2b2a28"],"organique"],
+  papiers:[["papier","tache","herbe","baies","eclats","galetCreux","point"],["#b4674c","#394b63","#bd8a37","#9dab94"],"organique"],
+  /* Botanique */
+  olivier:[["feuille","olive","rameau","tige","bourgeon","point"],["#a9c3a4","#56705f","#b4c9d1","#c4a58c"],"epure"],
+  eucalyptus:[["euca","rameau","tige","bourgeon","baies","point"],["#b4c9d1","#4f6b76","#c4e4d6","#c4a58c"],"epure"],
+  /* Géométrique */
+  affiche:[["arche","escalier","grille","rayures","disque","lune","carre"],["#c24a30","#d6a02e","#3b573b","#22407a"],"geo"],
+  primaires:[["demi","pilule","disque","quart","anneau","carre"],["#ff6e48","#215ce0","#fcd02c","#111a3d"],"geo"],
+  bauhaus:[["quart","demi","triangle","damier","rayures","escalier","disque","pois"],["#d04a2f","#1d3f6e","#e0b64e","#23424c"],"geo"],
+  cercles:[["disque","anneau","pilule","quart","demi","point"],["#f7b829","#1546ad","#1546ad","#d4961a"],"geo"],
+  soleil:[["soleilDemi","arc","disque","carre","pilule","point"],["#f4b728","#1846a8","#d89b14","#1846a8"],"geo"],
+  /* Coloré */
+  collage:[["fougere","arche","fleur","lune","etoile","vagueDoub","pois","quart"],["#2f6b57","#d9622b","#1f2f47","#e9b23c"],"folk"],
+  memphis:[["mGelule","mGeluleVert","mArche","mArcheBi","mDamier","mDamierDemi","mRuban","mZigzag","mZigzagDoub","mTriangle","mTriangle3","mRectRaye","mDemiPois","mEventail","mEclair","mEtoilePop","mCercleOmbre","mAnneauPop","mLosangePop","mEscalierPop","mConfettiMix","mPoisPop","mGrillePop","mVagueTri","mCroixPop","mEquerrePop","mDrapeauPop","mSpiralePop"],["#fb7da6","#5fdcae","#a888d8","#f8e36a"],"pop","#1f1a42"],
+  fleurs70:[["fleur","cible","etoile","vagueDoub","arc","soleil","pois"],["#f42a86","#fb6a0d","#1450c8","#10a85c"],"pop"],
+  /* Minimalistes */
+  geo:[["quart","disque","anneau","carreFin","losange","demi","point"],["var(--c1)","var(--c2)","var(--c1)","var(--c2)"],"epure"],
+  sobre:[["losange","anneau","point","carreFin","etoile","disque"],["var(--c2)","var(--c1)","var(--c1)","var(--c2)"],"epure"]
+};
+/* micro-compositions aérées sur 64 × 8 (1 à 3 éléments max) : [slot, x, y, taille, angle] ; "-" = fin filet */
+const COMPOS=[
+  [[0,32,4,.68,0]],                                                                          // 0 : solo centré
+  [["-",14,4,11],[0,32,4,.66,0],["-",39,4,11]],                                              // 1 : solo encadré de filets
+  [[0,25,4,.62,-6],[1,39,4,.54,8]],                                                          // 2 : duo équilibré
+  [[0,27,3.7,.66,0],[1,37,4.8,.42,14]],                                                      // 3 : héros + micro-accent bas
+  [[1,22,4.4,.42,-12],[0,32,3.8,.68,0],[1,42,4.4,.42,12]],                                   // 4 : trio symétrique léger
+  [[0,21,4.2,.56,-8],[1,32,3.4,.62,0],[2,43,4.3,.52,10]],                                    // 5 : trio en arche douce
+  [[0,18,4,.6,0],["-",26,4,12],[1,46,4,.6,0]],                                               // 6 : duo relié par un filet
+  [[0,29,4,.64,0],[1,36,2.8,.34,0],[2,40,5,.38,0]],                                          // 7 : grappe asymétrique
+  [[0,22,4.8,.48,-10],[1,32,3.9,.58,0],[2,42,3.1,.48,10]],                                   // 8 : diagonale montante
+  [["-",11,4,15],[0,32,4,.62,0],[1,39,2.8,.32,0],["-",44,4,9]],                              // 9 : asymétrique fileté
+  [[0,24,3.4,.54,0],[1,34,4.8,.46,0],[2,43,3.5,.44,0]],                                      // 10 : rythme ondulé
+  [[0,28,4,.58,-5],[1,38,4,.58,5]],                                                          // 11 : couple jumeau
+  [[0,19,4.2,.52,-12],[1,30,4.5,.36,0],[2,41,3.6,.64,8]],                                    // 12 : crescendo léger
+  [[0,22,3.8,.62,0],[1,35,3.2,.38,16],[2,42,4.8,.48,-12]],                                   // 13 : constellation libre
+  [[0,32,4,.7,0],["-",20,4,6],["-",38,4,6]],                                                 // 14 : médaillon court
+  [[0,26,4.6,.5,-8],[1,35,3.2,.62,6]]                                                        // 15 : duo décalé en hauteur
+];
+/* compositions un peu plus amples pour le mode généreux et le dos (96 × 8, 2 à 4 éléments très espacés) */
+const COMPOS_LARGE=[
+  [[0,22,4.2,.56,-6],[1,48,3.8,.66,0],[2,74,4.2,.56,6]],                                     // 0 : trio large respirant
+  [["-",10,4,16],[0,36,4,.58,-6],[1,60,4,.58,6],["-",70,4,16]],                              // 1 : duo fileté ample
+  [[0,18,4.3,.54,-8],[1,42,3.5,.58,6],[2,70,4.2,.62,0]],                                     // 2 : trio asymétrique
+  [[0,22,4,.6,0],["-",34,4,10],[1,50,3.8,.64,0],["-",62,4,10],[2,78,4,.56,0]],               // 3 : triptyque relié
+  [[0,18,4,.54,0],[1,38,4.6,.46,10],[2,58,3.5,.64,0],[3,78,4.2,.52,-8]],                     // 4 : guirlande douce 4 touches
+  [[0,20,4.6,.48,-6],[1,44,3.8,.6,4],[2,72,3.6,.56,8]],                                      // 5 : vague ascendante
+  [[0,26,3.8,.62,0],[1,48,4.6,.46,-8],[2,70,3.9,.6,6]],                                      // 6 : duo + écho central
+  [[0,16,4,.56,-6],[1,38,4.5,.46,8],[2,60,3.6,.64,0],[3,80,4.3,.5,-8]],                      // 7 : quatre notes aérées
+  [["-",14,4,14],[0,38,4,.62,-5],[1,58,4,.62,5],["-",68,4,14]],                              // 8 : couple encadré
+  [[0,22,4,.56,0],[1,44,3.4,.48,8],[2,64,4.5,.5,-8],[3,80,3.9,.56,0]]                        // 9 : balancier 4 pièces
+];
+const FAMILLES={
+  epure:[0,1,2,3,4,6,8,9,11,14,15],
+  celeste:[0,1,3,4,5,6,7,9,13,14,15],
+  organique:[0,2,3,5,7,8,10,12,13,15],
+  folk:[1,2,3,4,5,6,8,10,12,13,14,15],
+  geo:[0,1,2,4,6,8,9,11,12,14,15],
+  pop:[0,2,3,5,7,8,10,11,12,13,15]
+};
+/* hachage déterministe 32-bit + tirage par paquets complets (deck shuffle) sans répétition proche */
+const hache=(a,b=0)=>{ let x=(Math.imul(a^0x9e3779b9,2654435761)^Math.imul(b^0x85ebca6b,2246822519))>>>0; x^=x>>>16; x=Math.imul(x,2246822519)>>>0; return (x^(x>>>13))>>>0; };
+let DECOR_SLOT=0;
+const CACHE_DECK=new Map();
+function paquetPieces(pieces,cleH,b){
+  const cleD=cleH+":"+b+":"+pieces.length;
+  if(CACHE_DECK.has(cleD)) return CACHE_DECK.get(cleD);
+  const deck=pieces.map((p,i)=>({p,k:hache(b*131+17,cleH+i*97)})).sort((a,b)=>a.k-b.k).map(x=>x.p);
+  let res=deck;
+  if(b>0&&pieces.length>4){
+    const m=Math.floor(pieces.length/2);
+    const prev=new Set(paquetPieces(pieces,cleH,b-1).slice(-m));
+    const debut=[], fin=[];
+    deck.forEach(p=>(prev.has(p)?fin:debut).push(p));
+    res=debut.concat(fin);
+  }
+  CACHE_DECK.set(cleD,res);
+  return res;
+}
+function piocherPiece(pieces,cleH){
+  const L=pieces.length, s=DECOR_SLOT++;
+  return paquetPieces(pieces,cleH,Math.floor(s/L))[s%L];
+}
 const genereux=()=>O.rappels==="genereux" || (O.rappels==="auto" && !IMAGES_ABSENTES.has(O.couv) && CHARGEES.includes(O.couv));
-/* genre : "pied" (une bande), "frise" (trois), "entre" (deux, entre les textes d'un en-tête), "grand" (le dos) */
+/* genre : "pied" (1-3 éléments), "frise" (2-4 éléments aérés sur 96 mm), "entre" (1-2 micro-éléments), "grand" (dos) */
 function decor(n,genre){
   const cle=IMAGES_ABSENTES.has(O.couv)?"geo3":O.couv;
-  let [pieces,couleurs]=MOTIFS[cle]||MOTIFS[cle.startsWith("geo")||cle==="grille"?"geo":"sobre"];
-  if(O.theme!=="auto") couleurs=["var(--c2)","var(--c1)","var(--c2)","var(--c1)"];   // couleurs choisies à la main : les rappels suivent
-  const taille=genereux()?1.18:1.12;
-  const bande=k=>ARRANGEMENTS[genre==="grand"?3:k%ARRANGEMENTS.length].map(a=>a[0]==="-"
-    ? trait(`M${a[1]} ${a[2]}h${a[3]}`,"var(--c2)",.25)
-    : `<g transform="translate(${a[1]} ${a[2]}) rotate(${a[4]}) scale(${(a[3]*taille).toFixed(2)})">${PIECES[pieces[(a[0]+k)%4]](couleurs[(a[0]+k)%4])}</g>`).join("");   // les pièces tournent d'une page à l'autre
-  const nb=genre==="frise"?3:genre==="entre"?2:1;
-  const dessin=Array.from({length:nb},(_,i)=>`<g transform="translate(${i*50} 0)">${bande(n+i*3)}</g>`).join("");
-  return `<svg class="decor${nb>1?" "+genre:""}" viewBox="4 0 ${56+(nb-1)*50} 7" aria-hidden="true">${dessin}</svg>`;
+  const cleM=MOTIFS[cle]?cle:(cle.startsWith("geo")||cle==="grille"?"geo":"sobre");
+  let [pieces,couleurs,fam,encre]=MOTIFS[cleM];
+  if(O.theme!=="auto"){
+    couleurs=["var(--c2)","var(--c1)","color-mix(in srgb,var(--c2) 55%,#fff)","color-mix(in srgb,var(--c1) 50%,#fff)"];
+    encre="var(--c1)";
+  }
+  const selG={pied:11,frise:23,entre:37,grand:53}[genre]||11;
+  const cleH=[...cleM].reduce((s,c)=>s*31+c.charCodeAt(0),7);
+  const large=genre==="frise"||genre==="grand", W=large?96:64;
+  let compo;
+  if(genre==="grand") compo=COMPOS_LARGE[4];
+  else if(genre==="entre"){
+    const minis=[0,0,2,3,11,15];   // en-têtes : 1 à 2 éléments max, très léger
+    compo=COMPOS[minis[(n*5+selG)%minis.length]];
+  }else if(large){
+    compo=COMPOS_LARGE[(n*7+cleH)%COMPOS_LARGE.length];
+  }else{
+    const pool=FAMILLES[fam]||FAMILLES.epure;
+    compo=COMPOS[pool[(n*7+cleH)%pool.length]];
+  }
+  // attribue une pièce fraîche du paquet à chaque slot distinct de la composition
+  const slots={};
+  compo.forEach(a=>{ if(a[0]!=="-" && !(a[0] in slots)) slots[a[0]]=piocherPiece(pieces,cleH); });
+  const miroir=genre!=="grand"&&(hache(n,selG+cleH)&1);
+  const echelle=genre==="entre"?.9:genre==="grand"?1.18:large?1.02:.98;
+  const baseC=hache(n,selG+101)%couleurs.length;
+  const dessin=compo.map((a,idx)=>{
+    if(a[0]==="-"){
+      const x=miroir?W-a[1]-a[3]:a[1];
+      return trait(`M${x} ${a[2]}h${a[3]}`,"var(--c2)",.28);
+    }
+    const nom=slots[a[0]];
+    const c1=couleurs[(baseC+a[0])%couleurs.length], c2=couleurs[(baseC+a[0]+1)%couleurs.length];
+    const x=miroir?W-a[1]:a[1];
+    const jitter=DROITES.has(nom)?0:(((hache(n*13+idx,selG)%17)-8));
+    const ang=DROITES.has(nom)?0:(miroir?-a[4]:a[4])+jitter;
+    const sc=(a[3]*echelle).toFixed(2);
+    return `<g transform="translate(${x.toFixed(1)} ${a[2]}) rotate(${ang}) scale(${sc})">${PIECES[nom](c1,c2,encre)}</g>`;
+  }).join("");
+  const cls=genre==="frise"?" frise":genre==="entre"?" entre":"";
+  const vb=genre==="grand"?"0 -3 96 14":`0 -2 ${W} 12`;
+  return `<svg class="decor${cls}" viewBox="${vb}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${dessin}</svg>`;
 }
-/* discrets : une bande en pied, et un motif en tête des pages de notes et d'objectifs.
-   généreux : une frise sur toute la largeur et un motif dans chaque en-tête, y compris celui des notes de la semaine. */
+/* discrets : une petite composition en pied, et un micro-rappel en tête des pages Notes, Objectifs et Grandes cases.
+   généreux : une composition aérée en pied et un seul micro-rappel par page (dans Notes à droite, dans l'en-tête sinon). */
 function avecDecor(html,n){
   if(O.rappels==="non" || n===1 || /class="page \w+ (blanche|dos)/.test(html)) return html;
-  const g=genereux(), libre=/<span class="sem">Notes<\/span>|<span class="mt-nom">Objectifs/.test(html);
-  if(g||libre) html=html
-    .replace(/(<div class="entete"><span class="sem">[^<]*<\/span>)/,(m,a)=>a+decor(n+5,"entre"))
-    .replace(/(<div class="mois-tete">.*?<span class="mt-an">[^<]*<\/span>)/,(m,a)=>a+decor(n+5,"entre"));
-  if(g&&O.weekend!=="colonnes") html=html.replace('<div class="notes-tete">Notes',m=>m+decor(n+2,"entre"));
+  const g=genereux(), libre=/<span class="sem">Notes<\/span>|<span class="mt-nom">Objectifs|<div class="mois-tete">/.test(html);
+  const aNotes=g&&O.weekend!=="colonnes"&&html.includes('<div class="notes-tete">Notes');
+  if(aNotes) html=html.replace('<div class="notes-tete">Notes',m=>m+decor(n,"entre"));
+  else if(g||libre) html=html
+    .replace(/(<div class="entete"><span class="sem">[^<]*<\/span>)/,(m,a)=>a+decor(n,"entre"))
+    .replace(/(<div class="mois-tete">.*?<span class="mt-an">[^<]*<\/span>)/,(m,a)=>a+decor(n,"entre"));
   return html.replace('<div class="pied">',()=>`${decor(n,g?"frise":"pied")}<div class="pied">`);
 }
 
@@ -1375,6 +1566,7 @@ function construire(){
   partie("dos");
   c.push(n=>dosCouv(n));
   NB=c.length;
+  DECOR_SLOT=0;
   return c.map((f,i)=>avecDecor(f(i+1),i+1));
 }
 
@@ -1444,8 +1636,11 @@ function majCalendriers(){
   document.querySelector('[data-partie="finMois"]').hidden=m2===11;
   el("aideDebut").textContent=!double?"Juste avant les semaines":entiere?"Toute l'année est déjà au-dessus. Utile surtout en « Grandes cases », pour écrire."
     :O.debut!=="aucune"?"Ces mois sont déjà dans l'année complète au-dessus : ils seront en double.":"Juste avant les semaines";
+  const premier=VACANCES.reduce((m,v)=>!m||v[2]<m?v[2]:m,"");
   const dernier=VACANCES.reduce((m,v)=>v[3]>m?v[3]:m,""), vise=O.annee+(O.anneeSuiv!=="aucune"?1:0);
-  el("avisAnnee").textContent=O.vacances&&dernier<`${vise}-10-01`
+  el("avisAnnee").textContent=!O.vacances?"":premier>`${O.annee}-02-01`
+    ?`Vacances scolaires disponibles à partir de ${MOIS[+premier.slice(5,7)-1].toLowerCase()} ${premier.slice(0,4)} seulement.`
+    :dernier<`${vise}-10-01`
     ?`Vacances scolaires publiées jusqu'à ${MOIS[+dernier.slice(5,7)-1].toLowerCase()} ${dernier.slice(0,4)} seulement : rien n'est affiché au-delà.`:"";
   const nb={anneeCour:12,debut:m2-m1+1,fin:11-m2,anneeSuiv:12}, parPage={mois6:6,mois3:3,mois1:1};
   IDS_CAL.forEach(id=>el(id).parentElement.querySelectorAll(".choix button").forEach(b=>{
@@ -1510,6 +1705,14 @@ function lireOptions(){
   if(O.h2<=O.h1){ O.h2=O.h1+1; el("h2").value=O.h2; }
 }
 
+let AVIS_IMAGE_PERSO="";
+function majFondPerso(){
+  O.fondCouleur=el("fondCouleur").value;
+  try{ localStorage.setItem("agenda-options-v2",JSON.stringify(O)); }catch(e){}
+  el("habillage").textContent=`.scene{${habillage(O.couv,O.theme)}${fondPages(O.couv)}}`;
+  el("avisFond").textContent=O.papier==="perso"&&clarte(O.fondCouleur)<.6?"Couleur foncée : ce que vous écrirez dessus se lira mal.":"";
+}
+
 function rendre(){
   lireOptions();
   try{ localStorage.setItem("agenda-options-v2",JSON.stringify(O)); }catch(e){}
@@ -1523,10 +1726,14 @@ function rendre(){
   document.documentElement.style.setProperty("--papier-nu",nu);
   document.body.dataset.reliure=O.reliure?O.mode:"";
   el("zoneImage").style.display = O.couv==="perso" ? "" : "none";
+  const weCol=O.weekend==="colonnes";
+  el("todo").disabled=weCol; el("mini").disabled=weCol;
+  el("aideWe").textContent=weCol?"En mode « Colonnes », priorités/to-do et mini-calendrier sont masqués pour laisser place aux colonnes Samedi et Dimanche.":"";
   const p=construire().map((h,i)=>h.replace("<section ",`<section data-i="${i}" `)), N=p.length;
   el("ouvrirGalerie").textContent=`${el("couv").selectedOptions[0].textContent} — changer…`;
   el("avisCouv").textContent=IMAGES_ABSENTES.has(O.couv)?"Cette image de couverture ne se charge pas ici : « Grand disque » est affichée à sa place. Votre choix est conservé."
-    :O.couv in IMAGES?"Cette image contient déjà son texte : titre, nom et période n'y sont pas ajoutés."+(ANNEE_IMAGE[O.couv]!==O.annee?` Elle affiche « ${ANNEE_IMAGE[O.couv]} », pas ${O.annee}.`:""):"";
+    :O.couv in IMAGES?"Cette image contient déjà son texte : titre, nom et période n'y sont pas ajoutés."+(ANNEE_IMAGE[O.couv]!==O.annee?` Elle affiche « ${ANNEE_IMAGE[O.couv]} », pas ${O.annee}.`:"")
+    :O.couv==="perso"?AVIS_IMAGE_PERSO:"";
   majCalendriers();
   let feuilles="", doubles="";
   if(O.mode==="livret"){
@@ -1553,16 +1760,18 @@ function rendre(){
   const sortie=el(planches?"planches":"scene");
   const carton=O.carton==="oui", choix=carton?O.imprime:"tout";
   el("zoneImprime").style.display=carton?"":"none";
+  const pages=[...sortie.querySelectorAll(O.mode==="livret"?".feuille":".page")];
   if(carton){
     // les blocs « couverture » : en spirale les pages 1, 2, avant-dernière et dernière ; en livret la feuille extérieure
-    const pages=[...sortie.querySelectorAll(O.mode==="livret"?".feuille":".page")];
     const ext=O.mode==="livret"?[0,1]:[0,1,pages.length-2,pages.length-1];
     pages.forEach((b,i)=>b.classList.add(ext.includes(i)?"p-couv":"p-int"));
-    if(choix==="interieur") pages.filter((b,i)=>!ext.includes(i)).pop().classList.add("p-fin");   // pas de page vide à la fin
     el("aide").textContent+=choix==="couv"?" → Seules les couvertures sortiront : mettez le carton dans le bac, en recto-verso."
       :choix==="interieur"?" → Seul l'intérieur sortira : remettez le papier normal."
       :" Pour le carton : lancez d'abord « les couvertures seules », puis « l'intérieur seul ».";
   }
+  const imprimees=carton&&choix==="couv"?pages.filter(b=>b.classList.contains("p-couv"))
+    :carton&&choix==="interieur"?pages.filter(b=>b.classList.contains("p-int")):pages;
+  imprimees.at(-1)?.classList.add("p-fin");   // pas de page vide à la fin
   if(IMAGES_ABSENTES.has(O.couv)) el("aide").textContent+=" Attention : votre image de couverture ne se charge pas ici, c'est « Grand disque » qui sortira.";
   document.body.dataset.imprime=choix;
   const d=SECTIONS[REPERE.partie];
@@ -1571,8 +1780,17 @@ function rendre(){
 }
 
 /* ============ Vacances scolaires en direct (API ouverte de l'Éducation nationale, sans clé) ============ */
+const CLE_VAC="agenda-vacances-v1", TTL_VAC=7*864e5;
 async function chargerVacances(){
   const etat=t=>{ const e=el("etatVac"); if(e) e.textContent=t; };
+  try{
+    const cache=JSON.parse(localStorage.getItem(CLE_VAC)||"null");
+    if(cache&&Array.isArray(cache.donnees)&&cache.donnees.length>=20&&Date.now()-cache.t<TTL_VAC){
+      VACANCES.length=0; VACANCES.push(...cache.donnees);
+      etat("Dates à jour (Éducation nationale, en cache).");
+      return;
+    }
+  }catch(e){}
   try{
     const paris=x=>new Date(x).toLocaleDateString("sv-SE",{timeZone:"Europe/Paris"});
     const base="https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-calendrier-scolaire/records";
@@ -1587,9 +1805,10 @@ async function chargerVacances(){
     }
     if(out.length<20) throw new Error("trop peu de données");
     VACANCES.length=0; VACANCES.push(...out);
+    try{ localStorage.setItem(CLE_VAC,JSON.stringify({t:Date.now(),donnees:out})); }catch(e){}
     etat("Dates à jour (Éducation nationale, en direct).");
     rendre();
-  }catch(e){ etat("Hors connexion : dates intégrées à l'agenda (jusqu'à l'été 2028)."); }
+  }catch(e){ etat("Hors connexion : dates intégrées à l'agenda (2026 à été 2028)."); }
 }
 
 /* ============ Initialisation ============ */
@@ -1612,29 +1831,32 @@ function appliquer(s){   // ne reprend que les valeurs encore valides : un régl
 let PREMIERE_VISITE=false;
 try{
   const s=JSON.parse(localStorage.getItem("agenda-options-v2")||"null");
-  PREMIERE_VISITE=!s;
+  PREMIERE_VISITE=!s&&!localStorage.getItem("agenda-visite");
   if(s&&s.theme==="marine"&&!localStorage.getItem("agenda-maj-habillage")) s.theme="auto";   // « Marine » était la valeur d'office
   if(s&&s.onglets==="non"&&!localStorage.getItem("agenda-maj-reperes")) s.onglets="marge";   // une seule fois : un « Aucun » choisi ensuite est gardé
   appliquer(s);
+  localStorage.setItem("agenda-visite","1");
   localStorage.setItem("agenda-maj-reperes","1");
   localStorage.setItem("agenda-maj-habillage","1");
 }catch(e){}
 
 /* réglages nommés */
 const CLE_PRESETS="agenda-reglages-nommes";
-const lirePresets=()=>{ try{ return JSON.parse(localStorage.getItem(CLE_PRESETS)||"{}")||{}; }catch(e){ return {}; } };
+const estObjet=x=>typeof x==="object"&&x!==null&&!Array.isArray(x);
+const lirePresets=()=>{ try{ const o=JSON.parse(localStorage.getItem(CLE_PRESETS)||"{}"); return estObjet(o)?o:{}; }catch(e){ return {}; } };
 const ecrirePresets=o=>{ try{ localStorage.setItem(CLE_PRESETS,JSON.stringify(o)); }catch(e){ alert("Impossible d'enregistrer dans ce navigateur : utilisez « Sauvegarder dans un fichier »."); } };
 function majPresets(choix){
   const l=lirePresets(), sel=el("preset");
-  sel.innerHTML='<option value="">— Aucun choisi —</option>'+Object.keys(l).map(n=>`<option>${n.replace(/[<&]/g,"")}</option>`).join("");
-  sel.value=choix&&l[choix]?choix:"";
+  sel.replaceChildren(new Option("— Aucun choisi —",""));
+  Object.keys(l).forEach(n=>sel.add(new Option(n,n)));
+  sel.value=choix&&Object.hasOwn(l,choix)?choix:"";
 }
-el("preset").addEventListener("change",e=>{ const l=lirePresets(), n=e.target.value; if(n&&l[n]){ appliquer(l[n]); rendre(); } });
+el("preset").addEventListener("change",e=>{ const l=lirePresets(), n=e.target.value; if(n&&Object.hasOwn(l,n)){ appliquer(l[n]); rendre(); } });
 el("presSave").addEventListener("click",()=>{
-  const n=(prompt("Nom de ces réglages (ex. : Agenda travail)")||"").trim().replace(/[<&]/g,"");
+  const n=(prompt("Nom de ces réglages (ex. : Agenda travail)")||"").trim();
   if(!n) return;
   const l=lirePresets();
-  if(l[n] && !confirm(`« ${n} » existe déjà. Le remplacer ?`)) return;
+  if(Object.hasOwn(l,n) && !confirm(`« ${n} » existe déjà. Le remplacer ?`)) return;
   lireOptions(); l[n]=O; ecrirePresets(l); majPresets(n);
 });
 el("presDel").addEventListener("click",()=>{
@@ -1654,27 +1876,47 @@ el("presFile").addEventListener("change",e=>{
   const r=new FileReader();
   r.onload=()=>{ try{
     const d=JSON.parse(r.result);
-    if(d.enregistres) ecrirePresets({...lirePresets(),...d.enregistres});
-    if(d.courant){ appliquer(d.courant); rendre(); }
+    if(!estObjet(d)||(!estObjet(d.courant)&&!estObjet(d.enregistres))) throw new Error("format");
+    if(estObjet(d.enregistres)){
+      const propres={};
+      Object.entries(d.enregistres).forEach(([k,v])=>{ if(estObjet(v)) propres[k]=v; });
+      ecrirePresets({...lirePresets(),...propres});
+    }
+    if(estObjet(d.courant)){ appliquer(d.courant); rendre(); }
     majPresets();
   }catch(x){ alert("Ce fichier n'est pas un fichier de réglages valide."); } e.target.value=""; };
   r.readAsText(f);
 });
 creerChoix();
 majPresets();
-// les couvertures en images ne sont proposées que si leurs fichiers sont là (ils ne sont pas tous partagés)
-Object.entries(IMAGES).forEach(([v,src])=>{ const i=new Image(); i.onerror=()=>{ IMAGES_ABSENTES.add(v); rendre(); if(el("galerie").open) remplirGalerie(); }; i.src=src; });
+// détection paresseuse des couvertures en images absentes (sans précharger les 14 fichiers au démarrage)
+let MAJ_IMG_TIMER=0, MAJ_IMG_RENDRE=false;
+function onErreurImage(e){
+  const v=e.target?.dataset?.imgCouv;
+  if(!v||IMAGES_ABSENTES.has(v)) return;
+  IMAGES_ABSENTES.add(v);
+  if(v===O.couv) MAJ_IMG_RENDRE=true;
+  clearTimeout(MAJ_IMG_TIMER);
+  MAJ_IMG_TIMER=setTimeout(()=>{
+    const r=MAJ_IMG_RENDRE; MAJ_IMG_RENDRE=false;
+    if(r) rendre();
+    if(el("galerie").open) remplirGalerie();
+  },60);
+}
+["scene","planches","galContenu"].forEach(id=>el(id).addEventListener("error",onErreurImage,true));
 function remplirGalerie(){
   const choisi=O.couv, vise=document.activeElement?.dataset?.couv;   // le redessin ne doit pas faire perdre la place au clavier
-  el("galContenu").innerHTML=STYLES.map(([style,liste])=>{
-    const vignettes=liste.filter(v=>!IMAGES_ABSENTES.has(v)||v===choisi).map(v=>{
-      const nom=el("couv").querySelector(`option[value="${v}"]`).textContent+(IMAGES_ABSENTES.has(v)?" (absente ici)":"");
-      O.couv=v; const apercu=couverture(1); O.couv=choisi;
-      return `<div class="vig${v===choisi?" choisie":""}" style="${habillage(v,"auto")}${fondPages(v)}"><div class="gal-page" aria-hidden="true" inert>${apercu}</div><div class="nom">${nom}</div><div class="accord" aria-hidden="true"><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--teinte)"></i><b>Lundi 4</b></div>
-        <button type="button" data-couv="${v}" aria-label="${nom}" aria-pressed="${v===choisi}"></button></div>`;
-    });
-    return vignettes.length?`<h3>${style}</h3><div class="vignettes">${vignettes.join("")}</div>`:"";
-  }).join("");
+  try{
+    el("galContenu").innerHTML=STYLES.map(([style,liste])=>{
+      const vignettes=liste.filter(v=>!IMAGES_ABSENTES.has(v)||v===choisi).map(v=>{
+        const nom=el("couv").querySelector(`option[value="${v}"]`).textContent+(IMAGES_ABSENTES.has(v)?" (absente ici)":"");
+        O.couv=v; const apercu=couverture(1,true);
+        return `<div class="vig${v===choisi?" choisie":""}" style="${habillage(v,"auto")}${fondPages(v)}"><div class="gal-page" aria-hidden="true" inert>${apercu}</div><div class="nom">${txt(nom)}</div><div class="accord" aria-hidden="true"><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--teinte)"></i><b>Lundi 4</b></div>
+          <button type="button" data-couv="${v}" aria-label="${txt(nom)}" aria-pressed="${v===choisi}"></button></div>`;
+      });
+      return vignettes.length?`<h3>${style}</h3><div class="vignettes">${vignettes.join("")}</div>`:"";
+    }).join("");
+  }finally{ O.couv=choisi; }
   if(vise) (el("galContenu").querySelector(`[data-couv="${vise}"]`)||el("galContenu").querySelector('[aria-pressed="true"]'))?.focus({preventScroll:true});
 }
 function ouvrirGalerie(){ remplirGalerie(); el("galerie").showModal(); el("galContenu").querySelector('[aria-pressed="true"]')?.focus(); }
@@ -1690,24 +1932,57 @@ el("galContenu").addEventListener("click",e=>{
 Promise.all(["400","500","800"].map(p=>document.fonts.load(`${p} 20px "Hanken Grotesk"`)).concat(["400","700","900"].map(p=>document.fonts.load(`${p} 20px "Bodoni Moda"`)),document.fonts.load('900 20px "Fraunces"'),document.fonts.load('500 20px "Cormorant Garamond"'),document.fonts.load('400 20px "Shrikhand"'),document.fonts.load('700 20px "Oswald"'))).then(()=>{ rendre(); if(el("galerie").open) remplirGalerie(); }).catch(()=>{});
 chargerVacances();
 [...IDS_LISTES,...IDS_COCHES].forEach(id=>el(id).addEventListener("change",()=>{ rendre(); cibler(id); }));
-IDS_TEXTES.forEach(id=>el(id).addEventListener("input",()=>{ rendre(); cibler(id); }));
+let DEBOUNCE_TXT=0;
+["titre","collection"].forEach(id=>el(id).addEventListener("input",()=>{ clearTimeout(DEBOUNCE_TXT); DEBOUNCE_TXT=setTimeout(()=>{ rendre(); cibler(id); },120); }));
+el("fondCouleur").addEventListener("input",majFondPerso);
+document.querySelectorAll("[data-mob]").forEach(b=>b.addEventListener("click",()=>{
+  const v=b.dataset.mob;
+  document.body.dataset.mobile=v;
+  document.querySelectorAll("[data-mob]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.mob===v));
+  if(v==="apercu") appliquerZoom();
+}));
 document.querySelectorAll("[data-partie]").forEach(b=>b.addEventListener("click",()=>{ el("msg").textContent=""; allerPage(SECTIONS[b.dataset.partie]); }));
 el("prec").addEventListener("click",()=>montrer(VUS[0]-1));
 el("suiv").addEventListener("click",()=>montrer(VUS[VUS.length-1]+1));
 el("scene").addEventListener("click",e=>{ if(TOUT||VUS.length<2) return; const k=blocs().findIndex(b=>b.contains(e.target)); if(k>=0) montrer(k); });
 el("tout").addEventListener("click",()=>{ TOUT=!TOUT; el("tout").textContent=TOUT?"Revenir à l'aperçu":"Voir tout l'agenda"; rendre(); if(TOUT) blocs()[BLOC].scrollIntoView({block:"center"}); else window.scrollTo(0,0); });
-addEventListener("keydown",e=>{ if(TOUT||el("galerie").open||/INPUT|SELECT/.test(e.target.tagName)||e.target.closest(".choix, dialog")) return; if(e.key==="ArrowLeft"&&VUS[0]>0) montrer(VUS[0]-1); if(e.key==="ArrowRight") montrer(VUS[VUS.length-1]+1); });
-el("reinit").addEventListener("click",()=>{ try{ localStorage.removeItem("agenda-options-v2"); }catch(e){} location.reload(); });
+addEventListener("keydown",e=>{ if(TOUT||el("galerie").open||/INPUT|SELECT|TEXTAREA|BUTTON|SUMMARY/.test(e.target.tagName)||e.target.closest(".choix, dialog")) return; if(e.key==="ArrowLeft"&&VUS[0]>0) montrer(VUS[0]-1); if(e.key==="ArrowRight") montrer(VUS[VUS.length-1]+1); });
+el("reinit").addEventListener("click",()=>{
+  if(!confirm("Revenir aux réglages d'origine ? Vos choix actuels et votre image personnelle seront effacés.")) return;
+  try{ localStorage.removeItem("agenda-options-v2"); localStorage.removeItem("agenda-image"); localStorage.setItem("agenda-visite","1"); }catch(e){}
+  location.reload();
+});
 el("imprimer").addEventListener("click",()=>window.print());
 // le navigateur nomme le PDF d'après le titre de la page : un nom court et exact le temps d'imprimer
 const TITRE_PAGE=document.title;
 addEventListener("beforeprint",()=>{ document.title=[O.titre,titrePeriode(),O.mode==="livret"?"livret A3":"",{couv:"couvertures",interieur:"intérieur"}[document.body.dataset.imprime]].filter(Boolean).join(" - "); });
 addEventListener("afterprint",()=>{ document.title=TITRE_PAGE; });
 try{ IMAGE_PERSO=localStorage.getItem("agenda-image")||""; }catch(e){}
+function reduireImage(dataUrl){
+  return new Promise(res=>{
+    const img=new Image();
+    img.onload=()=>{
+      const max=1600, w=img.naturalWidth, h=img.naturalHeight;
+      if(!w||!h||(w<=max&&h<=max&&dataUrl.length<1200000)) return res(dataUrl);
+      const ratio=Math.min(1,max/Math.max(w,h));
+      const c=document.createElement("canvas"); c.width=Math.round(w*ratio); c.height=Math.round(h*ratio);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      try{ res(c.toDataURL("image/jpeg",.86)); }catch(e){ res(dataUrl); }
+    };
+    img.onerror=()=>res(dataUrl);
+    img.src=dataUrl;
+  });
+}
 el("fichier").addEventListener("change",e=>{
   const f=e.target.files[0]; if(!f) return;
   const r=new FileReader();
-  r.onload=()=>{ IMAGE_PERSO=r.result; try{ localStorage.setItem("agenda-image",IMAGE_PERSO); }catch(x){} rendre(); };
+  r.onload=async ()=>{
+    IMAGE_PERSO=await reduireImage(r.result);
+    AVIS_IMAGE_PERSO="";
+    try{ localStorage.setItem("agenda-image",IMAGE_PERSO); }
+    catch(x){ AVIS_IMAGE_PERSO="Image trop lourde pour être mémorisée dans le navigateur : elle reste affichée pour cette session mais disparaîtra au rechargement."; }
+    rendre();
+  };
   r.readAsDataURL(f);
 });
 rendre();
