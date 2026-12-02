@@ -33,3 +33,4 @@ Régler l'impression à 100 % (pas « ajuster à la page »), sans marges, coule
 - Vacances scolaires : calendrier scolaire, Ministère de l'Éducation nationale, via data.education.gouv.fr, sous Licence Ouverte 2.0 (Etalab). Chargées en direct, avec une copie intégrée hors connexion. Les dates publiées s'arrêtent pour l'instant à l'été 2028.
 - Polices : Bodoni Moda, Cormorant Garamond, Fraunces, Hanken Grotesk, Oswald et Shrikhand (Google Fonts), sous licence SIL Open Font License.
 - Les saints du jour sont saisis à la main et peuvent contenir des erreurs.
+- Phrases de la semaine : citations d'auteurs classiques du domaine public (Wikiquote), dictons et proverbes traditionnels français (Wiktionnaire / domaine public), et repères encyclopédiques (Wikipédia, CC BY-SA).

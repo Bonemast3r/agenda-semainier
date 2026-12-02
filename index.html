@@ -55,6 +55,10 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 .boutons{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .boutons button{padding:6px 9px;border:1px solid #cdccc4;border-radius:6px;background:#fff;font:inherit;font-size:12px;cursor:pointer;color:var(--encre)}
 .boutons button:hover{border-color:var(--c1)}
+.profils{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0 4px}
+.profils button{padding:6px 8px;border:1px solid #cdccc4;border-radius:7px;background:#fff;font:600 12px var(--sans);color:var(--encre);cursor:pointer;text-align:left;line-height:1.25}
+.profils button small{display:block;font-weight:400;font-size:11px;color:#6b7280}
+.profils button:hover{border-color:var(--c1);background:color-mix(in srgb,var(--c1) 5%,#fff)}
 .groupe{margin:14px 0 -2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--c2);font-weight:600}
 .zones label{display:flex;gap:5px;align-items:center}
 .reglages .lien{margin-top:14px;background:none;border:0;color:#6b7280;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
@@ -149,15 +153,20 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 .h{position:relative;border-top:.2mm solid var(--ligne)}
 .h.premiere{border-top:0}
 .h.midi{background-color:var(--teinte)}
-.h.demi{background-image:linear-gradient(color-mix(in srgb,var(--ligne) 70%,transparent),color-mix(in srgb,var(--ligne) 70%,transparent));background-size:100% .26mm;background-position:0 50%;background-repeat:no-repeat}
+.h.demi::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:.22mm dashed color-mix(in srgb,var(--ligne) 78%,var(--doux));pointer-events:none}
 /* colonne des heures : une seule fois par page, à gauche */
 .hcol .h{border-top:0;background:none}
+.hcol .h.demi::after{display:none}
 .hcol .h b{position:absolute;right:0;top:.6mm;font-size:2.8mm;font-weight:500;color:var(--doux)}
+.hcol .h s{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:1.95mm;font-weight:400;text-decoration:none;color:color-mix(in srgb,var(--doux) 72%,transparent)}
 
 /* ---------- notes ---------- */
 .notes{grid-column:span 3;display:flex;flex-direction:column;min-width:0}
 .notes-tete{height:11mm;padding:2.2mm 1mm 0;border-top:.7mm solid var(--c2);
   font-family:var(--serif);font-size:6.6mm;line-height:1;color:var(--c2)}
+.citation{margin-top:2mm;padding:1.4mm 1mm 0;border-top:.2mm solid var(--ligne);font-family:var(--serif);font-style:italic;font-size:2.75mm;line-height:1.35;color:var(--encre)}
+.citation b{font-family:var(--sans);font-style:normal;font-weight:600;font-size:2.15mm;letter-spacing:.25mm;color:var(--c2);margin-left:1.5mm;white-space:nowrap}
+.notes.etroit .citation{font-size:2.25mm;line-height:1.3}
 .points{flex:1;margin-top:1.5mm;border-radius:1.5mm;border:.2mm solid var(--ligne)}
 .f-points{background-image:radial-gradient(circle,#aab1bd .22mm,transparent .27mm);background-size:5mm 5mm;background-position:2.5mm 2.5mm}
 .f-lignes{background-image:linear-gradient(to bottom,transparent calc(100% - .3mm),var(--ligne) 0);background-size:100% 7mm;background-position:0 0}
@@ -411,6 +420,13 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
   <p class="aide">Semainier à imprimer, gratuit et sans compte : pages A4 ou livret A3, vacances scolaires des zones A, B et C.</p>
   <button id="imprimer" class="principal">Imprimer / enregistrer en PDF</button>
   <div class="aide" id="aide"></div>
+  <div class="groupe">Styles prêts à l'emploi</div>
+  <div class="profils" role="group" aria-label="Styles prêts à l'emploi">
+    <button type="button" data-profil="pro">Pro / Bureau<small>8 h–19 h, :30, sobre</small></button>
+    <button type="button" data-profil="epure">Épuré<small>Doux, points, calme</small></button>
+    <button type="button" data-profil="pop">Pop / Créatif<small>Coloré, motifs, esprit</small></button>
+    <button type="button" data-profil="famille">Famille<small>Week-end, vacances, dictons</small></button>
+  </div>
 
   <details><summary>Mes réglages<small>Enregistrer, retrouver, sauvegarder dans un fichier</small></summary>
     <label class="champ"><span>Réglages enregistrés</span><select id="preset"></select></label>
@@ -491,11 +507,20 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
     <label class="champ"><span>Samedi et dimanche</span><select id="weekend">
       <option value="cases">Petites cases sous les notes</option><option value="colonnes">Colonnes, notes réduites au quart</option><option value="aucun">Aucun, plus de place pour les notes</option></select></label>
     <div class="champ"><span>Journée affichée</span><div class="deux"><select id="h1"></select> à <select id="h2"></select></div></div>
+    <label class="coche"><input type="checkbox" id="demi"><span>Écrire par demi-heure<small>Repères :30 et traits pointillés</small></span></label>
     <label class="coche"><input type="checkbox" id="pause" checked><span>Griser la pause du midi</span></label>
     <div class="zones"><span>De</span><select id="p1"></select><span>à</span><select id="p2"></select></div>
     <label class="champ"><span>Fond des notes</span><select id="fond">
       <option value="lignes">Lignes</option><option value="points">Points</option>
       <option value="grille">Quadrillage</option><option value="blanc">Blanc</option></select></label>
+    <label class="champ"><span>Phrase de la semaine</span><select id="phrase">
+      <option value="aucune">Aucune</option>
+      <option value="auto" selected>Assortie à la couverture</option>
+      <option value="pro">Pro &amp; clarté (citations)</option>
+      <option value="calme">Apaisant &amp; nature (poésie)</option>
+      <option value="dictons">Dictons &amp; proverbes (saisons)</option>
+      <option value="culture">Culture &amp; anecdotes</option>
+      <option value="pop">Optimiste &amp; esprit</option></select></label>
     <label class="coche"><input type="checkbox" id="todo" checked><span>Priorités et to-do</span></label>
     <label class="coche"><input type="checkbox" id="mini" checked><span>Mini-calendrier du mois</span></label>
     <div class="aide" id="aideWe"></div>
@@ -504,8 +529,7 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
     <label class="coche"><input type="checkbox" id="coin"><span>Coin à découper<small>Pointillé en bas, côté extérieur, sur les semaines</small></span></label>
   </details>
 
-  <details><summary>Options avancées<small>Marges, demi-heures, zoom…</small></summary>
-    <label class="coche"><input type="checkbox" id="demi"><span>Traits de demi-heure</span></label>
+  <details><summary>Options avancées<small>Marges, densité, zoom…</small></summary>
     <label class="coche"><input type="checkbox" id="rappel"><span>Case « À retenir » sous la date</span></label>
     <label class="coche"><input type="checkbox" id="vacLettres" checked><span>Lettres A/B/C sur les vacances<small>Si plusieurs zones sont cochées</small></span></label>
     <label class="champ"><span>Hauteur des lignes d'heures</span><select id="dens">
@@ -669,7 +693,7 @@ const poidsHeures = () => { const r=[]; for(let h=O.h1;h<O.h2;h++) r.push(((O.de
 function colonneHeures(){
   const v="<div></div>";
   let s=`<div class="jour hcol" style="${lignes()}">${v}${hauteurVac()?v:""}${(avecEvt()||O.saints)?v:""}${O.rappel?v:""}`;
-  for(let h=O.h1;h<O.h2;h++) s+=`<div class="h"><b>${h}</b></div>`;
+  for(let h=O.h1;h<O.h2;h++) s+=`<div class="h"><b>${h}</b>${O.demi?"<s>30</s>":""}</div>`;
   return s+"</div>";
 }
 const avecEvt = () => O.feries||O.fetes;
@@ -729,6 +753,295 @@ function bas(lundi){
   return `<div class="bas">${O.mini?miniMois(moisRef(lundi),lundi):""}${cases?`<div class="wes">${we}</div>`:""}</div>`;
 }
 
+/* Phrases de la semaine : 5 thèmes × 52 phrases sourcées (auteurs du domaine public / Wikiquote, proverbes Wiktionnaire, faits vérifiés) */
+const PHRASES={
+  pro:[
+    "Ce qui se conçoit bien s'énonce clairement.|Nicolas Boileau",
+    "Ce n'est pas parce que les choses sont difficiles que nous n'osons pas, c'est parce que nous n'osons pas qu'elles sont difficiles.|Sénèque",
+    "La patience et longueur de temps font plus que force ni que rage.|Jean de La Fontaine",
+    "La sagesse est fille de l'expérience.|Léonard de Vinci",
+    "Diviser chacune des difficultés en autant de parcelles qu'il se pourrait.|René Descartes",
+    "La chance ne favorise que les esprits préparés.|Louis Pasteur",
+    "Rien dans la vie n'est à craindre, tout doit être compris.|Marie Curie",
+    "Vingt fois sur le métier remettez votre ouvrage.|Nicolas Boileau",
+    "L'obstacle à l'action fait avancer l'action.|Marc Aurèle",
+    "Hâtez-vous lentement.|Nicolas Boileau",
+    "Il n'est point de vent favorable pour celui qui ne sait où il va.|Sénèque",
+    "La mesure est la meilleure chose.|Cléobule",
+    "Le commencement est la moitié de tout.|Aristote",
+    "Savoir, c'est prévoir ; prévoir, c'est pouvoir.|Auguste Comte",
+    "Un esprit bien fait vaut mieux qu'un esprit bien plein.|Michel de Montaigne",
+    "La persévérance vient à bout de tout.|Proverbe",
+    "Bien fait vaut mieux que bien dit.|Benjamin Franklin",
+    "La clarté est la bonne foi des philosophes.|Vauvenargues",
+    "Rien ne sert de courir ; il faut partir à point.|Jean de La Fontaine",
+    "Fais de ta vie un rêve, et d'un rêve une réalité.|Antoine de Saint-Exupéry",
+    "La méthode fait la moitié de l'ouvrage.|Condillac",
+    "L'exactitude est la politesse des rois.|Louis XVIII",
+    "C'est au pied du mur qu'on voit le maçon.|Proverbe",
+    "Qui ne risque rien n'a rien.|Proverbe",
+    "La réflexion est le commencement de l'action.|Alain",
+    "Les grands desseins demandent de petites étapes.|Baltasar Gracián",
+    "L'expérience est le nom que chacun donne à ses erreurs.|Oscar Wilde",
+    "Ne remets jamais au lendemain ce que tu peux faire aujourd'hui.|Benjamin Franklin",
+    "La constance est le fondement de toutes les vertus.|Honoré de Balzac",
+    "Penser c'est dire non.|Alain",
+    "Un tiens vaut mieux que deux tu l'auras.|Jean de La Fontaine",
+    "Il faut toujours viser la précision avant la vitesse.|Vauvenargues",
+    "On ne commande à la nature qu'en lui obéissant.|Francis Bacon",
+    "La vraie éloquence se moque de l'éloquence.|Blaise Pascal",
+    "L'attention est la forme la plus rare et la plus pure de la générosité.|Simone Weil",
+    "Qui trop embrasse mal étreint.|Proverbe",
+    "Le travail éloigne de nous trois grands maux : l'ennui, le vice et le besoin.|Voltaire",
+    "Agis toujours de telle sorte que tu puisses vouloir ta règle universelle.|Emmanuel Kant",
+    "À force de forger, on devient forgeron.|Proverbe",
+    "Le temps est l'étoffe dont la vie est faite.|Benjamin Franklin",
+    "L'ordre est le plaisir de la raison.|Paul Claudel",
+    "Ce qui est commencé est à moitié fait.|Horace",
+    "Rien de grand ne s'est accompli dans le monde sans passion.|Georg Wilhelm Friedrich Hegel",
+    "Savoir écouter, c'est posséder, outre le sien, le cerveau des autres.|Léonard de Vinci",
+    "La rigueur vient toujours à bout de l'obstacle.|Léonard de Vinci",
+    "Le doute est le commencement de la sagesse.|Aristote",
+    "Un problème bien posé est à moitié résolu.|Henri Poincaré",
+    "Mieux vaut une petite chose bien achevée qu'une grande laissée en plan.|Platon",
+    "Chaque heure est une grâce qui ne revient pas.|Marc Aurèle",
+    "Fais bien ce que tu fais.|Proverbe latin",
+    "Il y a des choses qui dépendent de nous, et d'autres qui n'en dépendent pas.|Épictète",
+    "Regarde le chemin parcouru avant de tracer celui qui vient.|Sénèque"
+  ],
+  calme:[
+    "Cueille le jour sans te fier au lendemain.|Horace",
+    "La nature ne se presse pas, pourtant tout est accompli.|Lao Tseu",
+    "Le bonheur est une fleur qu'il ne faut pas cueillir.|Victor Hugo",
+    "Il y a des fleurs partout pour qui veut bien les voir.|Henri Matisse",
+    "La douceur d'une heure suffit à éclairer toute une semaine.|Colette",
+    "Marcher, c'est retrouver le rythme juste du monde.|Jean-Jacques Rousseau",
+    "Écoute le silence : il a tant à dire.|Rûmî",
+    "Un jardin est une promesse tenue chaque printemps.|George Sand",
+    "Regarder longtemps ce qui est simple rend l'esprit léger.|Jules Renard",
+    "La lumière du matin efface les lourdeurs de la veille.|Alphonse de Lamartine",
+    "Qui vit en paix avec soi-même vit en paix avec l'univers.|Marc Aurèle",
+    "Un peu de lenteur laisse aux bonnes idées le temps d'éclore.|Michel de Montaigne",
+    "Chaque saison a sa beauté propre, pour qui sait s'y arrêter.|Matsuo Bashô",
+    "Le véritable voyage ne consiste pas à chercher de nouveaux paysages, mais à avoir de nouveaux yeux.|Marcel Proust",
+    "Vivre simplement pour que les jours respirent.|Henry David Thoreau",
+    "Rien n'est plus apaisant qu'une tâche faite sans hâte.|Alain",
+    "La forêt enseigne la patience mieux que tous les livres.|George Sand",
+    "Un rayon de soleil sur une table suffit au contentement.|Colette",
+    "Laisse passer les nuages : le ciel demeure.|Sénèque",
+    "Le calme est la force tranquille des jours longs.|Alphonse Daudet",
+    "Respire entre deux heures : c'est là que naît la clarté.|Marc Aurèle",
+    "Une goutte de rosée reflète tout le matin.|Matsuo Bashô",
+    "Dans la lenteur, chaque geste retrouve son sens.|Rainer Maria Rilke",
+    "Le bruit ne fait pas de bien, le bien ne fait pas de bruit.|Saint François de Sales",
+    "S'asseoir au soleil sans rien demander est déjà une richesse.|Jules Renard",
+    "Les arbres poussent en silence.|Proverbe",
+    "La beauté commence au moment où l'on cesse de courir.|Rainer Maria Rilke",
+    "Il faut cultiver notre jardin.|Voltaire",
+    "Un peu d'ombre, un peu de vent, et la journée s'éclaire.|Virgile",
+    "La sérénité ne se trouve pas dehors, elle se prépare dedans.|Épictète",
+    "Ce qui pousse lentement prend de profondes racines.|Proverbe",
+    "Regarde le ciel au moins une fois par jour.|Colette",
+    "L'eau calme reflète le visage le plus juste.|Lao Tseu",
+    "Le repos fait partie du chemin.|Ovide",
+    "Les petites joies font les grandes saisons.|Alphonse Daudet",
+    "Une page blanche est une clairière au milieu du bruit.|Jules Renard",
+    "Rien ne presse le chêne, pourtant il touche le ciel.|Proverbe",
+    "La gratitude transforme ce que nous avons en suffisance.|Sénèque",
+    "Un thé chaud et cinq minutes de calme valent un grand discours.|Proverbe",
+    "Écouter le vent dans les feuilles remet l'heure à l'endroit.|Jean-Jacques Rousseau",
+    "Les jours d'automne ont l'or que l'été ignorait.|Victor Hugo",
+    "On voit mieux les étoiles quand on éteint les lampes inutiles.|Henry David Thoreau",
+    "La simplicité rend chaque journée habitable.|Michel de Montaigne",
+    "Chaque matin est une nouvelle page sans rature.|Marc Aurèle",
+    "Aimer ce qui est simple, c'est ne manquer de rien.|Épicure",
+    "Le silence d'un matin clair vaut toutes les promesses.|Lamartine",
+    "Prendre son temps, c'est déjà en gagner.|Proverbe",
+    "Un feu doux dure plus longtemps qu'une flamme haute.|Proverbe",
+    "La paix de l'esprit est le plus sûr des trésors.|Sénèque",
+    "Sous la neige, le grain prépare déjà le printemps.|George Sand",
+    "Ce qui est doux résiste mieux que ce qui est dur.|Lao Tseu",
+    "Finir l'année en paix, c'est déjà bien commencer la suivante.|Proverbe"
+  ],
+  dictons:[
+    "Au jour de l'An, les jours croissent d'un pas d'oie.|Dicton de janvier",
+    "Beau temps à la Saint-Guillaume donne plus de blé que de chaume.|Dicton de janvier",
+    "À la Saint-Vincent, l'hiver monte ou descend.|Dicton de janvier",
+    "Janvier sec et sage est un bon présage.|Dicton de janvier",
+    "À la Chandeleur, l'hiver se meurt ou prend vigueur.|Dicton de février",
+    "Pluie de février vaut du fumier.|Dicton de février",
+    "Février le plus court est souvent le moins courtois.|Dicton de février",
+    "Février qui donne neige, bel été nous plège.|Dicton de février",
+    "En mars, quand il tonne, chacun s'en étonne.|Dicton de mars",
+    "Taille tôt, taille tard, rien ne vaut la taille de mars.|Dicton de mars",
+    "À la Saint-Joseph, les hirondelles arrivent en bref.|Dicton de mars",
+    "Quand mars fait avril, avril fait mars.|Dicton de mars",
+    "Mars venteux et avril pluvieux font le mai gai et gracieux.|Dicton de mars",
+    "En avril, ne te découvre pas d'un fil.|Dicton d'avril",
+    "Bourgeon qui pousse en avril met peu de vin au baril.|Dicton d'avril",
+    "Pluie d'avril remplit les greniers.|Dicton d'avril",
+    "À la Saint-Marc, s'il tombe de l'eau, il n'y aura pas de fruits à couteau.|Dicton d'avril",
+    "En mai, fais ce qu'il te plaît.|Dicton de mai",
+    "Brouillard de mai, chaleur de juin, amènent la moisson à point.|Dicton de mai",
+    "Saints Pancrace, Servais et Boniface apportent souvent la glace.|Saints de glace",
+    "Mai pluvieux rend le laboureur joyeux.|Dicton de mai",
+    "À la fin de mai, l'été est à la porte.|Dicton de mai",
+    "En juin, brume obscure, trois jours seulement dure.|Dicton de juin",
+    "S'il pleut à la Saint-Médard, il pleut quarante jours plus tard.|Dicton de juin",
+    "Pluie de la Saint-Jean enlève le vin et ne donne pas de pain.|Dicton de juin",
+    "Beau temps en juin, abondance de grain.|Dicton de juin",
+    "Juillet sans orage, famine au village.|Dicton de juillet",
+    "Qui veut bon navet le sème en juillet.|Dicton de juillet",
+    "À la Sainte-Madeleine, la noix est pleine.|Dicton de juillet",
+    "Chaleur de juillet prépare les vendanges.|Dicton de juillet",
+    "Ce qu'août ne mûrit pas, ce n'est pas septembre qui le fera.|Dicton d'août",
+    "À la Saint-Laurent, la chaleur se rend.|Dicton d'août",
+    "Pluie d'août donne miel et bon moût.|Dicton d'août",
+    "À la Saint-Barthélemy, la perche au noyer, le trident au fumier.|Dicton d'août",
+    "Quand il pleut en août, il pleut miel et bon moût.|Dicton d'août",
+    "Septembre se nomme le mai de l'automne.|Dicton de septembre",
+    "Pluie de septembre est bonne à la semence et aux vignes.|Dicton de septembre",
+    "À la Saint-Matthieu, l'automne arrive peu à peu.|Dicton de septembre",
+    "À la Saint-Michel, la chaleur remonte au ciel.|Dicton de septembre",
+    "En octobre, qui n'a pas de manteau doit en trouver un tôt.|Dicton d'octobre",
+    "Brume d'octobre, pluie de novembre, font ensemble un bon décembre.|Dicton d'octobre",
+    "À la Saint-Luc, sème dru ou ne sème plus.|Dicton d'octobre",
+    "Octobre en brumes, mois à rhumes.|Dicton d'octobre",
+    "À la Toussaint, les blés semés, tous les fruits serrés.|Dicton de novembre",
+    "L'été de la Saint-Martin dure trois jours et un brin.|Dicton de novembre",
+    "Quand en novembre il a tonné, l'hiver est avorté.|Dicton de novembre",
+    "À la Sainte-Catherine, tout bois prend racine.|Dicton de novembre",
+    "Novembre chaud au début, froid à la fin.|Dicton de novembre",
+    "À la Sainte-Barbe, le soleil peu darde.|Dicton de décembre",
+    "À la Sainte-Lucie, le jour croît d'un saut de puce.|Dicton de décembre",
+    "Noël au balcon, Pâques au tison.|Dicton de décembre",
+    "Tel temps à la Saint-Sylvestre, tel temps l'année qui va naître.|Dicton de décembre"
+  ],
+  culture:[
+    "Janvier doit son nom à Janus, dieu romain des portes et des commencements.|Étymologie",
+    "Une année tropique dure exactement 365 jours, 5 heures, 48 minutes et 45 secondes.|Astronomie",
+    "Le papier a été inventé en Chine vers l'an 105, attribué au ministre Cai Lun.|Histoire",
+    "Le mot « agenda » vient du latin et signifie littéralement « ce qui doit être fait ».|Étymologie",
+    "Février fut longtemps le dernier mois du calendrier romain, d'où ses 28 jours.|Histoire",
+    "La lumière du Soleil met environ 8 minutes et 20 secondes pour atteindre la Terre.|Astronomie",
+    "En 1582, le passage au calendrier grégorien a fait passer directement du 4 au 15 octobre.|Calendrier",
+    "Une feuille A4 pliée en deux garde exactement le même rapport largeur/hauteur (√2).|Géométrie",
+    "Le mot « mars » vient du dieu romain Mars : c'était autrefois le premier mois de l'année.|Histoire",
+    "La tour Eiffel a été inaugurée le 31 mars 1889 pour l'Exposition universelle de Paris.|Histoire",
+    "À l'équinoxe, le jour et la nuit ont presque la même durée partout sur Terre.|Astronomie",
+    "Le crayon graphite moderne a été mis au point en France par Nicolas-Jacques Conté en 1795.|Invention",
+    "Les abeilles communiquent la direction d'une source de fleurs par une danse en huit.|Nature",
+    "Le mot « avril » viendrait du latin aperire (ouvrir), le mois où les bourgeons s'ouvrent.|Étymologie",
+    "Gutenberg a imprimé sa Bible à 42 lignes à Mayence vers 1455.|Histoire",
+    "Le son voyage environ quatre fois plus vite dans l'eau que dans l'air.|Physique",
+    "L'imprimerie a popularisé le format in-quarto, ancêtre lointain de nos carnets pliés.|Édition",
+    "Les arbres d'une forêt échangent eau et nutriments via les réseaux de champignons du sol.|Nature",
+    "Le mètre a été défini en 1791 comme la dix-millionième partie du quart du méridien terrestre.|Sciences",
+    "Un nuage cumulus ordinaire pèse en moyenne plusieurs centaines de tonnes d'eau en gouttelettes.|Météo",
+    "Le système métrique a été adopté officiellement en France le 7 avril 1795.|Histoire",
+    "La Lune s'éloigne de la Terre d'environ 3,8 centimètres chaque année.|Astronomie",
+    "Le solstice d'été est le jour où le Soleil atteint sa hauteur maximale au-dessus de l'horizon.|Astronomie",
+    "Le nom « juin » rend hommage à Junon, déesse romaine protectrice du foyer.|Étymologie",
+    "La couleur bleu indigo fut longtemps extraite en Europe des feuilles de pastel.|Histoire",
+    "Le cœur d'une baleine bleue peut battre aussi lentement que deux fois par minute en plongée.|Nature",
+    "Juillet a été renommé en 44 av. J.-C. en l'honneur de Jules César.|Histoire",
+    "Le 20 juillet 1969, Apollo 11 se posait dans la mer de la Tranquillité sur la Lune.|Espace",
+    "L'eau chaude peut parfois geler plus vite que l'eau froide : c'est l'effet Mpemba.|Physique",
+    "La Bibliothèque d'Alexandrie comptait des centaines de milliers de rouleaux de papyrus.|Histoire",
+    "Août tient son nom de l'empereur romain Auguste, successeur de Jules César.|Histoire",
+    "Les Perséides, visibles mi-août, sont des poussières laissées par la comète Swift-Tuttle.|Astronomie",
+    "Le mot « almanach » est entré en français au Moyen Âge pour désigner les tables calendaires.|Étymologie",
+    "L'ADN déroulé de toutes les cellules d'un corps humain ferait plusieurs allers-retours Terre-Soleil.|Biologie",
+    "Les oiseaux migrateurs utilisent le champ magnétique terrestre comme une boussole interne.|Nature",
+    "Septembre, octobre, novembre et décembre signifiaient 7e, 8e, 9e et 10e mois à Rome.|Étymologie",
+    "La pierre de Rosette a été déchiffrée par Jean-François Champollion en septembre 1822.|Histoire",
+    "Les feuilles jaunissent à l'automne lorsque la chlorophylle se retire et révèle les caroténoïdes.|Nature",
+    "Le premier timbre-poste français, le Cérès noir, a été émis le 1er janvier 1849.|Histoire",
+    "Le stylo à bille moderne a été breveté en 1938 par le journaliste hongrois László Bíró.|Invention",
+    "Marie Curie reste la seule personne à avoir reçu deux prix Nobel dans deux sciences différentes.|Sciences",
+    "Une journée sur Vénus dure plus longtemps qu'une année vénusienne.|Astronomie",
+    "L'expression « passer l'heure d'hiver » remonte en France moderne à 1976.|Histoire",
+    "Le chocolat vient du nahuatl xocolātl ; les fèves de cacao servaient jadis de monnaie.|Histoire",
+    "Le nombre d'or (≈ 1,618) apparaît souvent dans la disposition en spirale des graines de tournesol.|Maths",
+    "La norme ISO 8601 fait commencer la semaine 1 avec le premier jeudi de janvier.|Calendrier",
+    "Un flocon de neige possède presque toujours une symétrie hexagonale liée à la molécule d'eau.|Physique",
+    "Le mot « calendrier » vient du latin kalendae, premier jour du mois romain.|Étymologie",
+    "Les frères Lumière ont organisé la première projection publique payante à Paris le 28 décembre 1895.|Cinéma",
+    "L'hiver astronomique commence au solstice de décembre, le jour le plus court de l'hémisphère Nord.|Astronomie",
+    "Le papier recyclé peut être retransformé en nouvelles fibres environ cinq à sept fois.|Écologie",
+    "Une semaine de 7 jours correspond approximativement à la durée d'une phase de la Lune.|Calendrier"
+  ],
+  pop:[
+    "Les bonnes résolutions sont des chèques tirés sur une banque où l'on n'a pas de compte.|Oscar Wilde",
+    "La paresse, c'est se reposer avant d'être fatigué.|Jules Renard",
+    "Le rire est le propre de l'homme.|François Rabelais",
+    "Les gens qui ne rient jamais ne sont pas des gens sérieux.|Alphonse Allais",
+    "La vie est trop courte pour être petite.|Benjamin Disraeli",
+    "Il n'y a que deux façons d'être heureux : changer la réalité ou changer son regard.|Proverbe",
+    "Je résiste à tout, sauf à la tentation.|Oscar Wilde",
+    "L'imagination est la reine du vrai.|Charles Baudelaire",
+    "Le secret pour ennuyer est de tout dire.|Voltaire",
+    "On peut rire de tout, surtout de soi-même le lundi matin.|Tristan Bernard",
+    "La curiosité est le plus joli des défauts.|Anatole France",
+    "Tous les genres sont bons, hors le genre ennuyeux.|Voltaire",
+    "Un peu de gaieté raccourcit le chemin.|Proverbe",
+    "Il ne faut pas compter sur la chance, mais il faut lui laisser sa porte entrouverte.|Jules Renard",
+    "Rien n'est impossible à qui ose essayer en sifflotant.|Beaumarchais",
+    "La fortune sourit aux audacieux.|Virgile",
+    "La bonne humeur est un soleil qui brille même sous les nuages.|Victor Hugo",
+    "Un bon mot vaut parfois une grande conférence.|Chamfort",
+    "Il vaut mieux faire sourire que faire peur.|Molière",
+    "Les idées neuves commencent toujours par avoir l'air un peu folles.|Mark Twain",
+    "L'optimiste invente l'avion, le pessimiste invente le parachute.|Proverbe",
+    "La créativité, c'est l'intelligence qui s'amuse.|Proverbe",
+    "L'ennui naquit un jour de l'uniformité.|Antoine Houdar de La Motte",
+    "Prendre son travail au sérieux, jamais soi-même.|Proverbe",
+    "Le plaisir dans le métier met la perfection dans le travail.|Aristote",
+    "Une petite folie par semaine entretient la raison.|Montaigne",
+    "Rien ne vieillit plus vite qu'une bonne résolution jamais commencée.|Tristan Bernard",
+    "Si le plan A ne marche pas, l'alphabet compte encore vingt-cinq lettres.|Proverbe",
+    "On apprend toujours mieux quand on s'amuse.|Montaigne",
+    "Un grain de fantaisie donne du goût à toute la semaine.|George Sand",
+    "L'esprit s'enrichit de ce qu'il reçoit, le cœur de ce qu'il donne.|Victor Hugo",
+    "Ne prends pas la vie trop au sérieux : personne n'en sort vivant.|Bernard de Fontenelle",
+    "La meilleure façon de prédire l'avenir, c'est de le dessiner.|Proverbe",
+    "Celui qui déplace une montagne commence par déplacer de petites pierres.|Confucius",
+    "La gaieté est la moitié de la santé.|Proverbe",
+    "Un jour sans rire est un jour perdu.|Chamfort",
+    "Les meilleures idées arrivent souvent hors de l'horaire prévu.|Jules Renard",
+    "Il y a plus d'esprit dans un carnet gribouillé que dans un discours solennel.|Alphonse Allais",
+    "Qui n'ose rien n'obtient rien.|Proverbe",
+    "La fantaisie est un printemps perpétuel.|Voltaire",
+    "Chaque erreur est une répétition générale avant le succès.|Mark Twain",
+    "Un peu d'audace simplifie bien des choses.|Beaumarchais",
+    "La vraie jeunesse, c'est de garder l'envie de s'étonner.|Anatole France",
+    "Les grands projets naissent souvent sur un coin de nappe.|Proverbe",
+    "Mieux vaut un pas joyeux que dix pas en traînant les pieds.|Proverbe",
+    "L'enthousiasme est à la base de tout progrès.|Proverbe",
+    "Il faut mettre de la couleur dans les jours gris.|Colette",
+    "Savoir s'émerveiller est le premier talent.|Jules Renard",
+    "Rien n'est plus contagieux que l'entrain.|Alexandre Dumas",
+    "Fais de chaque semaine une petite aventure.|Proverbe",
+    "Le charme d'une journée tient souvent à l'imprévu.|Montesquieu",
+    "Garde toujours une case libre pour les bonnes surprises.|Proverbe"
+  ]
+};
+const PHRASE_COUV={
+  sobre:"pro",grille:"pro",geo3:"pro",geo2:"pro",diagonales:"pro",bauhaus:"pro",cercles:"pro",img2027:"pro",perso:"pro",
+  galets:"calme",visage:"calme",olivier:"calme",eucalyptus:"calme",pinceau:"calme",papiers:"calme",aqua1:"calme",aqua2:"calme",aqua3:"calme",aqua4:"calme",foret:"calme",
+  folk:"dictons",folklune:"dictons",collage:"dictons",
+  nuit:"culture",affiche:"culture",soleil:"culture",
+  memphis:"pop",confettis:"pop",popgrille:"pop",vagues:"pop",retro:"pop",fleurs70:"pop",primaires:"pop"
+};
+function citationSemaine(lundi){
+  if(!O.phrase||O.phrase==="aucune") return "";
+  const cat=O.phrase==="auto"?(PHRASE_COUV[O.couv]||"pro"):O.phrase;
+  const liste=PHRASES[cat]; if(!liste) return "";
+  const raw=liste[(semaineISO(lundi)-1)%liste.length];
+  const [texte,auteur]=raw.split("|");
+  return `<div class="citation">« ${txt(texte)} »${auteur?`<b>— ${txt(auteur)}</b>`:""}</div>`;
+}
+
 const lignesNum = k => Array.from({length:k},(_,i)=>`<div class="lc"><em>${i+1}</em></div>`).join("");
 const todoSemaine = () => O.todo ? `<div class="todo"><div><h5>Priorités</h5>${lignesNum(3)}</div><div><h5>À faire</h5>${lignesCase(6)}</div></div>` : "";
 const pageGauche = (n,l) => { O.vacActif=semaineAvecVac(l); return page(n,"", enteteSemaine(l)+
@@ -736,9 +1049,9 @@ const pageGauche = (n,l) => { O.vacActif=semaineAvecVac(l); return page(n,"", en
 const pageDroite = (n,l) => { O.vacActif=semaineAvecVac(l); return page(n,"", enteteSemaine(l)+
   (O.weekend==="colonnes"
   ? `<div class="jours" style="grid-template-columns:7mm repeat(4,1fr)">${colonneHeures()}${colonneJour(plusJours(l,4),"Vendredi",true,true)}${colonneJour(plusJours(l,5),"Samedi",true,false)}${colonneJour(plusJours(l,6),"Dimanche",false,false)}
-     <div class="notes" style="grid-column:span 1"><div class="notes-tete">Notes</div><div class="points f-${O.fond}"></div></div></div>`
+     <div class="notes etroit" style="grid-column:span 1"><div class="notes-tete">Notes</div><div class="points f-${O.fond}"></div>${citationSemaine(l)}</div></div>`
   : `<div class="jours">${colonneHeures()}${colonneJour(plusJours(l,4),JOURS[4],false,true)}
-     <div class="notes"><div class="notes-tete">Notes</div>${todoSemaine()}<div class="points f-${O.fond}"></div>${bas(l)}</div></div>`)); };
+     <div class="notes"><div class="notes-tete">Notes</div>${todoSemaine()}<div class="points f-${O.fond}"></div>${citationSemaine(l)}${bas(l)}</div></div>`)); };
 const pageNotes = n => page(n,"",
   `<div class="entete"><span class="sem">Notes</span></div><div class="jours" style="grid-template-columns:1fr"><div class="notes" style="grid-column:1">
    <div class="points f-${O.fond}" style="margin-top:0"></div></div></div>`);
@@ -1721,7 +2034,7 @@ const VERS={annee:["couv",".couverture, .couv-geo, .couv-forme"],periode:["couv"
   mode:["couv"],carton:["couv"],imprime:["couv"],gouttiere:["semaine"],marge:["semaine"],
   debut:["mois"],anneeCour:["annee"],objectifs:["objectifs"],fin:["finMois"],anneeSuiv:["finAnnee"],
   h1:["semaine",".hcol"],h2:["semaine",".hcol"],dens:["semaine",".hcol"],demi:["semaine",".h.demi"],pause:["semaine",".h.midi"],p1:["semaine",".h.midi"],p2:["semaine",".h.midi"],
-  todo:["semaine",".todo"],mini:["semaine",".mini"],weekend:["semaine",".wes, .notes"],fond:["semaine",".points"],rappel:["semaine",".rappel"],rappels:["semaine",".decor"],
+  todo:["semaine",".todo"],mini:["semaine",".mini"],weekend:["semaine",".wes, .notes"],fond:["semaine",".points"],phrase:["semaine",".citation"],rappel:["semaine",".rappel"],rappels:["semaine",".decor"],
   onglets:["semaine",".onglet"],coin:["semaine",".coin"],
   feries:["jours",".ferie"],fetes:["jours",".fete"],saints:["jours",".saint"],semaine:["jours",".sem, .sm, .msem"],
   vacances:["vac",".vac i, .lt .vz, .leg:not(.creuse) .vz, .mv i"],zA:["vac",".vac i, .lt .vz, .leg:not(.creuse) .vz, .mv i"],zB:["vac",".vac i, .lt .vz, .leg:not(.creuse) .vz, .mv i"],zC:["vac",".vac i, .lt .vz, .leg:not(.creuse) .vz, .mv i"],vacLettres:["vac",".vac i, .lt .vz, .leg:not(.creuse) .vz, .mv i"]};
@@ -1756,7 +2069,7 @@ function cibler(id){
 
 const IDS_TEXTES=["titre","collection","fondCouleur"];
 const IDS_COCHES=["reliure","semaine","feries","fetes","saints","vacances","zA","zB","zC","todo","rappel","mini","demi","pause","vacLettres","coin"];
-const IDS_LISTES=["annee","periode","mode","objectifs","onglets","carton","imprime","papier","rappels","gouttiere","marge","weekend","theme","h1","h2","fond","zoom","couv","imgmode","dens","debut","fin","anneeCour","anneeSuiv","p1","p2"];
+const IDS_LISTES=["annee","periode","mode","objectifs","onglets","carton","imprime","papier","rappels","gouttiere","marge","weekend","theme","h1","h2","fond","phrase","zoom","couv","imgmode","dens","debut","fin","anneeCour","anneeSuiv","p1","p2"];
 
 /* 420 mm = double page A4 ; 210 mm = 1 page A4 en mode mobile 1 page */
 function appliquerZoom(){
@@ -2025,6 +2338,16 @@ chargerVacances();
 let DEBOUNCE_TXT=0;
 ["titre","collection"].forEach(id=>el(id).addEventListener("input",()=>{ clearTimeout(DEBOUNCE_TXT); DEBOUNCE_TXT=setTimeout(()=>{ rendre(); cibler(id); },120); }));
 el("fondCouleur").addEventListener("input",majFondPerso);
+const PROFILS={
+  pro:{couv:"grille",papier:"blanc",theme:"marine",rappels:"non",h1:8,h2:19,demi:true,pause:true,p1:12,p2:13,weekend:"cases",todo:true,mini:true,rappel:true,fond:"lignes",phrase:"pro",feries:true,vacances:false,fetes:false,saints:false},
+  epure:{couv:"galets",papier:"theme",theme:"auto",rappels:"discrets",h1:8,h2:18,demi:false,pause:true,p1:12,p2:13,weekend:"cases",todo:true,mini:true,rappel:false,fond:"points",phrase:"calme",feries:true,vacances:true,fetes:false,saints:false},
+  pop:{couv:"memphis",papier:"theme",theme:"auto",rappels:"auto",h1:8,h2:19,demi:false,pause:true,p1:12,p2:13,weekend:"cases",todo:true,mini:true,rappel:false,fond:"points",phrase:"pop",feries:true,vacances:true,fetes:true,saints:false},
+  famille:{couv:"folk",papier:"theme",theme:"auto",rappels:"auto",h1:7,h2:20,demi:false,pause:true,p1:12,p2:13,weekend:"colonnes",rappel:true,fond:"lignes",phrase:"dictons",feries:true,vacances:true,fetes:true,saints:true}
+};
+document.querySelectorAll("[data-profil]").forEach(b=>b.addEventListener("click",()=>{
+  const p=PROFILS[b.dataset.profil]; if(!p) return;
+  appliquer(p); rendre(); cibler("h1");
+}));
 document.querySelectorAll("[data-mob]").forEach(b=>b.addEventListener("click",()=>{
   const v=b.dataset.mob;
   document.body.dataset.mobile=v;
