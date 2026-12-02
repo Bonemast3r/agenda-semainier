@@ -3,7 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agenda semainier</title>
+<title>Agenda semainier 2027 à imprimer gratuit – PDF A4 personnalisable</title>
+<meta name="description" content="Créez votre agenda semainier 2027 et imprimez-le gratuitement, sans compte : une semaine sur deux pages, vacances scolaires zones A, B et C, jours fériés, saints, pages A4 pour spirale ou livret A3.">
+<link rel="canonical" href="https://bonemast3r.github.io/agenda-semainier/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://bonemast3r.github.io/agenda-semainier/">
+<meta property="og:title" content="Agenda semainier 2027 à imprimer gratuit">
+<meta property="og:description" content="Composez votre agenda, voyez-le à l'écran, imprimez-le ou enregistrez-le en PDF. Gratuit et sans compte.">
+<meta property="og:image" content="https://bonemast3r.github.io/agenda-semainier/captures/semaine.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="950">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Agenda semainier 2027 à imprimer","url":"https://bonemast3r.github.io/agenda-semainier/","inLanguage":"fr","applicationCategory":"LifestyleApplication","operatingSystem":"Navigateur web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"screenshot":"https://bonemast3r.github.io/agenda-semainier/captures/semaine.png"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -323,6 +335,7 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 
 <aside class="reglages">
   <h1>Agenda</h1>
+  <p class="aide">Semainier à imprimer, gratuit et sans compte : pages A4 ou livret A3, vacances scolaires des zones A, B et C.</p>
   <button id="imprimer" class="principal">Imprimer / enregistrer en PDF</button>
   <div class="aide" id="aide"></div>
 
@@ -1176,6 +1189,10 @@ el("tout").addEventListener("click",()=>{ TOUT=!TOUT; el("tout").textContent=TOU
 addEventListener("keydown",e=>{ if(TOUT||/INPUT|SELECT/.test(e.target.tagName)||e.target.closest(".choix")) return; if(e.key==="ArrowLeft"&&VUS[0]>0) montrer(VUS[0]-1); if(e.key==="ArrowRight") montrer(VUS[VUS.length-1]+1); });
 el("reinit").addEventListener("click",()=>{ try{ localStorage.removeItem("agenda-options-v2"); }catch(e){} location.reload(); });
 el("imprimer").addEventListener("click",()=>window.print());
+// le navigateur nomme le PDF d'après le titre de la page : un nom court et exact le temps d'imprimer
+const TITRE_PAGE=document.title;
+addEventListener("beforeprint",()=>{ document.title=[O.titre,titrePeriode(),O.mode==="livret"?"livret A3":"",{couv:"couvertures",interieur:"intérieur"}[document.body.dataset.imprime]].filter(Boolean).join(" - "); });
+addEventListener("afterprint",()=>{ document.title=TITRE_PAGE; });
 try{ IMAGE_PERSO=localStorage.getItem("agenda-image")||""; }catch(e){}
 el("fichier").addEventListener("change",e=>{
   const f=e.target.files[0]; if(!f) return;

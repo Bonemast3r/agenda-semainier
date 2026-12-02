@@ -1,6 +1,6 @@
-# Agenda semainier imprimable
+# Agenda semainier 2027 à imprimer, gratuit (PDF A4)
 
-Un agenda à composer puis à imprimer, en un seul fichier HTML, gratuit et sans compte.
+Un agenda à composer puis à imprimer ou enregistrer en PDF, en un seul fichier HTML, gratuit et sans compte.
 
 **[Ouvrir l'agenda en ligne](https://bonemast3r.github.io/agenda-semainier/)** · ou télécharger `index.html` et l'ouvrir dans un navigateur.
 
