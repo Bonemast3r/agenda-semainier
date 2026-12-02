@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Agenda semainier 2027 à imprimer gratuit – PDF A4 personnalisable</title>
 <meta name="description" content="Créez votre agenda semainier 2027 et imprimez-le gratuitement, sans compte : une semaine sur deux pages, vacances scolaires zones A, B et C, jours fériés, saints, pages A4 pour spirale ou livret A3.">
 <link rel="canonical" href="https://bonemast3r.github.io/agenda-semainier/">
@@ -58,16 +58,55 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 .groupe{margin:14px 0 -2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--c2);font-weight:600}
 .zones label{display:flex;gap:5px;align-items:center}
 .reglages .lien{margin-top:14px;background:none;border:0;color:#6b7280;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
-.mob-tabs{display:none}
+.mob-bar,.mob-seul{display:none}
+@media (pointer:coarse){
+  .reglages select,.reglages input[type=text],.reglages button,.navvue button,.boutons button,#ouvrirGalerie,#fermerGalerie{min-height:44px}
+  .reglages summary{min-height:44px;display:flex;flex-direction:column;justify-content:center}
+  .coche{min-height:44px;align-items:center}
+  .coche input,.zones input{width:20px;height:20px;margin-top:0;flex:none}
+  .zones label{min-height:40px;padding:0 4px}
+}
 @media (max-width:900px){
+  html{scroll-padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   body{grid-template-columns:1fr}
-  .mob-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;position:sticky;top:0;z-index:10;background:#fbfaf6;border-bottom:1px solid #dedcd4;padding:8px 12px}
-  .mob-tabs button{padding:8px 10px;border:1px solid #cdccc4;border-radius:6px;background:#fff;font:600 13px var(--sans);color:var(--encre);cursor:pointer}
-  .mob-tabs button[aria-pressed="true"]{background:var(--c1);border-color:var(--c1);color:#fff}
-  .reglages{position:static;height:auto;border-right:0}
-  .navvue{position:static}
+  .mob-seul{display:inline-flex;align-items:center;justify-content:center}
+  .mob-bar{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:#fbfaf6;border-top:1px solid #d8d6cd;box-shadow:0 -4px 18px rgba(16,28,46,.08);
+    padding:8px max(12px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+  .mob-bar button{position:relative;min-height:44px;padding:8px 10px;border:1px solid #cdccc4;border-radius:10px;background:#fff;
+    font:600 13.5px var(--sans);color:var(--encre);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  .mob-bar button[aria-pressed="true"]{background:var(--c1);border-color:var(--c1);color:#fff}
+  .mob-bar .mob-print{background:var(--c2);border-color:var(--c2);color:#fff;padding:8px 14px}
+  .mob-dot{display:none;width:8px;height:8px;border-radius:50%;background:var(--c2)}
+  .mob-bar button.modif .mob-dot{display:inline-block}
+  .mob-bar button[aria-pressed="true"] .mob-dot{background:#fff}
+  .reglages{position:static;height:auto;border-right:0;padding:14px 16px calc(86px + env(safe-area-inset-bottom,0px))}
+  .reglages select,.reglages input[type=text]{font-size:16px}
+  .vue{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+  .navvue{padding:8px 10px;gap:6px;flex-direction:column;align-items:stretch}
+  .navvue div:first-child{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .navvue div:first-child::-webkit-scrollbar{display:none}
+  .navvue div:first-child button{flex:none;white-space:nowrap;min-height:38px;padding:6px 12px}
+  .navvue div:last-child{justify-content:center;gap:6px}
+  .navvue #msg{width:100%;text-align:center;font-size:12px}
+  .navvue #msg:empty{display:none}
+  .navvue #prec,.navvue #suiv{min-width:44px;min-height:44px;font-size:20px;line-height:1;padding:0}
+  .navvue #ou{font-size:13px;font-weight:600;color:var(--encre);white-space:nowrap;min-width:74px;text-align:center}
+  .navvue #tout,.navvue #mobPageMode{min-height:40px;padding:6px 10px;font-size:12.5px}
+  .scene{padding:6mm 0 10mm;gap:6mm;touch-action:pan-y pinch-zoom}
   body[data-mobile="apercu"] .reglages{display:none}
   body[data-mobile="reglages"] .vue{display:none}
+  body[data-mob-page="1"] .double{justify-content:center}
+  body[data-mob-page="1"] .double .vide{display:none}
+  body[data-mob-page="1"] .double .page:not(.p-vue){display:none}
+  body[data-mob-page="1"] .double::before,body[data-mob-page="1"] .double::after{display:none}
+  #galerie{padding:0 14px calc(32px + env(safe-area-inset-bottom,0px))}
+  .gal-tete{padding:16px 0 12px}
+  .gal-tete h2{font-size:22px}
+  .vignettes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+  .vig{width:auto;box-sizing:border-box;padding:4px}
+  .vig .gal-page{width:100%;height:auto;aspect-ratio:210/297}
+  .vig .gal-page .page{transform:scale(var(--gal-sc,.2394))}
 }
 
 /* ---------- scène ---------- */
@@ -348,8 +387,9 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
   body{background:#fff}
   body{display:block}
   #galerie{display:none !important}
-  .reglages,.navvue,.mob-tabs{display:none !important}
-  body[data-mobile] .vue{display:block !important}
+  .reglages,.navvue,.mob-bar{display:none !important}
+  body[data-mobile] .vue{display:block !important;padding-bottom:0 !important}
+  body[data-mob-page] .double .page{display:flex !important}
   .scene{display:block;padding:0;gap:0;zoom:1 !important}
   .double{display:block;box-shadow:none}
   .double .vide{display:none}
@@ -364,12 +404,7 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 <style id="habillage"></style>
 <style id="format-page">@page{size:A4 portrait;margin:0}</style>
 </head>
-<body data-mobile="reglages">
-
-<div class="mob-tabs" role="group" aria-label="Affichage mobile">
-  <button type="button" data-mob="reglages" aria-pressed="true">Réglages</button>
-  <button type="button" data-mob="apercu" aria-pressed="false">Aperçu</button>
-</div>
+<body data-mobile="apercu">
 
 <aside class="reglages">
   <h1>Agenda</h1>
@@ -490,7 +525,7 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 <div class="vue">
 <nav class="navvue" id="navvue">
   <div><button data-partie="couv">Couverture</button><button data-partie="annee">Année</button><button data-partie="mois">Mois</button><button data-partie="objectifs">Objectifs</button><button data-partie="semaine">Semaines</button><button data-partie="finMois">Mois de fin</button><button data-partie="finAnnee">Année suivante</button><button data-partie="dos">Dos</button></div>
-  <div><span id="msg" role="status"></span><button id="prec" aria-label="Double page précédente">‹</button><span id="ou"></span><button id="suiv" aria-label="Double page suivante">›</button><button id="tout">Voir tout l'agenda</button></div>
+  <div><span id="msg" role="status"></span><button id="prec" aria-label="Page précédente">‹</button><span id="ou"></span><button id="suiv" aria-label="Page suivante">›</button><button type="button" id="mobPageMode" class="mob-seul">Double</button><button id="tout">Voir tout l'agenda</button></div>
 </nav>
 <main class="scene" id="scene"></main>
 <dialog id="galerie" aria-labelledby="galTitre">
@@ -499,6 +534,12 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 </dialog>
 <div class="scene" id="planches"></div>
 </div>
+
+<nav class="mob-bar" aria-label="Navigation mobile">
+  <button type="button" data-mob="apercu" aria-pressed="true">Aperçu<i class="mob-dot" aria-hidden="true"></i></button>
+  <button type="button" data-mob="reglages" aria-pressed="false">Réglages</button>
+  <button type="button" id="mobPrint" class="mob-print">PDF</button>
+</nav>
 
 <script>
 /* ============ Réglages ============ */
@@ -1570,9 +1611,12 @@ function construire(){
   return c.map((f,i)=>avecDecor(f(i+1),i+1));
 }
 
-/* ============ Aperçu ciblé : une double page à la fois, qui saute à ce qu'on modifie ============ */
+/* ============ Aperçu ciblé : une double page à la fois (ou 1 page sur mobile), qui saute à ce qu'on modifie ============ */
 const NOMS={couv:"Couverture",annee:"Année",mois:"Mois",objectifs:"Objectifs",semaine:"Semaines",finMois:"Mois de fin",finAnnee:"Année suivante",dos:"Dos"};
-let TOUT=false, BLOC=0, VUS=[0], REPERE={partie:"couv",decalage:0,groupe:false,page:0};
+const MQ_MOB=matchMedia("(max-width:900px)");
+let TOUT=false, BLOC=0, VUS=[0], REPERE={partie:"couv",decalage:0,groupe:false,page:0}, MOB_SIMPLE=true;
+const estMobile=()=>MQ_MOB.matches;
+const estMobileSimple=()=>estMobile()&&MOB_SIMPLE&&!TOUT;
 const CALENDRIERS=["annee","mois","finMois","finAnnee"];   // montrés avec toutes leurs pages d'un coup
 const blocs=()=>[...el("scene").children];
 const blocDe=i=>Math.max(0,blocs().findIndex(b=>b.querySelector(`[data-i="${i}"]`)));
@@ -1581,17 +1625,37 @@ const pagesDuBloc=k=>[...blocs()[k].querySelectorAll("[data-i]")].map(p=>+p.data
 function montrer(k,i,groupe){
   const b=blocs(); BLOC=Math.max(0,Math.min(b.length-1,k));
   if(i===undefined){ const pages=pagesDuBloc(BLOC), min=Math.min(...pages); i=Math.max(...pages.filter(x=>x<min+2)); }
-  const p=partieDe(i);
-  VUS=groupe&&!TOUT ? [...new Set([...Array(NB).keys()].filter(x=>partieDe(x)===p).map(blocDe))].sort((x,y)=>x-y) : [BLOC];
-  if(groupe&&!TOUT) BLOC=VUS[0];
+  i=Math.max(0,Math.min(NB-1,i));
+  const simple=estMobileSimple(), p=partieDe(i);
+  if(simple) BLOC=blocDe(i);
+  VUS=groupe&&!TOUT&&!simple ? [...new Set([...Array(NB).keys()].filter(x=>partieDe(x)===p).map(blocDe))].sort((x,y)=>x-y) : [BLOC];
+  if(groupe&&!TOUT&&!simple) BLOC=VUS[0];
   b.forEach((x,j)=>x.classList.toggle("masque",!TOUT&&!VUS.includes(j)));
   el("scene").classList.toggle("plusieurs",VUS.length>1);
+  if(simple){
+    document.body.dataset.mobPage="1";
+    el("scene").querySelectorAll(".p-vue").forEach(x=>x.classList.remove("p-vue"));
+    el("scene").querySelector(`[data-i="${i}"]`)?.classList.add("p-vue");
+    el("ou").textContent=`Page ${i+1} / ${NB}`;
+    el("prec").disabled=i<=0; el("suiv").disabled=i>=NB-1;
+  }else{
+    delete document.body.dataset.mobPage;
+    el("ou").textContent=`${VUS.length>1?`${VUS[0]+1}–${VUS[VUS.length-1]+1}`:BLOC+1} / ${b.length}`;
+    el("prec").disabled=TOUT||VUS[0]===0; el("suiv").disabled=TOUT||VUS[VUS.length-1]===b.length-1;
+  }
+  const btnMode=el("mobPageMode");
+  if(btnMode){ btnMode.textContent=MOB_SIMPLE?"Double":"1 page"; btnMode.hidden=TOUT; }
   REPERE={partie:p,decalage:Math.max(0,i-SECTIONS[p]),groupe:!!groupe,page:i};
-  el("ou").textContent=`${VUS.length>1?`${VUS[0]+1}–${VUS[VUS.length-1]+1}`:BLOC+1} / ${b.length}`;
-  el("prec").disabled=TOUT||VUS[0]===0; el("suiv").disabled=TOUT||VUS[VUS.length-1]===b.length-1;
-  document.querySelectorAll("[data-partie]").forEach(x=>{ x.disabled=SECTIONS[x.dataset.partie]===undefined; x.classList.toggle("actif",x.dataset.partie===p); });
+  document.querySelectorAll("[data-partie]").forEach(x=>{
+    const actif=x.dataset.partie===p;
+    x.disabled=SECTIONS[x.dataset.partie]===undefined;
+    x.classList.toggle("actif",actif);
+    if(actif&&estMobile()) x.scrollIntoView({inline:"nearest",block:"nearest"});
+  });
   appliquerZoom();
 }
+function precedent(){ if(TOUT) return; if(estMobileSimple()){ if(REPERE.page>0) montrer(blocDe(REPERE.page-1),REPERE.page-1,false); } else if(VUS[0]>0) montrer(VUS[0]-1); }
+function suivant(){ if(TOUT) return; if(estMobileSimple()){ if(REPERE.page<NB-1) montrer(blocDe(REPERE.page+1),REPERE.page+1,false); } else if(VUS[VUS.length-1]<blocs().length-1) montrer(VUS[VUS.length-1]+1); }
 function allerPage(i){ montrer(blocDe(i),i,CALENDRIERS.includes(partieDe(i))); if(TOUT) blocs()[BLOC].scrollIntoView({block:"center"}); else window.scrollTo(0,0); }
 
 /* calendriers : on choisit une présentation sur un dessin, la liste déroulante cachée garde la valeur */
@@ -1677,6 +1741,15 @@ function cibler(id){
     if(SECTIONS[partie]===undefined){ el("msg").textContent=`« ${NOMS[partie]} » : aucune page avec ce réglage.`; return; }
     else if(!(partie==="semaine"&&REPERE.partie==="semaine")) allerPage(SECTIONS[partie]);
   }
+  if(estMobileSimple()&&quoi){
+    // en mode 1 page mobile, bascule sur la page du bloc qui contient réellement l'élément modifié (ex. Notes/Todo/Mini à droite)
+    const cur=el("scene").querySelector(`[data-i="${REPERE.page}"]`);
+    if(cur&&!cur.querySelector(quoi)){
+      const autre=pagesDuBloc(BLOC).find(idx=>el("scene").querySelector(`[data-i="${idx}"]`)?.querySelector(quoi));
+      if(autre!==undefined) montrer(BLOC,autre,false);
+    }
+  }
+  if(estMobile()&&document.body.dataset.mobile==="reglages") document.querySelector('[data-mob="apercu"]')?.classList.add("modif");
   const marque=visibles().flatMap(b=>quoi?[...b.querySelectorAll(quoi)]:[]);
   (marque.length?marque:TOUT?[]:visibles()).slice(0,300).forEach(x=>x.classList.add("flash"));
 }
@@ -1685,10 +1758,13 @@ const IDS_TEXTES=["titre","collection","fondCouleur"];
 const IDS_COCHES=["reliure","semaine","feries","fetes","saints","vacances","zA","zB","zC","todo","rappel","mini","demi","pause","vacLettres","coin"];
 const IDS_LISTES=["annee","periode","mode","objectifs","onglets","carton","imprime","papier","rappels","gouttiere","marge","weekend","theme","h1","h2","fond","zoom","couv","imgmode","dens","debut","fin","anneeCour","anneeSuiv","p1","p2"];
 
-/* 420 mm = largeur d'une double page A4 / d'une feuille A3 paysage */
+/* 420 mm = double page A4 ; 210 mm = 1 page A4 en mode mobile 1 page */
 function appliquerZoom(){
-  const z=el("zoom").value, pw=420*96/25.4, ph=297*96/25.4, ecart=30;
-  const W=el("scene").parentElement.clientWidth-40, H=TOUT?Infinity:innerHeight-el("navvue").offsetHeight-60;
+  const z=el("zoom").value, mob=estMobile(), simple=estMobileSimple();
+  const pw=(simple?210:420)*96/25.4, ph=297*96/25.4, ecart=mob?16:30;
+  const barBas=mob?(document.querySelector(".mob-bar")?.offsetHeight||64):0;
+  const W=Math.max(120,(el("scene").parentElement.clientWidth||innerWidth)-(mob?16:40));
+  const H=TOUT?Infinity:Math.max(180,innerHeight-el("navvue").offsetHeight-barBas-(mob?24:60));
   const n=TOUT?1:VUS.length;
   let fit=0;
   for(let col=1;col<=Math.min(3,n);col++){
@@ -1697,7 +1773,13 @@ function appliquerZoom(){
   }
   el("scene").style.zoom = z==="fit" ? Math.max(.15,Math.min(1.5,fit)) : +z;
 }
-addEventListener("resize",()=>{ if(el("zoom").value==="fit") appliquerZoom(); });
+let DERNIER_MOB=estMobile();
+addEventListener("resize",()=>{
+  const m=estMobile();
+  if(m!==DERNIER_MOB){ DERNIER_MOB=m; montrer(BLOC,REPERE.page,REPERE.groupe); }
+  else if(el("zoom").value==="fit") appliquerZoom();
+  if(el("galerie").open) majEchelleGalerie();
+});
 
 function lireOptions(){
   O={}; IDS_LISTES.forEach(id=>O[id]=el(id).value); IDS_COCHES.forEach(id=>O[id]=el(id).checked); IDS_TEXTES.forEach(id=>O[id]=el(id).value);
@@ -1711,6 +1793,7 @@ function majFondPerso(){
   try{ localStorage.setItem("agenda-options-v2",JSON.stringify(O)); }catch(e){}
   el("habillage").textContent=`.scene{${habillage(O.couv,O.theme)}${fondPages(O.couv)}}`;
   el("avisFond").textContent=O.papier==="perso"&&clarte(O.fondCouleur)<.6?"Couleur foncée : ce que vous écrirez dessus se lira mal.":"";
+  if(estMobile()&&document.body.dataset.mobile==="reglages") document.querySelector('[data-mob="apercu"]')?.classList.add("modif");
 }
 
 function rendre(){
@@ -1917,9 +2000,16 @@ function remplirGalerie(){
       return vignettes.length?`<h3>${style}</h3><div class="vignettes">${vignettes.join("")}</div>`:"";
     }).join("");
   }finally{ O.couv=choisi; }
+  if(el("galerie").open) majEchelleGalerie();
   if(vise) (el("galContenu").querySelector(`[data-couv="${vise}"]`)||el("galContenu").querySelector('[aria-pressed="true"]'))?.focus({preventScroll:true});
 }
-function ouvrirGalerie(){ remplirGalerie(); el("galerie").showModal(); el("galContenu").querySelector('[aria-pressed="true"]')?.focus(); }
+function majEchelleGalerie(){
+  const gp=el("galContenu").querySelector(".gal-page");
+  if(!gp) return;
+  const sc=gp.clientWidth/(210*96/25.4);
+  if(sc>0) el("galerie").style.setProperty("--gal-sc",sc.toFixed(4));
+}
+function ouvrirGalerie(){ remplirGalerie(); el("galerie").showModal(); majEchelleGalerie(); el("galContenu").querySelector('[aria-pressed="true"]')?.focus(); }
 el("ouvrirGalerie").addEventListener("click",ouvrirGalerie);
 el("fermerGalerie").addEventListener("click",()=>el("galerie").close());
 el("galerie").addEventListener("close",()=>{ el("galContenu").innerHTML=""; });
@@ -1939,14 +2029,32 @@ document.querySelectorAll("[data-mob]").forEach(b=>b.addEventListener("click",()
   const v=b.dataset.mob;
   document.body.dataset.mobile=v;
   document.querySelectorAll("[data-mob]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.mob===v));
-  if(v==="apercu") appliquerZoom();
+  if(v==="apercu"){
+    b.classList.remove("modif");
+    window.scrollTo(0,0);
+    appliquerZoom();
+  }
 }));
+el("mobPrint").addEventListener("click",()=>window.print());
+el("mobPageMode").addEventListener("click",()=>{ MOB_SIMPLE=!MOB_SIMPLE; montrer(BLOC,REPERE.page,REPERE.groupe); });
+// swipe horizontal sur l'aperçu mobile pour tourner les pages
+let TX=0, TY=0, TACTIF=false;
+el("scene").addEventListener("touchstart",e=>{
+  if(TOUT||el("galerie").open||e.touches.length!==1){ TACTIF=false; return; }
+  TX=e.touches[0].clientX; TY=e.touches[0].clientY; TACTIF=true;
+},{passive:true});
+el("scene").addEventListener("touchend",e=>{
+  if(!TACTIF||!e.changedTouches.length) return;
+  TACTIF=false;
+  const dx=e.changedTouches[0].clientX-TX, dy=e.changedTouches[0].clientY-TY;
+  if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.4){ if(dx<0) suivant(); else precedent(); }
+},{passive:true});
 document.querySelectorAll("[data-partie]").forEach(b=>b.addEventListener("click",()=>{ el("msg").textContent=""; allerPage(SECTIONS[b.dataset.partie]); }));
-el("prec").addEventListener("click",()=>montrer(VUS[0]-1));
-el("suiv").addEventListener("click",()=>montrer(VUS[VUS.length-1]+1));
+el("prec").addEventListener("click",precedent);
+el("suiv").addEventListener("click",suivant);
 el("scene").addEventListener("click",e=>{ if(TOUT||VUS.length<2) return; const k=blocs().findIndex(b=>b.contains(e.target)); if(k>=0) montrer(k); });
 el("tout").addEventListener("click",()=>{ TOUT=!TOUT; el("tout").textContent=TOUT?"Revenir à l'aperçu":"Voir tout l'agenda"; rendre(); if(TOUT) blocs()[BLOC].scrollIntoView({block:"center"}); else window.scrollTo(0,0); });
-addEventListener("keydown",e=>{ if(TOUT||el("galerie").open||/INPUT|SELECT|TEXTAREA|BUTTON|SUMMARY/.test(e.target.tagName)||e.target.closest(".choix, dialog")) return; if(e.key==="ArrowLeft"&&VUS[0]>0) montrer(VUS[0]-1); if(e.key==="ArrowRight") montrer(VUS[VUS.length-1]+1); });
+addEventListener("keydown",e=>{ if(TOUT||el("galerie").open||/INPUT|SELECT|TEXTAREA|BUTTON|SUMMARY/.test(e.target.tagName)||e.target.closest(".choix, dialog")) return; if(e.key==="ArrowLeft") precedent(); if(e.key==="ArrowRight") suivant(); });
 el("reinit").addEventListener("click",()=>{
   if(!confirm("Revenir aux réglages d'origine ? Vos choix actuels et votre image personnelle seront effacés.")) return;
   try{ localStorage.removeItem("agenda-options-v2"); localStorage.removeItem("agenda-image"); localStorage.setItem("agenda-visite","1"); }catch(e){}
