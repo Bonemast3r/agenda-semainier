@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://bonemast3r.github.io/agenda-semainier/captures/semaine.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Agenda semainier 2027 à imprimer (2026–2040)","description":"Générateur d'agenda semainier personnalisable de 2026 à 2040 en pages A4 ou livret A3, avec grille par demi-heures, vacances scolaires A/B/C, jours fériés et citations.","url":"https://bonemast3r.github.io/agenda-semainier/","inLanguage":"fr","applicationCategory":"LifestyleApplication","operatingSystem":"Navigateur web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"screenshot":"https://bonemast3r.github.io/agenda-semainier/captures/semaine.png"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cormorant+Garamond:wght@500;600;700&family=Fraunces:opsz,wght@9..144,400..900&family=Hanken+Grotesk:wght@400;500;600;800&family=Shrikhand&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cormorant+Garamond:wght@500;600;700&family=Fraunces:opsz,wght@9..144,400..900&family=Fredoka:wght@700&family=Hanken+Grotesk:wght@400;500;600;800&family=Jost:wght@800&family=Oswald:wght@500;600;700&family=Shrikhand&display=swap" rel="stylesheet">
 <style>
 :root{
   /* identité « Marine » : bleu nuit + une seule couleur d'accent, papier crème */
@@ -1093,15 +1093,42 @@ const ANNEE_IMAGE={aqua1:2027,aqua2:2027,aqua3:2027,aqua4:2027,confettis:2027,va
 /* surimpression SVG dynamique (titre + année + légende) pour les couvertures images nettoyées de leur texte fixe */
 const IMAGES_TEXTE={
   popgrille:()=>{
-    const an=[...String(O.annee)], coul=["#f2c938","#e8544b","#f2c938","#e8544b"];
-    const chiffres=(dx,fill,stroke,w)=>an.map((c,i)=>`<text x="${46+i*38+dx}" y="${258+dx}" text-anchor="middle" font-family="${POLICES.sans}" font-weight="800" font-size="60" fill="${fill}"${stroke?` stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round" paint-order="stroke"`:""}>${c}</text>`).join("");
-    const chiffresCouleur=an.map((c,i)=>`<text x="${46+i*38}" y="258" text-anchor="middle" font-family="${POLICES.sans}" font-weight="800" font-size="60" fill="${coul[i]}" stroke="#0f1118" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke">${c}</text>`).join("");
+    const uid=++SVG_UID, idT="pg-t-"+uid, idY="pg-y-"+uid, idC="pg-c-"+uid, idM="pg-m-"+uid;
+    const tProps={x:20,y:62,l:170,t:24,couleur:"#0f1118",poids:800,famille:"jost",ecart:4.2,ancre:"middle"};
+    const tBlanc=titreSVG({...tProps,couleur:"#fff"});
+    const an=[...String(O.annee)], fills=[`url(#${idY})`,`url(#${idC})`,`url(#${idY})`,`url(#${idC})`];
+    const chiffres=(dx,dy,fill,stroke,w)=>an.map((c,i)=>`<text x="${44+i*40+dx}" y="${258+dy}" text-anchor="middle" font-family="${POLICES.fredoka}" font-weight="700" font-size="64" fill="${fill}"${stroke?` stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round" paint-order="stroke"`:""}>${c}</text>`).join("");
+    const chiffresTex=an.map((c,i)=>`<text x="${44+i*40}" y="258" text-anchor="middle" font-family="${POLICES.fredoka}" font-weight="700" font-size="64" fill="${fills[i]}">${c}</text>`).join("");
     return `<svg class="cg-forme" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g transform="translate(1.4 1.4)">${titreSVG({x:24,y:62,l:162,t:22,couleur:"#4ac495",poids:800,ecart:4,ancre:"middle"})}</g>
-      ${titreSVG({x:24,y:62,l:162,t:22,couleur:"#0f1118",poids:800,ecart:4,ancre:"middle"})}
-      ${chiffres(2.2,"#0f1118","#0f1118",2.6)}${chiffresCouleur}
+      <defs>
+        <pattern id="${idT}" width="26" height="22" patternUnits="userSpaceOnUse">
+          <rect width="26" height="22" fill="#0f1118"/>
+          <polygon points="0,22 7,8 13,22" fill="#f43f8e"/>
+          <circle cx="14" cy="10" r="6" fill="#4ac495"/>
+          <polygon points="16,22 21,6 26,22" fill="#f2c938"/>
+          <path d="M2 0A5 5 0 0 1 12 0Z" fill="#e8544b"/>
+          <rect x="17" y="1" width="6" height="6" fill="#1d3a8f"/>
+        </pattern>
+        <pattern id="${idY}" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+          <rect width="18" height="18" fill="#f2c938"/>
+          <circle cx="9" cy="9" r="5.5" fill="#e8544b" opacity=".88"/>
+          <path d="M0 0V18M4.5 0V18M9 0V18M13.5 0V18" stroke="#0f1118" stroke-width="1.3"/>
+        </pattern>
+        <pattern id="${idC}" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
+          <rect width="18" height="18" fill="#e8544b"/>
+          <rect x="0" y="0" width="9" height="9" fill="#f2c938" opacity=".9"/>
+          <path d="M0 0V18M4.5 0V18M9 0V18M13.5 0V18" stroke="#0f1118" stroke-width="1.3"/>
+        </pattern>
+        <mask id="${idM}">${tBlanc}</mask>
+      </defs>
+      <g transform="translate(1.3 1.5)">${titreSVG({...tProps,couleur:"#4ac495"})}</g>
+      ${titreSVG(tProps)}
+      <rect x="0" y="34" width="210" height="36" fill="url(#${idT})" mask="url(#${idM})"/>
+      ${chiffres(2.6,2.8,"#0f1118","#0f1118",2.8)}
+      ${chiffresTex}
+      ${chiffres(0,0,"none","#0f1118",2.4)}
     </svg>`
-    +`<div style="position:absolute;left:0;right:0;top:67mm;display:flex;justify-content:center">${legendeCouv("position:static;background:#fff;color:#1d3a8f;border:.3mm solid #0f1118;padding:.5mm 3mm;border-radius:3mm;white-space:nowrap;font-size:2.3mm;letter-spacing:.35mm"," · ")}</div>`;
+    +`<div style="position:absolute;left:0;right:0;top:67.5mm;display:flex;justify-content:center">${legendeCouv("position:static;background:#fff;color:#1d3a8f;border:.35mm solid #0f1118;padding:.5mm 3mm;border-radius:3mm;white-space:nowrap;font-size:2.3mm;letter-spacing:.35mm"," · ")}</div>`;
   }
 };
 const STYLES=[["Épuré",["galets","visage"]],["Artistique",["pinceau","papiers"]],["Botanique",["olivier","eucalyptus"]],["Géométrique",["affiche","primaires","bauhaus","cercles","geo3","geo2","grille","soleil"]],
@@ -1207,7 +1234,8 @@ function couvGeo(n,forme){
 /* titre ajusté à la place disponible : on écarte les lettres (sans excès) ou on réduit le corps, jamais de déformation */
 const mesure=document.createElement("canvas").getContext("2d");
 const POLICES={sans:"'Hanken Grotesk',system-ui,sans-serif",serif:"'Bodoni Moda','Didot',Georgia,serif",
-  cormorant:"'Cormorant Garamond',Georgia,serif",fraunces:"'Fraunces',Georgia,serif",pop:"'Shrikhand','Fraunces',Georgia,serif",etroit:"'Oswald','Arial Narrow',sans-serif"};
+  cormorant:"'Cormorant Garamond',Georgia,serif",fraunces:"'Fraunces',Georgia,serif",pop:"'Shrikhand','Fraunces',Georgia,serif",etroit:"'Oswald','Arial Narrow',sans-serif",
+  jost:"'Jost','Hanken Grotesk',sans-serif",fredoka:"'Fredoka','Hanken Grotesk',sans-serif"};
 /* chaque couverture donne à tout l'agenda : couleur principale (foncée), accent, teinte de fond, police des grands textes.
    Les couleurs restent assez soutenues pour être lues sur papier. */
 const HABILLAGE={
@@ -2372,7 +2400,7 @@ el("galContenu").addEventListener("click",e=>{
   if(v==="perso"&&!IMAGE_PERSO) el("fichier").click();
 });
 // les titres sont mesurés : on redessine une fois les polices arrivées
-Promise.all(["400","500","800"].map(p=>document.fonts.load(`${p} 20px "Hanken Grotesk"`)).concat(["400","700","900"].map(p=>document.fonts.load(`${p} 20px "Bodoni Moda"`)),document.fonts.load('900 20px "Fraunces"'),document.fonts.load('500 20px "Cormorant Garamond"'),document.fonts.load('400 20px "Shrikhand"'),document.fonts.load('700 20px "Oswald"'))).then(()=>{ rendre(); if(el("galerie").open) remplirGalerie(); }).catch(()=>{});
+Promise.all(["400","500","800"].map(p=>document.fonts.load(`${p} 20px "Hanken Grotesk"`)).concat(["400","700","900"].map(p=>document.fonts.load(`${p} 20px "Bodoni Moda"`)),document.fonts.load('900 20px "Fraunces"'),document.fonts.load('500 20px "Cormorant Garamond"'),document.fonts.load('400 20px "Shrikhand"'),document.fonts.load('700 20px "Oswald"'),document.fonts.load('800 20px "Jost"'),document.fonts.load('700 20px "Fredoka"'))).then(()=>{ rendre(); if(el("galerie").open) remplirGalerie(); }).catch(()=>{});
 chargerVacances();
 [...IDS_LISTES,...IDS_COCHES].forEach(id=>el(id).addEventListener("change",()=>{ rendre(); cibler(id); }));
 let DEBOUNCE_TXT=0;
