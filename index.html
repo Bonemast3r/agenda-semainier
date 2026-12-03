@@ -1094,7 +1094,7 @@ const ANNEE_IMAGE={aqua1:2027,aqua2:2027,aqua3:2027,aqua4:2027,confettis:2027,va
 const IMAGES_TEXTE={
   popgrille:()=>{
     const uid=++SVG_UID, mot=O.titre.toUpperCase(), chars=[...mot];
-    const t=24, l=168, yT=62, ecartMax=3.6;
+    const t=23, l=164, yT=60, ecartMax=3.4;
     mesure.font=`800 100px ${POLICES.jost}`;
     const wRaw=chars.map((_,i)=>mesure.measureText(mot.slice(0,i+1)).width-mesure.measureText(mot.slice(0,i)).width);
     const sumRaw=wRaw.reduce((a,b)=>a+b,0)||100;
@@ -1103,17 +1103,18 @@ const IMAGES_TEXTE={
     const nb=Math.max(1,chars.length-1), esp=Math.max(0,Math.min(ecartMax,(l-large)/nb));
     const total=large+esp*nb;
     let cur=105-total/2;
-    const hT=corps*.82;
-    const ombres=[["#f2c938",-1.2,1.3],["#4ac495",1.4,1.4],["#e8544b",1.2,-1],["#1d3a8f",1.5,1.3],["#f43f8e",-1.1,1.4],["#4ac495",1.3,1.2]];
+    const hT=corps*.8;
+    const ombres=[["#f2c938",-1.1,1.2],["#4ac495",1.2,1.2],["#e8544b",1.1,-.9],["#1d3a8f",1.3,1.1],["#f43f8e",-1,1.2],["#4ac495",1.2,1]];
+    /* incrustations géométriques nettes qui laissent le noir dominant sur chaque lettre */
     const decorsLettre=(cx,y,w,h,i)=>{
-      const x0=cx-w/2-1, y0=y-h, W=w+2, H=h+2;
+      const x0=cx-w/2, y0=y-h;
       switch(i%6){
-        case 0: return `<polygon points="${cx-w*.46},${y+1} ${cx},${y-h*.72} ${cx+w*.46},${y+1}" fill="#f43f8e"/><polygon points="${cx-w*.18},${y+1} ${cx},${y-h*.35} ${cx+w*.18},${y+1}" fill="#f2c938"/>`;
-        case 1: return `<circle cx="${cx-w*.12}" cy="${y-h*.48}" r="${Math.min(w,h)*.42}" fill="#e8544b"/><rect x="${cx}" y="${y-h*.56}" width="${w*.55}" height="${h*.22}" fill="#4ac495"/>`;
-        case 2: return `<rect x="${x0}" y="${y0}" width="${W}" height="${H*.36}" fill="#f2c938"/><polygon points="${x0},${y} ${cx+w*.2},${y-h*.6} ${x0+W},${y}" fill="#1d3a8f"/>`;
-        case 3: return `<polygon points="${x0},${y0} ${cx+w*.18},${y} ${x0},${y}" fill="#f43f8e"/><polygon points="${cx-w*.1},${y0} ${x0+W},${y0} ${x0+W},${y}" fill="#4ac495"/>`;
-        case 4: return `<path d="M${cx-w*.08} ${y0}A${h*.48} ${h*.48} 0 0 1 ${cx-w*.08} ${y+1}Z" fill="#4ac495"/><circle cx="${cx+w*.26}" cy="${y-h*.25}" r="${w*.2}" fill="#f2c938"/>`;
-        default: return `<polygon points="${cx-w*.44},${y+1} ${cx+w*.44},${y-h*.82} ${cx+w*.44},${y+1}" fill="#1d3a8f"/><circle cx="${cx-w*.2}" cy="${y-h*.66}" r="${w*.22}" fill="#e8544b"/>`;
+        case 0: return `<polygon points="${cx-w*.26},${y+1} ${cx},${y-h*.46} ${cx+w*.26},${y+1}" fill="#f43f8e"/><circle cx="${cx}" cy="${y-h*.14}" r="${w*.09}" fill="#f2c938"/>`;
+        case 1: return `<path d="M${cx-w*.35} ${y-h*.65}A${w*.28} ${w*.28} 0 0 1 ${cx-w*.35} ${y-h*.15}Z" fill="#e8544b"/><rect x="${cx+w*.05}" y="${y-h*.42}" width="${w*.32}" height="${h*.16}" fill="#4ac495"/>`;
+        case 2: return `<rect x="${x0}" y="${y0}" width="${w*.58}" height="${h*.26}" fill="#f2c938"/><polygon points="${cx-w*.12},${y+1} ${cx+w*.32},${y-h*.45} ${cx+w*.32},${y+1}" fill="#f43f8e"/>`;
+        case 3: return `<polygon points="${x0},${y0} ${cx+w*.08},${y-h*.25} ${x0},${y-h*.25}" fill="#4ac495"/><polygon points="${cx+w*.06},${y0} ${x0+w},${y0} ${x0+w},${y-h*.45}" fill="#1d3a8f"/>`;
+        case 4: return `<path d="M${cx-w*.04} ${y0+h*.14}A${h*.34} ${h*.34} 0 0 1 ${cx-w*.04} ${y-h*.14}Z" fill="#4ac495"/><circle cx="${cx-w*.18}" cy="${y-h*.72}" r="${w*.09}" fill="#f2c938"/>`;
+        default: return `<polygon points="${cx-w*.24},${y+1} ${cx+w*.28},${y-h*.5} ${cx+w*.28},${y+1}" fill="#e8544b"/><circle cx="${cx-w*.16}" cy="${y-h*.62}" r="${w*.11}" fill="#f2c938"/>`;
       }
     };
     let defs="", layerOmbre="", layerNoir="", layerCouleur="";
@@ -1126,26 +1127,40 @@ const IMAGES_TEXTE={
       defs+=`<mask id="${mId}"><text x="${cx.toFixed(1)}" y="${yT}" ${gAttr} fill="#fff">${txt(ch)}</text></mask>`;
       layerOmbre+=`<text x="${(cx+ox).toFixed(1)}" y="${(yT+oy).toFixed(1)}" ${gAttr} fill="${oc}">${txt(ch)}</text>`;
       layerNoir+=`<text x="${cx.toFixed(1)}" y="${yT}" ${gAttr} fill="#0f1118">${txt(ch)}</text>`;
-      layerCouleur+=`<g mask="url(#${mId})">${decorsLettre(cx,yT,Math.max(cw,corps*.45),hT,i)}</g>`;
+      layerCouleur+=`<g mask="url(#${mId})">${decorsLettre(cx,yT,Math.max(cw,corps*.42),hT,i)}</g>`;
     });
 
     const an=[...String(O.annee)];
+    /* hachures irrégulières (pas et longueurs variables) + petits pois pour éviter tout aspect mécanique */
+    const hachIrr=(x,y,dx,dy,pas)=>[0,1,2,3.4,4.7,6.4,7.8,9.5].map((k,j)=>`M${(x+k*pas).toFixed(1)} ${(y+(j%2)*2).toFixed(1)}l${dx} ${dy}`).join("");
     const decorsChiffre=(cx,y,i)=>{
       const x0=cx-24, y0=y-58;
-      let hach=""; for(let k=-4;k<=12;k++) hach+=`M${x0+k*5.5} ${y+4}L${x0+k*5.5+42} ${y0-6}`;
-      const coupe=`<path d="M${x0-4} ${y0+28}Q${cx} ${y0+16} ${x0+52} ${y0+32}V${y+6}H${x0-4}Z"`;
       switch(i%4){
-        case 0: return `<rect x="${x0}" y="${y0}" width="48" height="64" fill="#f2c938"/>${coupe} fill="#e8544b"/><path d="${hach}" stroke="#0f1118" stroke-width="1.35" opacity=".78"/>`;
-        case 1: return `<rect x="${x0}" y="${y0}" width="48" height="64" fill="#e8544b"/><polygon points="${x0},${y0} ${x0+48},${y0} ${x0},${y+6}" fill="#f2c938"/><circle cx="${cx+8}" cy="${y-14}" r="14" fill="#4ac495" opacity=".88"/><path d="${hach}" stroke="#0f1118" stroke-width="1.3" opacity=".72"/>`;
-        case 2: return `<rect x="${x0}" y="${y0}" width="48" height="64" fill="#f2c938"/><polygon points="${x0},${y-18} ${x0+48},${y0+8} ${x0+48},${y+6} ${x0},${y+6}" fill="#1d3a8f" opacity=".88"/><circle cx="${cx-7}" cy="${y0+18}" r="12" fill="#e8544b"/><path d="${hach}" stroke="#0f1118" stroke-width="1.35" opacity=".78"/>`;
-        default: return `<rect x="${x0}" y="${y0}" width="48" height="64" fill="#e8544b"/><polygon points="${x0+10},${y0} ${x0+48},${y0} ${x0+48},${y+6}" fill="#f2c938"/><path d="${hach}" stroke="#0f1118" stroke-width="1.4" opacity=".82"/>`;
+        case 0: return `<rect x="${x0}" y="${y0}" width="48" height="64" fill="#f2c938"/>
+          <path d="M${x0} ${y0+26}Q${cx+4} ${y0+18} ${x0+48} ${y0+34}V${y+6}H${x0}Z" fill="#e8544b"/>
+          <path d="${hachIrr(x0+14,y0+34,18,-20,2.8)}" stroke="#0f1118" stroke-width="1.15" opacity=".75"/>
+          <circle cx="${cx-9}" cy="${y0+15}" r="1.4" fill="#0f1118"/><circle cx="${cx-2}" cy="${y0+11}" r="1.1" fill="#0f1118"/><circle cx="${cx-5}" cy="${y0+21}" r="1" fill="#0f1118"/>`;
+        case 1: return `<rect x="${x0}" y="${y0}" width="48" height="64" fill="#e8544b"/>
+          <polygon points="${x0},${y0} ${x0+48},${y0} ${x0},${y+6}" fill="#f2c938"/>
+          <circle cx="${cx+7}" cy="${y-14}" r="11" fill="#4ac495" opacity=".9"/>
+          <circle cx="${cx+10}" cy="${y0+20}" r="1.5" fill="#fff" opacity=".9"/><circle cx="${cx+15}" cy="${y0+27}" r="1.2" fill="#0f1118"/><circle cx="${cx+4}" cy="${y0+29}" r="1.2" fill="#0f1118"/>
+          <path d="${hachIrr(x0+2,y+2,16,-16,2.6)}" stroke="#0f1118" stroke-width="1.15" opacity=".72"/>`;
+        case 2: return `<rect x="${x0}" y="${y0}" width="48" height="64" fill="#f2c938"/>
+          <path d="M${x0} ${y-22}Q${cx-4} ${y-30} ${x0+48} ${y-14}V${y+6}H${x0}Z" fill="#e8544b"/>
+          <path d="${hachIrr(x0+2,y0+28,22,-22,3)}" stroke="#0f1118" stroke-width="1.2" opacity=".78"/>
+          <circle cx="${cx+8}" cy="${y-8}" r="1.4" fill="#fff" opacity=".85"/><circle cx="${cx-8}" cy="${y-5}" r="1.3" fill="#0f1118"/>`;
+        default: return `<rect x="${x0}" y="${y0}" width="48" height="64" fill="#e8544b"/>
+          <polygon points="${x0},${y0} ${x0+48},${y0} ${x0+48},${y-18} ${x0},${y-4}" fill="#f2c938"/>
+          <path d="${hachIrr(x0+18,y+2,16,-18,2.7)}" stroke="#0f1118" stroke-width="1.2" opacity=".76"/>
+          <circle cx="${cx-8}" cy="${y0+16}" r="1.5" fill="#0f1118"/><circle cx="${cx+2}" cy="${y0+12}" r="1.1" fill="#0f1118"/><circle cx="${cx-10}" cy="${y-8}" r="1.4" fill="#f2c938"/>`;
       }
     };
-    let anOmbre="", anLayers="", anContour="";
+    let anHalo="", anOmbre="", anLayers="", anContour="";
     an.forEach((c,i)=>{
-      const cx=44+i*40, yA=258, mId=`pg-mc-${uid}-${i}`;
+      const cx=44+i*40, yA=256, mId=`pg-mc-${uid}-${i}`;
       const cAttr=`x="${cx}" y="${yA}" text-anchor="middle" font-family="${POLICES.fredoka}" font-weight="700" font-size="64"`;
       defs+=`<mask id="${mId}"><text ${cAttr} fill="#fff">${c}</text></mask>`;
+      anHalo+=`<text ${cAttr} fill="none" stroke="#fff" stroke-width="5.2" stroke-linejoin="round">${c}</text>`;
       anOmbre+=`<text x="${cx+2.6}" y="${yA+2.8}" text-anchor="middle" font-family="${POLICES.fredoka}" font-weight="700" font-size="64" fill="#0f1118" stroke="#0f1118" stroke-width="2.8" stroke-linejoin="round" paint-order="stroke">${c}</text>`;
       anLayers+=`<g mask="url(#${mId})">${decorsChiffre(cx,yA,i)}</g>`;
       anContour+=`<text ${cAttr} fill="none" stroke="#0f1118" stroke-width="2.6" stroke-linejoin="round">${c}</text>`;
@@ -1154,9 +1169,9 @@ const IMAGES_TEXTE={
     return `<svg class="cg-forme" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>${defs}</defs>
       ${layerOmbre}${layerNoir}${layerCouleur}
-      ${anOmbre}${anLayers}${anContour}
+      ${anHalo}${anOmbre}${anLayers}${anContour}
     </svg>`
-    +`<div style="position:absolute;left:0;right:0;top:67.5mm;display:flex;justify-content:center">${legendeCouv("position:static;background:#fff;color:#1d3a8f;border:.35mm solid #0f1118;padding:.5mm 3mm;border-radius:3mm;white-space:nowrap;font-size:2.3mm;letter-spacing:.35mm"," · ")}</div>`;
+    +`<div style="position:absolute;left:0;right:0;top:65.5mm;display:flex;justify-content:center">${legendeCouv("position:static;background:#fff;color:#1d3a8f;border:.35mm solid #0f1118;padding:.5mm 3mm;border-radius:3mm;white-space:nowrap;font-size:2.3mm;letter-spacing:.35mm"," · ")}</div>`;
   }
 };
 const STYLES=[["Épuré",["galets","visage"]],["Artistique",["pinceau","papiers"]],["Botanique",["olivier","eucalyptus"]],["Géométrique",["affiche","primaires","bauhaus","cercles","geo3","geo2","grille","soleil"]],
