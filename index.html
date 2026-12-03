@@ -41,6 +41,8 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 .reglages{position:sticky;top:0;height:100vh;overflow:auto;background:#fbfaf6;color:var(--encre);border-right:1px solid #dedcd4;padding:16px 18px 26px;font-size:13.5px;line-height:1.35}
 .reglages h1{font:600 18px var(--sans);margin:0 0 12px;color:var(--c1)}
 .reglages .principal{width:100%;padding:10px 12px;border:0;border-radius:8px;background:var(--c1);color:#fff;font:600 14px var(--sans);cursor:pointer}
+.reglages .test-btn{width:100%;margin-top:6px;padding:7px 10px;border:1px solid #cdccc4;border-radius:7px;background:#fff;color:var(--encre);font:500 12.5px var(--sans);cursor:pointer}
+.reglages .test-btn:hover{border-color:var(--c1)}
 .reglages .aide{margin:8px 0 4px;font-size:12px;color:#6b7280}
 .reglages details{border-top:1px solid #e3e1da;padding:11px 0 12px;margin-top:10px}
 .reglages summary{font-weight:600;cursor:pointer;color:var(--encre)}
@@ -402,10 +404,26 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 #fondCouleur{width:100%;height:34px;padding:2px;border:1px solid #cdccc4;border-radius:6px;background:#fff;cursor:pointer}
 
 /* ---------- impression ---------- */
-@media screen{#planches{display:none !important}}
-#planches:empty{display:none}
+@media screen{#planches,#testImpr{display:none !important}}
+#planches:empty,#testImpr:empty{display:none}
+.test-page{width:210mm;height:297mm;position:relative;background:var(--papier,#fff);color:var(--encre);padding:20mm 22mm 18mm;display:flex;flex-direction:column;gap:8mm;overflow:hidden;box-sizing:border-box}
+.test-feuille{display:flex;width:420mm;height:297mm;position:relative}
+.test-feuille::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:.3mm dashed var(--doux)}
+.test-mires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.test-bloc{border:.3mm solid var(--ligne);border-radius:2mm;padding:4mm 5mm;background:#fff}
+.test-bloc h3{margin:0 0 2mm;font-family:var(--serif);font-size:5.5mm;color:var(--c1)}
+.test-bloc p,.test-bloc li{margin:0 0 1.4mm;font-size:3.2mm;line-height:1.45}
+.test-fleche{display:flex;align-items:center;gap:4mm;padding:3.5mm 5mm;border:.5mm solid var(--c1);border-radius:2mm;background:var(--teinte)}
+.test-fleche b{font-size:8mm;color:var(--c1);line-height:1}
+.test-ech{display:grid;grid-template-columns:12mm 1fr;border-top:.6mm solid var(--c1);margin-top:2mm}
+.test-ech .h{height:9mm;border-top:.2mm solid var(--ligne);position:relative}
 @media print{
   body[data-planches] #scene{display:none}
+  body.test-impr #scene,body.test-impr #planches{display:none !important}
+  body:not(.test-impr) #testImpr{display:none !important}
+  body.test-impr #testImpr{display:block !important}
+  .test-page,.test-feuille{break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .test-page:last-child,.test-feuille:last-child{break-after:auto}
   body{background:#fff}
   body{display:block}
   #galerie,#mobAidePrint{display:none !important}
@@ -432,6 +450,7 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
   <h1>Agenda semainier à imprimer</h1>
   <p class="aide">Semainier personnalisable de 2026 à 2040, gratuit et sans compte : pages A4 ou livret A3, demi-heures, vacances zones A, B et C.</p>
   <button id="imprimer" class="principal">Imprimer / enregistrer en PDF</button>
+  <button type="button" id="imprimerTest" class="test-btn">Imprimer une feuille de test (1 feuille)</button>
   <div class="aide" id="aide"></div>
   <div class="groupe">Styles prêts à l'emploi</div>
   <div class="profils" role="group" aria-label="Styles prêts à l'emploi">
@@ -572,6 +591,7 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 <main class="scene" id="scene"></main>
 <div class="scene" id="planches"></div>
 </div>
+<div id="testImpr"></div>
 
 <dialog id="galerie" aria-labelledby="galTitre">
   <div class="gal-tete"><div><h2 id="galTitre">Choisissez votre couverture</h2><p>Les couleurs et les polices de tout l'agenda s'accordent avec elle.</p></div><button type="button" id="fermerGalerie">Fermer</button></div>
@@ -582,6 +602,7 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
   <p id="mobPrintTexte"></p>
   <div class="boutons">
     <button type="button" id="mobPrintAnnuler">Fermer</button>
+    <button type="button" id="mobPrintTest">Feuille de test</button>
     <button type="button" id="mobPrintLancer" class="principal">Imprimer / PDF</button>
   </div>
 </dialog>
@@ -2518,11 +2539,56 @@ document.querySelectorAll("[data-mob]").forEach(b=>b.addEventListener("click",()
     appliquerZoom();
   }
 }));
+function construireTestImpr(){
+  const livret=O.mode==="livret", bord=livret?"bord COURT (A3 paysage)":"bord LONG (A4 portrait)";
+  const m=parseFloat(O.marge)||10, g=parseFloat(O.gouttiere)||0;
+  const miresSVG=(cote)=>`<svg class="test-mires" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    ${[5,8,10,13].map((mm,idx)=>`<rect x="${mm}" y="${mm}" width="${210-2*mm}" height="${297-2*mm}" fill="none" stroke="${mm===m?"var(--c2)":"#b8bec8"}" stroke-width="${mm===m?.45:.2}" ${mm===m?"":"stroke-dasharray='1.5 1.5'"}/><text x="${mm+2+idx*28}" y="${mm+3}" font-size="2.5" font-weight="${mm===m?700:400}" fill="${mm===m?"var(--c2)":"#6b7280"}">${mm} mm${mm===m?" (marge)":""}</text>`).join("")}
+    ${g?`<rect x="${cote==="gauche"?m:m+g}" y="${m}" width="${210-2*m-g}" height="${297-2*m}" fill="none" stroke="var(--c1)" stroke-width=".35" stroke-dasharray="2 1.5"/>`:""}
+  </svg>`;
+  const pageRecto=(cote)=>`<section class="test-page">${miresSVG(cote)}
+    <div class="test-fleche"><b>▲</b><div><strong>HAUT DU RECTO — Test d'impression (${livret?"Livret A3":"Pages A4"})</strong><br><small>Vérifiez que les bords colorés (${O.marge}) ne sont pas coupés par votre imprimante.</small></div></div>
+    <div class="test-bloc">
+      <h3>Réglages à cocher dans votre fenêtre d'impression</h3>
+      <ul>
+        <li><b>Navigateur conseillé :</b> Chrome ou Edge</li>
+        <li><b>Format papier :</b> ${livret?"A3 paysage":"A4 portrait"} · <b>Échelle :</b> 100 % (pas « Ajuster ») · <b>Marges :</b> Aucune</li>
+        <li><b>Graphiques / couleurs d'arrière-plan :</b> Activés</li>
+        <li><b>Recto-verso :</b> Retourner sur le <b>${bord}</b></li>
+      </ul>
+    </div>
+    <div class="test-bloc" style="background:var(--papier)">
+      <h3>Échantillon de papier, couleur et demi-heure</h3>
+      <p>Fond de page actif : <b>${txt(el("papier").selectedOptions[0]?.textContent||O.papier)}</b> · Marge sécurité : <b>${O.marge}</b> · Reliure : <b>${O.gouttiere}</b></p>
+      <div class="test-ech">
+        <div class="hcol"><div class="h"><b>9</b><s>30</s></div><div class="h"><b>10</b></div></div>
+        <div><div class="h premiere demi"></div><div class="h midi demi"></div></div>
+      </div>
+    </div>
+    <div style="margin-top:auto;font-size:2.7mm;color:var(--doux);text-align:center">Feuille de test — Recto · Retournez la feuille pour vérifier le sens du verso</div>
+  </section>`;
+  const pageVerso=(cote)=>`<section class="test-page">${miresSVG(cote)}
+    <div class="test-fleche"><b>▲</b><div><strong>HAUT DU VERSO — Vérification recto-verso</strong><br><small>Comparez cette flèche avec celle du recto.</small></div></div>
+    <div class="test-bloc">
+      <h3>Comment lire ce test ?</h3>
+      <p>1. Prenez la feuille imprimée et tournez-la comme une page de livre (ou pliez-la en deux en mode livret A3).</p>
+      <p>2. <b>La flèche ▲ ci-dessus doit pointer dans le MÊME sens</b> que la flèche ▲ du recto.</p>
+      <p>3. Si elle pointe tête en bas, inversez l'option <b>bord court / bord long</b> dans les réglages recto-verso de votre imprimante.</p>
+      <p>4. Regardez les cadres gradués (5, 8, 10, 13 mm) sur les 4 bords : si le cadre rouge/terracotta (${O.marge}) est coupé, augmentez la <b>Marge de sécurité d'impression</b> dans Options avancées.</p>
+    </div>
+    <div style="margin-top:auto;font-size:2.7mm;color:var(--doux);text-align:center">Feuille de test — Verso</div>
+  </section>`;
+  if(livret){
+    return `<div class="test-feuille">${pageRecto("gauche")}${pageRecto("droite")}</div><div class="test-feuille">${pageVerso("gauche")}${pageVerso("droite")}</div>`;
+  }
+  return pageRecto("droite")+pageVerso("gauche");
+}
 el("mobPrint").addEventListener("click",()=>{
   el("mobPrintTexte").textContent=el("aide").textContent;
   el("mobAidePrint").showModal();
 });
 el("mobPrintAnnuler").addEventListener("click",()=>el("mobAidePrint").close());
+el("mobPrintTest").addEventListener("click",()=>{ el("mobAidePrint").close(); lancerTestImpr(); });
 el("mobPrintLancer").addEventListener("click",()=>{ el("mobAidePrint").close(); window.print(); });
 el("mobPageMode").addEventListener("click",()=>{ MOB_SIMPLE=!MOB_SIMPLE; montrer(BLOC,REPERE.page,REPERE.groupe); });
 // swipe horizontal sur l'aperçu mobile pour tourner les pages
@@ -2548,11 +2614,23 @@ el("reinit").addEventListener("click",()=>{
   try{ localStorage.removeItem("agenda-options-v2"); localStorage.removeItem("agenda-image"); }catch(e){}
   location.reload();
 });
+function lancerTestImpr(){
+  el("testImpr").innerHTML=construireTestImpr();
+  document.body.classList.add("test-impr");
+  window.print();
+}
 el("imprimer").addEventListener("click",()=>window.print());
+el("imprimerTest").addEventListener("click",lancerTestImpr);
 // le navigateur nomme le PDF d'après le titre de la page : un nom court et exact le temps d'imprimer
 const TITRE_PAGE=document.title;
-addEventListener("beforeprint",()=>{ document.title=[O.titre,titrePeriode(),O.mode==="livret"?"livret A3":"",{couv:"couvertures",interieur:"intérieur"}[document.body.dataset.imprime]].filter(Boolean).join(" - "); });
-addEventListener("afterprint",()=>{ document.title=TITRE_PAGE; });
+addEventListener("beforeprint",()=>{
+  if(document.body.classList.contains("test-impr")) document.title=`Test impression - ${O.mode==="livret"?"livret A3":"A4"}`;
+  else document.title=[O.titre,titrePeriode(),O.mode==="livret"?"livret A3":"",{couv:"couvertures",interieur:"intérieur"}[document.body.dataset.imprime]].filter(Boolean).join(" - ");
+});
+addEventListener("afterprint",()=>{
+  document.title=TITRE_PAGE;
+  if(document.body.classList.contains("test-impr")){ document.body.classList.remove("test-impr"); el("testImpr").innerHTML=""; }
+});
 try{ IMAGE_PERSO=localStorage.getItem("agenda-image")||""; }catch(e){}
 function reduireImage(dataUrl){
   return new Promise(res=>{
