@@ -1105,7 +1105,7 @@ const IMAGES_TEXTE={
     let cur=105-total/2;
     const hT=corps*.76;
 
-    /* 1. Fond : micro-confettis triangulaires et petits ronds colorés de tailles variées dans les zones blanches uniquement (zéro chevauchement sur le demi-cercle bleu ni les grilles) */
+    /* 1. Fond : ronds & triangles colorés nets + nuages de pois noirs légèrement adoucis et inclinés (sans lignes droites rigides) */
     const cConf=["#f43f8e","#f7d02c","#1d3a8f","#4ac495","#f0635a","#0f1118"];
     const flouId=`pg-flou-${uid}`;
     const confettis=[
@@ -1113,22 +1113,29 @@ const IMAGES_TEXTE={
       [78,31,1.1,20],[105,13,.85,75],[150,33,1.2,-20],[159,41,.95,35],[18,45,1.1,50],
       [14,61,.95,-20],[24,68,1.25,18],[184,48,1.2,-35],[193,62,.9,42],[178,72,1.1,15],
       [78,78,1.3,12],[92,86,1.15,-35],[104,76,1.4,48],[116,89,.95,-15],[73,93,.9,70],
-      [84,104,1.25,22],[97,114,1,-45],[108,103,.9,-18],[76,118,1.15,55],[90,126,.85,-30]
+      [84,104,1.25,22],[97,114,1,-45],[108,103,.9,-18],[76,118,1.15,55],[90,126,.85,-30],
+      /* comblement naturel au-dessus de l'année (gauche & centre-gauche) */
+      [56,192,1.35,18],[69,185,1,-32],[82,196,1.25,45],[95,188,.9,-12],[108,198,1.15,28],
+      [40,204,1.1,-40],[64,205,.85,62],[90,207,1.3,-22],[118,191,.95,15],[30,194,1.2,36]
     ].map(([x,y,s,a],i)=>`<polygon points="0,${(-s*1.55).toFixed(2)} ${(s*1.45).toFixed(2)},${(s*1.15).toFixed(2)} ${(-s*1.45).toFixed(2)},${(s*1.15).toFixed(2)}" fill="${cConf[i%cConf.length]}" transform="translate(${x} ${y}) rotate(${a})"/>`).join("");
     const ronds=[
-      [75,16,1.1,1],[86,14,.75,0],[95,29,1.35,1],[69,34,.8,0],[146,24,1.2,1],[156,37,.85,0],
-      [21,53,1.3,1],[12,69,.75,0],[188,55,1.35,1],[182,66,.8,0],[195,73,1,1],
-      [85,82,.85,0],[99,93,1.3,1],[112,81,.8,0],[71,100,1.2,1],[89,110,.75,0],[103,121,1.25,1],[82,128,.8,0]
-    ].map(([x,y,r,flou],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${cConf[(i+2)%cConf.length]}"${flou?` opacity=".82" filter="url(#${flouId})"`:""}/>`).join("");
-    const poisZone=(x0,y0,cols,rows,pas,r)=>{
+      [75,16,1.1],[86,14,.75],[95,29,1.35],[69,34,.8],[146,24,1.2],[156,37,.85],
+      [21,53,1.3],[12,69,.75],[188,55,1.35],[182,66,.8],[195,73,1],
+      [85,82,.85],[99,93,1.3],[112,81,.8],[71,100,1.2],[89,110,.75],[103,121,1.25],[82,128,.8],
+      [48,196,.95],[75,193,1.25],[101,196,.8],[112,205,1.1],[60,183,.75],[34,209,.9]
+    ].map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${cConf[(i+2)%cConf.length]}"/>`).join("");
+    const poisNuage=(cx,cy,ang,cols,rows,pas,seed)=>{
       let s="";
       for(let j=0;j<rows;j++) for(let i=0;i<cols;i++){
-        if((i+j*3)%5===0) continue;   // trame légèrement irrégulière, pas un bloc rigide
-        s+=`<circle cx="${(x0+i*pas+(j%2)*(pas/2)).toFixed(1)}" cy="${(y0+j*pas).toFixed(1)}" r="${r}"/>`;
+        const h=hache(seed+i*31,j*47);
+        if(h%5===0) continue;
+        const dx=((h%15)-7)*.11, dy=(((h>>4)%15)-7)*.11, rr=(.95+((h>>8)%5)*.11).toFixed(2);
+        const lx=(i-(cols-1)/2)*pas+(j%2)*(pas*.38)+dx, ly=(j-(rows-1)/2)*pas+dy;
+        s+=`<circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="${rr}"/>`;
       }
-      return s;
+      return `<g transform="translate(${cx} ${cy}) rotate(${ang})">${s}</g>`;
     };
-    const fondPois=`<g fill="#0f1118">${poisZone(28,214,4,6,5.2,1.25)}${poisZone(146,184,4,5,5,1.2)}${poisZone(132,262,5,4,5.4,1.25)}${poisZone(66,266,4,3,5.2,1.2)}</g>`;
+    const fondPois=`<g fill="#0f1118" opacity=".92" filter="url(#${flouId})">${poisNuage(34,220,-22,4,4,5.3,11)}${poisNuage(158,198,17,4,4,5.1,29)}${poisNuage(150,276,-14,4,3,5.4,47)}${poisNuage(86,276,12,3,2,5.6,61)}</g>`;
 
     /* 2. Titre : lettres 100 % noir pur + contre-forme géométrique adaptée à CHAQUE lettre (A–Z), palette alternée si répétition */
     const PAL_L=[["#f43f8e","#f7d02c"],["#f0635a","#4ac495"],["#f7d02c","#4ac495"],["#4ac495","#1d3a8f"],["#f43f8e","#4ac495"],["#1d3a8f","#f0635a"]];
@@ -1205,7 +1212,7 @@ const IMAGES_TEXTE={
     });
 
     return `<svg class="cg-forme" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs><filter id="${flouId}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="0.24"/></filter>${defs}</defs>
+      <defs><filter id="${flouId}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="0.18"/></filter>${defs}</defs>
       ${fondPois}${ronds}${confettis}
       ${layerDerriere}${layerTitreNoir}
       ${anSticker}${anOmbre}${anLayers}${anContour}
