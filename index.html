@@ -570,6 +570,9 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
   <div><span id="msg" role="status"></span><button id="prec" aria-label="Page précédente">‹</button><span id="ou"></span><button id="suiv" aria-label="Page suivante">›</button><button type="button" id="mobPageMode" class="mob-seul">Double</button><button id="tout">Voir tout l'agenda</button></div>
 </nav>
 <main class="scene" id="scene"></main>
+<div class="scene" id="planches"></div>
+</div>
+
 <dialog id="galerie" aria-labelledby="galTitre">
   <div class="gal-tete"><div><h2 id="galTitre">Choisissez votre couverture</h2><p>Les couleurs et les polices de tout l'agenda s'accordent avec elle.</p></div><button type="button" id="fermerGalerie">Fermer</button></div>
   <div id="galContenu"></div>
@@ -582,8 +585,6 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
     <button type="button" id="mobPrintLancer" class="principal">Imprimer / PDF</button>
   </div>
 </dialog>
-<div class="scene" id="planches"></div>
-</div>
 
 <nav class="mob-bar" aria-label="Navigation mobile">
   <button type="button" data-mob="apercu" aria-pressed="true">Aperçu<i class="mob-dot" aria-hidden="true"></i></button>
@@ -2179,10 +2180,11 @@ function rendre(){
       feuilles+=`<div class="feuille" data-face="Feuille ${i+1} — verso">${p[2*i+1]}${p[N-2*i-2]}</div>`;
     }
     el("format-page").textContent="@page{size:A3 landscape;margin:0}";
-    el("aide").textContent=`${N} pages = ${N/4} feuilles A3. Meilleur rendu d'impression sur Chrome ou Edge : A3 paysage, échelle 100 %, sans marges, graphiques d'arrière-plan activés, recto-verso (retourner sur le bord COURT). Plier, emboîter, agrafer au pli.`;
+    el("aide").textContent=`${N} pages = ${N/4} feuilles A3. Meilleur rendu d'impression sur Chrome ou Edge : A3 paysage, échelle 100 %, sans marges, graphiques d'arrière-plan activés, recto-verso (retourner sur le bord COURT). Plier, emboîter, agrafer au pli.`
+      +(N/4>16?" Attention : au-delà de 16 feuilles A3 pliées ensemble, le livret devient trop épais à agrafer — préférez un trimestre, un semestre ou le format A4 spirale.":"");
   }else{
     el("format-page").textContent="@page{size:A4 portrait;margin:0}";
-    el("aide").textContent=`${N} pages A4. Meilleur rendu d'impression sur Chrome ou Edge : A4 portrait, échelle 100 %, sans marges, graphiques d'arrière-plan activés. La marge de reliure laisse la place de la spirale.`;
+    el("aide").textContent=`${N} pages A4. Meilleur rendu d'impression sur Chrome ou Edge : A4 portrait, échelle 100 %, sans marges, graphiques d'arrière-plan activés, recto-verso (bord long). La marge de reliure laisse la place de la spirale.`;
   }
   // doubles pages telles qu'on les lit ; en livret, l'aperçu ciblé les garde et les feuilles A3 attendent l'impression à part
   if(O.mode!=="livret"||!TOUT){
