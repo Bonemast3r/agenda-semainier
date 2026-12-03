@@ -1087,8 +1087,22 @@ let IMAGE_PERSO="";
 const IMAGES_ABSENTES=new Set();   // couvertures personnelles dont le fichier ne se charge pas ici
 const IMAGES={aqua1:"couvertures/aquarelle-lune.webp",aqua2:"couvertures/aquarelle-eclats.webp",aqua3:"couvertures/aquarelle-pinceaux.webp",aqua4:"couvertures/aquarelle-terre.webp",confettis:"couvertures/confettis.webp",popgrille:"couvertures/pop-grilles.webp",vagues:"couvertures/vagues-70.webp",diagonales:"couvertures/diagonales.webp",
   folklune:"couvertures/folk-lune.webp",
-  folk:"couvertures/folk.webp",nuit:"couvertures/nuit-doree.webp",retro:"couvertures/annees-70.webp",foret:"couvertures/foret.webp"};   // images complètes, titre et année compris
-const ANNEE_IMAGE={aqua1:2027,aqua2:2027,aqua3:2027,aqua4:2027,confettis:2027,popgrille:2027,vagues:2027,diagonales:2027,folklune:2027,folk:2027,nuit:2027,retro:2027,foret:2027};
+  folk:"couvertures/folk.webp",nuit:"couvertures/nuit-doree.webp",retro:"couvertures/annees-70.webp",foret:"couvertures/foret.webp"};   // images complètes, ou fonds illustrés avec texte dynamique
+const ANNEE_IMAGE={aqua1:2027,aqua2:2027,aqua3:2027,aqua4:2027,confettis:2027,vagues:2027,diagonales:2027,folklune:2027,folk:2027,nuit:2027,retro:2027,foret:2027};
+/* surimpression SVG dynamique (titre + année + légende) pour les couvertures images nettoyées de leur texte fixe */
+const IMAGES_TEXTE={
+  popgrille:()=>{
+    const an=[...String(O.annee)], coul=["#f2c938","#e8544b","#f2c938","#e8544b"];
+    const chiffres=(dx,fill,stroke,w)=>an.map((c,i)=>`<text x="${46+i*38+dx}" y="${258+dx}" text-anchor="middle" font-family="${POLICES.sans}" font-weight="800" font-size="60" fill="${fill}"${stroke?` stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round" paint-order="stroke"`:""}>${c}</text>`).join("");
+    const chiffresCouleur=an.map((c,i)=>`<text x="${46+i*38}" y="258" text-anchor="middle" font-family="${POLICES.sans}" font-weight="800" font-size="60" fill="${coul[i]}" stroke="#0f1118" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke">${c}</text>`).join("");
+    return `<svg class="cg-forme" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g transform="translate(1.4 1.4)">${titreSVG({x:24,y:62,l:162,t:22,couleur:"#4ac495",poids:800,ecart:4,ancre:"middle"})}</g>
+      ${titreSVG({x:24,y:62,l:162,t:22,couleur:"#0f1118",poids:800,ecart:4,ancre:"middle"})}
+      ${chiffres(2.2,"#0f1118","#0f1118",2.6)}${chiffresCouleur}
+    </svg>`
+    +`<div style="position:absolute;left:0;right:0;top:67mm;display:flex;justify-content:center">${legendeCouv("position:static;background:#fff;color:#1d3a8f;border:.3mm solid #0f1118;padding:.5mm 3mm;border-radius:3mm;white-space:nowrap;font-size:2.3mm;letter-spacing:.35mm"," · ")}</div>`;
+  }
+};
 const STYLES=[["Épuré",["galets","visage"]],["Artistique",["pinceau","papiers"]],["Botanique",["olivier","eucalyptus"]],["Géométrique",["affiche","primaires","bauhaus","cercles","geo3","geo2","grille","soleil"]],
   ["Coloré",["fleurs70","collage","memphis"]],["Aquarelle (images)",["aqua1","aqua2","aqua3","aqua4"]],["Pop et rétro (images)",["confettis","popgrille","vagues","diagonales"]],
   ["Illustré (images)",["folklune","folk","nuit","retro","foret"]],["Sobre",["sobre"]],["Image personnelle",["perso"]]];
@@ -1104,7 +1118,7 @@ function couverture(n, lazy=false){
   if(imageFixe || O.couv==="perso"){
     if(!src) return page(n,"couverture",`${titre}<div class="fleurs vide-img">Choisissez une image<br>dans le panneau de réglages</div>${dates}`);
     const attrImg=`${imageFixe?` data-img-couv="${O.couv}"`:""}${lazy?' loading="lazy"':""}`;
-    if(imageFixe || O.imgmode==="pleine") return page(n,"couv-image",`<img src="${src}" alt=""${attrImg}>`);
+    if(imageFixe || O.imgmode==="pleine") return page(n,"couv-image",`<img src="${src}" alt=""${attrImg}>${IMAGES_TEXTE[O.couv]?IMAGES_TEXTE[O.couv]():""}`);
     return page(n,"couverture",`${titre}<div class="fleurs"><img src="${src}" alt=""${attrImg}></div>${dates}`);
   }
   if(O.couv.startsWith("geo")) return couvGeo(n,O.couv);
@@ -2155,7 +2169,7 @@ function rendre(){
   const p=construire().map((h,i)=>h.replace("<section ",`<section data-i="${i}" `)), N=p.length;
   el("ouvrirGalerie").textContent=`${el("couv").selectedOptions[0].textContent} — changer…`;
   el("avisCouv").textContent=IMAGES_ABSENTES.has(O.couv)?"Cette image de couverture ne se charge pas ici : « Grand disque » est affichée à sa place. Votre choix est conservé."
-    :O.couv in IMAGES?"Cette image contient déjà son texte : titre, nom et période n'y sont pas ajoutés."+(ANNEE_IMAGE[O.couv]!==O.annee?` Elle affiche « ${ANNEE_IMAGE[O.couv]} », pas ${O.annee}.`:"")
+    :O.couv in ANNEE_IMAGE?"Cette image contient déjà son texte : titre, nom et période n'y sont pas ajoutés."+(ANNEE_IMAGE[O.couv]!==O.annee?` Elle affiche « ${ANNEE_IMAGE[O.couv]} », pas ${O.annee}.`:"")
     :O.couv==="perso"?AVIS_IMAGE_PERSO:"";
   majCalendriers();
   let feuilles="", doubles="";
