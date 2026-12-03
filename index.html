@@ -1124,25 +1124,21 @@ const IMAGES_TEXTE={
       [85,82,.85],[99,93,1.3],[112,81,.8],[71,100,1.2],[89,110,.75],[103,121,1.25],[82,128,.8],
       [48,196,.95],[75,193,1.25],[101,196,.8],[112,205,1.1],[60,183,.75],[34,209,.9]
     ].map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${cConf[(i+2)%cConf.length]}"/>`).join("");
-    const poisTrame=(cx,cy,ang,rZone,seed)=>{
-      const clipId=`pg-pz-${uid}-${seed}`;
-      let pts="", p="";
-      // contour organique en vague qui délimite la trame de remplissage
-      for(let a=0;a<12;a++){
-        const th=a*Math.PI/6, rr=rZone*(.82+.22*Math.sin(a*2.3+seed));
-        pts+=(a?"L":"M")+(Math.cos(th)*rr).toFixed(1)+" "+(Math.sin(th)*rr).toFixed(1);
+    const poisTrame=(cx,cy,ang,rx,ry,seed)=>{
+      let p="";
+      const pas=4.6, r=1.18, maxR=Math.max(rx,ry)*1.25;
+      // chaque point est testé entier contre une frontière en vague (jamais coupé en deux)
+      for(let y=-maxR;y<=maxR;y+=pas*0.866){
+        const row=Math.round(y/(pas*0.866));
+        for(let x=-maxR;x<=maxR;x+=pas){
+          const px=x+(row&1?pas/2:0), th=Math.atan2(y/ry,px/rx);
+          const lim=.84+.18*Math.sin(th*3+seed)+.08*Math.cos(th*5-seed);
+          if(Math.hypot(px/rx,y/ry)<=lim-r/Math.min(rx,ry)) p+=`<circle cx="${px.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`;
+        }
       }
-      // trame régulière en quinconce de points noirs de taille uniforme (r=1.18)
-      const pas=4.6;
-      for(let y=-rZone*1.2;y<=rZone*1.2;y+=pas*0.866)
-        for(let x=-rZone*1.2,row=Math.round(y/pas);x<=rZone*1.2;x+=pas)
-          p+=`<circle cx="${(x+(row&1?pas/2:0)).toFixed(1)}" cy="${y.toFixed(1)}" r="1.18"/>`;
-      return `<clipPath id="${clipId}"><path d="${pts}Z"/></clipPath><g transform="translate(${cx} ${cy}) rotate(${ang})" clip-path="url(#${clipId})">${p}</g>`;
+      return `<g transform="translate(${cx} ${cy}) rotate(${ang})">${p}</g>`;
     };
-    const t1=poisTrame(38,220,-24,15,1), t2=poisTrame(158,196,18,14,2), t3=poisTrame(148,274,-16,13,3), t4=poisTrame(86,274,12,10,4);
-    const clipsPois=[t1,t2,t3,t4].map(x=>x.match(/<clipPath[^>]*>.*?<\/clipPath>/)[0]).join("");
-    const grpPois=[t1,t2,t3,t4].map(x=>x.replace(/<clipPath[^>]*>.*?<\/clipPath>/,"")).join("");
-    const fondPois=`<g fill="#0f1118" filter="url(#${flouId})">${grpPois}</g>`;
+    const fondPois=`<g fill="#0f1118" filter="url(#${flouId})">${poisTrame(40,224,-24,24,19,1)}${poisTrame(158,196,18,22,18,2)}${poisTrame(150,272,-16,26,16,3)}${poisTrame(88,274,12,24,14,4)}</g>`;
 
     /* 2. Titre : lettres 100 % noir pur + contre-forme géométrique adaptée à CHAQUE lettre (A–Z), palette alternée si répétition */
     const PAL_L=[["#f43f8e","#f7d02c"],["#f0635a","#4ac495"],["#f7d02c","#4ac495"],["#4ac495","#1d3a8f"],["#f43f8e","#4ac495"],["#1d3a8f","#f0635a"]];
@@ -1219,7 +1215,7 @@ const IMAGES_TEXTE={
     });
 
     return `<svg class="cg-forme" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs><filter id="${flouId}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0.04"/></filter>${clipsPois}${defs}</defs>
+      <defs><filter id="${flouId}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0.04"/></filter>${defs}</defs>
       ${fondPois}${ronds}${confettis}
       ${layerDerriere}${layerTitreNoir}
       ${anSticker}${anOmbre}${anLayers}${anContour}
