@@ -1124,17 +1124,37 @@ const IMAGES_TEXTE={
     };
     const fondPois=`<g fill="#0f1118">${poisZone(28,214,4,6,5.2,1.25)}${poisZone(146,184,4,5,5,1.2)}${poisZone(132,262,5,4,5.4,1.25)}${poisZone(66,266,4,3,5.2,1.2)}</g>`;
 
-    /* 2. Titre : lettres 100 % noir pur + contre-formes et ombres géométriques colorées DERRIÈRE chaque lettre */
-    const contreForme=(cx,y,w,h,i)=>{
+    /* 2. Titre : lettres 100 % noir pur + contre-forme géométrique adaptée à CHAQUE lettre (A–Z), palette alternée si répétition */
+    const PAL_L=[["#f43f8e","#f7d02c"],["#f0635a","#4ac495"],["#f7d02c","#4ac495"],["#4ac495","#1d3a8f"],["#f43f8e","#4ac495"],["#1d3a8f","#f0635a"]];
+    const contreForme=(ch,cx,y,w,h,i)=>{
+      const L=ch.normalize("NFD").replace(/\p{M}/gu,"");
+      const [c1,c2]=PAL_L[i%PAL_L.length];
       const x0=cx-w/2, y0=y-h;
-      switch(i%6){
-        case 0: return `<polygon points="${cx-w*.36},${y+.6} ${cx},${y-h*.82} ${cx+w*.36},${y+.6}" fill="#f43f8e"/><polygon points="${cx+.8},${y-h*.98} ${cx+w*.48},${y+.8} ${cx+w*.24},${y+.8}" fill="#f7d02c"/>`;
-        case 1: return `<path d="M${cx+w*.04} ${y-h*.78}A${h*.36} ${h*.36} 0 1 0 ${cx+w*.04} ${y-h*.18}Z" fill="#f0635a"/><rect x="${cx-w*.02}" y="${y-h*.46}" width="${w*.38}" height="${h*.22}" fill="#4ac495"/>`;
-        case 2: return `<rect x="${x0+w*.12}" y="${y0+h*.08}" width="${w*.66}" height="${h*.36}" fill="#f7d02c"/><rect x="${x0+w*.12}" y="${y-h*.42}" width="${w*.66}" height="${h*.36}" fill="#4ac495"/><polygon points="${x0+w*.12},${y-h*.6} ${cx+w*.22},${y-h*.42} ${x0+w*.12},${y-h*.22}" fill="#f43f8e"/>`;
-        case 3: return `<polygon points="${x0+w*.12},${y0+h*.15} ${x0+w*.12},${y} ${cx+w*.16},${y}" fill="#f43f8e"/><polygon points="${cx-w*.1},${y0} ${x0+w*.86},${y0} ${x0+w*.86},${y-h*.2}" fill="#4ac495"/>`;
-        case 4: return `<path d="M${cx-w*.12} ${y0+h*.1}A${h*.42} ${h*.42} 0 0 1 ${cx-w*.12} ${y-h*.1}Z" fill="#4ac495"/><rect x="${x0-1}" y="${y0+1.2}" width="${w*.24}" height="${h*.78}" fill="#f7d02c"/>`;
-        default: return `<polygon points="${cx-w*.34},${y+.6} ${cx},${y-h*.78} ${cx+w*.34},${y+.6}" fill="#4ac495"/><polygon points="${cx+.8},${y-h*.98} ${cx+w*.5},${y+.8} ${cx+w*.28},${y+.8}" fill="#1d3a8f"/>`;
-      }
+      if(L==="A") return `<polygon points="${cx-w*.36},${y+.6} ${cx},${y-h*.82} ${cx+w*.36},${y+.6}" fill="${c1}"/><polygon points="${cx+.8},${y-h*.98} ${cx+w*.48},${y+.8} ${cx+w*.24},${y+.8}" fill="${c2}"/>`;
+      if(L==="V") return `<polygon points="${cx-w*.34},${y0} ${cx},${y-.08*h} ${cx+w*.34},${y0}" fill="${c1}"/><polygon points="${cx-w*.48},${y0} ${cx-.6},${y+.6} ${cx-w*.24},${y0}" fill="${c2}"/>`;
+      if(L==="M") return `<polygon points="${cx-w*.36},${y+.4} ${cx-w*.16},${y-h*.68} ${cx},${y+.4}" fill="${c1}"/><polygon points="${cx},${y+.4} ${cx+w*.16},${y-h*.68} ${cx+w*.36},${y+.4}" fill="${c2}"/>`;
+      if(L==="W") return `<polygon points="${cx-w*.36},${y0} ${cx-w*.16},${y-h*.2} ${cx},${y0}" fill="${c1}"/><polygon points="${cx},${y0} ${cx+w*.16},${y-h*.2} ${cx+w*.36},${y0}" fill="${c2}"/>`;
+      if(L==="G") return `<path d="M${cx+w*.04} ${y-h*.78}A${h*.36} ${h*.36} 0 1 0 ${cx+w*.04} ${y-h*.18}Z" fill="${c1}"/><rect x="${cx-w*.02}" y="${y-h*.46}" width="${w*.38}" height="${h*.22}" fill="${c2}"/>`;
+      if(L==="C") return `<path d="M${cx+w*.18} ${y-h*.82}A${h*.4} ${h*.4} 0 1 0 ${cx+w*.18} ${y-h*.14}Z" fill="${c1}"/><circle cx="${cx+w*.18}" cy="${y-h*.48}" r="${w*.16}" fill="${c2}"/>`;
+      if(L==="D") return `<path d="M${cx-w*.12} ${y0+h*.1}A${h*.42} ${h*.42} 0 0 1 ${cx-w*.12} ${y-h*.1}Z" fill="${c1}"/><rect x="${x0-1}" y="${y0+1.2}" width="${w*.24}" height="${h*.78}" fill="${c2}"/>`;
+      if(L==="O"||L==="Q") return `<circle cx="${cx}" cy="${y-h*.5}" r="${Math.min(w,h)*.34}" fill="${c1}"/><path d="M${cx} ${y-h*.82}A${h*.32} ${h*.32} 0 0 1 ${cx} ${y-h*.18}Z" fill="${c2}"/>`;
+      if(L==="E") return `<rect x="${x0+w*.12}" y="${y0+h*.08}" width="${w*.66}" height="${h*.36}" fill="${c1}"/><rect x="${x0+w*.12}" y="${y-h*.42}" width="${w*.66}" height="${h*.36}" fill="${c2}"/><polygon points="${x0+w*.12},${y-h*.6} ${cx+w*.22},${y-h*.42} ${x0+w*.12},${y-h*.22}" fill="#f43f8e"/>`;
+      if(L==="F") return `<rect x="${x0+w*.16}" y="${y0+h*.1}" width="${w*.66}" height="${h*.38}" fill="${c1}"/><polygon points="${x0+w*.16},${y-h*.5} ${x0+w*.7},${y-h*.5} ${x0+w*.16},${y-.05*h}" fill="${c2}"/>`;
+      if(L==="N") return `<polygon points="${x0+w*.12},${y0+h*.15} ${x0+w*.12},${y} ${cx+w*.16},${y}" fill="${c1}"/><polygon points="${cx-w*.1},${y0} ${x0+w*.86},${y0} ${x0+w*.86},${y-h*.2}" fill="${c2}"/>`;
+      if(L==="Z") return `<polygon points="${x0+w*.08},${y0+h*.14} ${x0+w*.78},${y0+h*.14} ${x0+w*.08},${y-h*.22}" fill="${c1}"/><polygon points="${x0+w*.9},${y-h*.14} ${x0+w*.2},${y-h*.14} ${x0+w*.9},${y-h*.78}" fill="${c2}"/>`;
+      if(L==="B") return `<path d="M${cx-w*.08} ${y0+h*.08}A${h*.21} ${h*.21} 0 0 1 ${cx-w*.08} ${y-h*.5}Z" fill="${c1}"/><path d="M${cx-w*.08} ${y-h*.5}A${h*.23} ${h*.23} 0 0 1 ${cx-w*.08} ${y-h*.06}Z" fill="${c2}"/>`;
+      if(L==="P"||L==="R") return `<path d="M${cx-w*.08} ${y0+h*.08}A${h*.24} ${h*.24} 0 0 1 ${cx-w*.08} ${y-h*.44}Z" fill="${c1}"/><polygon points="${cx-w*.12},${y-h*.44} ${cx+w*.32},${y} ${cx-w*.12},${y}" fill="${L==="R"?c2:"none"}"/>`;
+      if(L==="S") return `<path d="M${cx+w*.12} ${y0+h*.12}A${h*.2} ${h*.2} 0 1 0 ${cx+w*.12} ${y-h*.52}Z" fill="${c1}"/><path d="M${cx-w*.12} ${y-h*.5}A${h*.22} ${h*.22} 0 1 1 ${cx-w*.12} ${y-h*.06}Z" fill="${c2}"/>`;
+      if(L==="H") return `<rect x="${x0+w*.18}" y="${y0+h*.06}" width="${w*.64}" height="${h*.42}" fill="${c1}"/><rect x="${x0+w*.18}" y="${y-h*.44}" width="${w*.64}" height="${h*.42}" fill="${c2}"/>`;
+      if(L==="U") return `<path d="M${cx-w*.26} ${y0+h*.08}H${cx+w*.26}V${y-h*.38}A${w*.26} ${h*.28} 0 0 1 ${cx-w*.26} ${y-h*.38}Z" fill="${c1}"/>`;
+      if(L==="L") return `<rect x="${x0+w*.24}" y="${y0+h*.18}" width="${w*.62}" height="${h*.66}" fill="${c1}"/><polygon points="${x0+w*.24},${y-h*.16} ${x0+w*.86},${y-h*.16} ${x0+w*.86},${y-h*.72}" fill="${c2}"/>`;
+      if(L==="T") return `<polygon points="${x0+w*.06},${y0+h*.18} ${cx-.8},${y0+h*.18} ${cx-.8},${y-h*.12}" fill="${c1}"/><polygon points="${cx+.8},${y0+h*.18} ${x0+w*.94},${y0+h*.18} ${cx+.8},${y-h*.12}" fill="${c2}"/>`;
+      if(L==="J") return `<path d="M${cx-.8} ${y0+h*.12}H${cx+w*.18}V${y-h*.32}A${w*.26} ${h*.24} 0 0 1 ${cx-w*.34} ${y-h*.32}Z" fill="${c1}"/>`;
+      if(L==="K") return `<polygon points="${cx-w*.1},${y-h*.5} ${x0+w*.88},${y0+h*.06} ${x0+w*.88},${y-h*.06}" fill="${c1}"/>`;
+      if(L==="X") return `<polygon points="${cx-w*.32},${y0} ${cx},${y-h*.5} ${cx+w*.32},${y0}" fill="${c1}"/><polygon points="${cx-w*.32},${y} ${cx},${y-h*.5} ${cx+w*.32},${y}" fill="${c2}"/>`;
+      if(L==="Y") return `<polygon points="${cx-w*.32},${y0} ${cx},${y-h*.46} ${cx+w*.32},${y0}" fill="${c1}"/><rect x="${cx+.8}" y="${y-h*.44}" width="${w*.16}" height="${h*.44}" fill="${c2}"/>`;
+      if(L==="I") return `<rect x="${cx-w*.22}" y="${y0+1}" width="${w*.44}" height="${h*.92}" fill="${c1}" transform="translate(1.2 1.2)"/>`;
+      return `<circle cx="${cx}" cy="${y-h*.48}" r="${Math.min(w,h)*.32}" fill="${c1}" transform="translate(1 1)"/>`;
     };
     let layerDerriere="", layerTitreNoir="";
     chars.forEach((ch,i)=>{
@@ -1142,7 +1162,7 @@ const IMAGES_TEXTE={
       cur+=cw+esp;
       if(!ch.trim()) return;
       const gAttr=`text-anchor="middle" font-family="${POLICES.jost}" font-weight="800" font-size="${corps.toFixed(2)}"`;
-      layerDerriere+=contreForme(cx,yT,Math.max(cw,corps*.44),hT,i);
+      layerDerriere+=contreForme(ch,cx,yT,Math.max(cw,corps*.44),hT,i);
       layerTitreNoir+=`<text x="${cx.toFixed(1)}" y="${yT}" ${gAttr} fill="#0f1118">${txt(ch)}</text>`;
     });
 
