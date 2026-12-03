@@ -406,9 +406,10 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 /* ---------- impression ---------- */
 @media screen{#planches,#testImpr{display:none !important}}
 #planches:empty,#testImpr:empty{display:none}
-.test-page{width:210mm;height:297mm;position:relative;background:var(--papier,#fff);color:var(--encre);padding:20mm 22mm 18mm;display:flex;flex-direction:column;gap:8mm;overflow:hidden;box-sizing:border-box}
-.test-feuille{display:flex;width:420mm;height:297mm;position:relative}
-.test-feuille::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:.3mm dashed var(--doux)}
+.test-page{width:210mm;height:297mm;position:relative;background:var(--papier,#fff);color:var(--encre);padding:20mm 22mm 18mm;display:flex;flex-direction:column;gap:7mm;overflow:hidden;box-sizing:border-box}
+.test-page.droite{padding-left:calc(20mm + var(--gouttiere))}.test-page.gauche{padding-right:calc(20mm + var(--gouttiere))}
+.test-feuille{display:flex;width:420mm;height:297mm;position:relative;background:var(--papier,#fff);overflow:hidden}
+.test-feuille .test-page{background:transparent}
 .test-mires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .test-bloc{border:.3mm solid var(--ligne);border-radius:2mm;padding:4mm 5mm;background:#fff}
 .test-bloc h3{margin:0 0 2mm;font-family:var(--serif);font-size:5.5mm;color:var(--c1)}
@@ -2542,14 +2543,39 @@ document.querySelectorAll("[data-mob]").forEach(b=>b.addEventListener("click",()
 function construireTestImpr(){
   const livret=O.mode==="livret", bord=livret?"bord COURT (A3 paysage)":"bord LONG (A4 portrait)";
   const m=parseFloat(O.marge)||10, g=parseFloat(O.gouttiere)||0;
-  const miresSVG=(cote)=>`<svg class="test-mires" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    ${[5,8,10,13].map((mm,idx)=>`<rect x="${mm}" y="${mm}" width="${210-2*mm}" height="${297-2*mm}" fill="none" stroke="${mm===m?"var(--c2)":"#b8bec8"}" stroke-width="${mm===m?.45:.2}" ${mm===m?"":"stroke-dasharray='1.5 1.5'"}/><text x="${mm+2+idx*28}" y="${mm+3}" font-size="2.5" font-weight="${mm===m?700:400}" fill="${mm===m?"var(--c2)":"#6b7280"}">${mm} mm${mm===m?" (marge)":""}</text>`).join("")}
-    ${g?`<rect x="${cote==="gauche"?m:m+g}" y="${m}" width="${210-2*m-g}" height="${297-2*m}" fill="none" stroke="var(--c1)" stroke-width=".35" stroke-dasharray="2 1.5"/>`:""}
+  /* mires claires en mm : 1 repère 5 mm, 1 cadre plein pour la marge choisie, et la zone spirale/pliure explicitement libellée */
+  const miresA4=(cote)=>{
+    const rx=cote==="gauche"?m:m+g, rw=210-2*m-g;
+    const gx=cote==="gauche"?210-m-g:m;
+    return `<svg class="test-mires" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="5" y="5" width="200" height="287" fill="none" stroke="#b8bec8" stroke-width=".25" stroke-dasharray="1.5 1.5"/>
+      <text x="7" y="8.2" font-size="2.5" fill="#6b7280">5 mm du bord (zone imprimable max)</text>
+      <rect x="${m}" y="${m}" width="${210-2*m}" height="${297-2*m}" fill="none" stroke="var(--c2)" stroke-width=".5"/>
+      <text x="${cote==="droite"?m+g+2:m+2}" y="${m+3.2}" font-size="2.6" font-weight="700" fill="var(--c2)">Marge de sécurité (${O.marge}) — ce cadre doit être entier</text>
+      ${g?`<rect x="${gx}" y="${m}" width="${g}" height="${297-2*m}" fill="var(--teinte)" opacity=".7" stroke="var(--c1)" stroke-width=".3" stroke-dasharray="2 1.5"/>
+        <text transform="translate(${gx+g/2+1} 148.5) rotate(-90)" text-anchor="middle" font-size="2.6" font-weight="600" fill="var(--c1)">ZONE RELIURE SPIRALE (${O.gouttiere})</text>`:""}
+      ${g?`<rect x="${rx}" y="${m}" width="${rw}" height="${297-2*m}" fill="none" stroke="var(--c1)" stroke-width=".25" stroke-dasharray="1.5 2"/>`:""}
+    </svg>`;
+  };
+  const miresA3=()=>`<svg class="test-mires" viewBox="0 0 420 297" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="5" y="5" width="410" height="287" fill="none" stroke="#b8bec8" stroke-width=".25" stroke-dasharray="1.5 1.5"/>
+    <text x="7" y="8.2" font-size="2.5" fill="#6b7280">5 mm du bord A3 (zone imprimable max)</text>
+    <rect x="${m}" y="${m}" width="${420-2*m}" height="${297-2*m}" fill="none" stroke="var(--c2)" stroke-width=".5"/>
+    <text x="${m+2}" y="${m+3.2}" font-size="2.6" font-weight="700" fill="var(--c2)">Marge de sécurité (${O.marge}) — ce cadre doit être entier sur les 4 bords du A3</text>
+    ${g?`<rect x="${210-g}" y="${m}" width="${2*g}" height="${297-2*m}" fill="var(--teinte)" opacity=".7"/>`:""}
+    <line x1="210" y1="0" x2="210" y2="297" stroke="var(--c1)" stroke-width=".45" stroke-dasharray="2.5 2"/>
+    <text transform="translate(208.5 148.5) rotate(-90)" text-anchor="middle" font-size="2.8" font-weight="700" fill="var(--c1)">PLIURE &amp; AGRAFAGE DU LIVRET A3${g?` (marge ${O.gouttiere})`:""}</text>
   </svg>`;
-  const pageRecto=(cote)=>`<section class="test-page">${miresSVG(cote)}
-    <div class="test-fleche"><b>▲</b><div><strong>HAUT DU RECTO — Test d'impression (${livret?"Livret A3":"Pages A4"})</strong><br><small>Vérifiez que les bords colorés (${O.marge}) ne sont pas coupés par votre imprimante.</small></div></div>
+  const blocMarges=`<div class="test-bloc">
+    <h3>Comprendre les cadres sur cette feuille</h3>
+    <p>• <b style="color:var(--c2)">Cadre plein (${O.marge}) :</b> votre marge de sécurité. S'il est coupé sur un bord, passez à <b>13 mm</b> dans <i>Options avancées</i>.</p>
+    <p>• <b style="color:var(--c1)">Bande ${livret?"centrale":"sur le côté"} (${O.gouttiere}) :</b> zone réservée ${livret?"à la pliure et aux agrafes":"aux trous de la spirale"} (aucun texte important dedans).</p>
+    <p>• <b>Pointillé gris (5 mm) :</b> repère proche du bord physique de la feuille.</p>
+  </div>`;
+  const pageRecto=(cote,avecMires)=>`<section class="test-page ${cote}">${avecMires?miresA4(cote):""}
+    <div class="test-fleche"><b>▲</b><div><strong>HAUT DU RECTO — ${livret?(cote==="gauche"?"Page extérieure gauche":"Page extérieure droite"):"Pages A4 (spirale)"}</strong><br><small>${livret?"Pliez la feuille A3 en deux sur la ligne centrale.":"Les trous de spirale iront dans la bande « Zone reliure » à gauche."}</small></div></div>
     <div class="test-bloc">
-      <h3>Réglages à cocher dans votre fenêtre d'impression</h3>
+      <h3>Réglages à cocher avant d'imprimer tout l'agenda</h3>
       <ul>
         <li><b>Navigateur conseillé :</b> Chrome ou Edge</li>
         <li><b>Format papier :</b> ${livret?"A3 paysage":"A4 portrait"} · <b>Échelle :</b> 100 % (pas « Ajuster ») · <b>Marges :</b> Aucune</li>
@@ -2557,31 +2583,32 @@ function construireTestImpr(){
         <li><b>Recto-verso :</b> Retourner sur le <b>${bord}</b></li>
       </ul>
     </div>
+    ${blocMarges}
     <div class="test-bloc" style="background:var(--papier)">
       <h3>Échantillon de papier, couleur et demi-heure</h3>
-      <p>Fond de page actif : <b>${txt(el("papier").selectedOptions[0]?.textContent||O.papier)}</b> · Marge sécurité : <b>${O.marge}</b> · Reliure : <b>${O.gouttiere}</b></p>
+      <p>Fond actif : <b>${txt(el("papier").selectedOptions[0]?.textContent||O.papier)}</b> · Marge : <b>${O.marge}</b> · Reliure : <b>${O.gouttiere}</b></p>
       <div class="test-ech">
         <div class="hcol"><div class="h"><b>9</b><s>30</s></div><div class="h"><b>10</b></div></div>
         <div><div class="h premiere demi"></div><div class="h midi demi"></div></div>
       </div>
     </div>
-    <div style="margin-top:auto;font-size:2.7mm;color:var(--doux);text-align:center">Feuille de test — Recto · Retournez la feuille pour vérifier le sens du verso</div>
+    <div style="margin-top:auto;font-size:2.7mm;color:var(--doux);text-align:center">Feuille de test — Recto</div>
   </section>`;
-  const pageVerso=(cote)=>`<section class="test-page">${miresSVG(cote)}
+  const pageVerso=(cote,avecMires)=>`<section class="test-page ${cote}">${avecMires?miresA4(cote):""}
     <div class="test-fleche"><b>▲</b><div><strong>HAUT DU VERSO — Vérification recto-verso</strong><br><small>Comparez cette flèche avec celle du recto.</small></div></div>
     <div class="test-bloc">
-      <h3>Comment lire ce test ?</h3>
-      <p>1. Prenez la feuille imprimée et tournez-la comme une page de livre (ou pliez-la en deux en mode livret A3).</p>
-      <p>2. <b>La flèche ▲ ci-dessus doit pointer dans le MÊME sens</b> que la flèche ▲ du recto.</p>
-      <p>3. Si elle pointe tête en bas, inversez l'option <b>bord court / bord long</b> dans les réglages recto-verso de votre imprimante.</p>
-      <p>4. Regardez les cadres gradués (5, 8, 10, 13 mm) sur les 4 bords : si le cadre rouge/terracotta (${O.marge}) est coupé, augmentez la <b>Marge de sécurité d'impression</b> dans Options avancées.</p>
+      <h3>Comment vérifier le recto-verso ?</h3>
+      <p>1. Prenez la feuille imprimée et ${livret?"pliez-la en deux sur la ligne centrale (comme un cahier)":"tournez-la comme une page de livre (spirale à droite au verso)"}.</p>
+      <p>2. <b>La flèche ▲ ci-dessus doit pointer vers le haut</b>, dans le même sens que la flèche ▲ du recto.</p>
+      <p>3. Si elle est tête en bas, inversez <b>bord court / bord long</b> dans les options recto-verso de votre imprimante.</p>
     </div>
+    ${blocMarges}
     <div style="margin-top:auto;font-size:2.7mm;color:var(--doux);text-align:center">Feuille de test — Verso</div>
   </section>`;
   if(livret){
-    return `<div class="test-feuille">${pageRecto("gauche")}${pageRecto("droite")}</div><div class="test-feuille">${pageVerso("gauche")}${pageVerso("droite")}</div>`;
+    return `<div class="test-feuille">${miresA3()}${pageRecto("gauche",false)}${pageRecto("droite",false)}</div><div class="test-feuille">${miresA3()}${pageVerso("gauche",false)}${pageVerso("droite",false)}</div>`;
   }
-  return pageRecto("droite")+pageVerso("gauche");
+  return pageRecto("droite",true)+pageVerso("gauche",true);
 }
 el("mobPrint").addEventListener("click",()=>{
   el("mobPrintTexte").textContent=el("aide").textContent;
