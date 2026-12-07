@@ -43,3 +43,9 @@ Pour l'installer en local avec tous ses visuels, téléchargez l'archive complè
 - **Polices :** Bodoni Moda, Cormorant Garamond, Fraunces, Hanken Grotesk, Oswald et Shrikhand (Google Fonts), sous licence SIL Open Font License.
 - **Phrases de la semaine :** citations d'auteurs classiques du domaine public (*Wikiquote*), dictons et proverbes traditionnels français (*Wiktionnaire* / domaine public), et repères encyclopédiques issus de *Wikipédia* sous licence CC BY-SA 4.0 (contributeurs Wikipédia, Wikiquote et Wiktionnaire).
 - **Saints du jour :** saisis à la main et susceptibles de contenir des erreurs — si vous repérez une coquille ou un décalage, n'hésitez pas à la signaler via les [Issues GitHub](https://github.com/Bonemast3r/agenda-semainier/issues).
+
+## ☕ Soutenir le projet
+
+Si cet agenda gratuit vous est utile, vous pouvez offrir un café pour soutenir son développement :
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-bonemaster-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/bonemaster)
