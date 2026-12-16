@@ -22,6 +22,7 @@
 <meta name="twitter:image" content="https://bonemast3r.github.io/agenda-semainier/captures/semaine.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Agenda semainier 2027 à imprimer (2026–2040)","description":"Générateur d'agenda semainier personnalisable de 2026 à 2040 en pages A4 ou livret A3, avec grille par demi-heures, vacances scolaires A/B/C, jours fériés et citations.","url":"https://bonemast3r.github.io/agenda-semainier/","inLanguage":"fr","applicationCategory":"LifestyleApplication","operatingSystem":"Navigateur web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"screenshot":"https://bonemast3r.github.io/agenda-semainier/captures/semaine.png"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cormorant+Garamond:wght@500;600;700&family=Fraunces:opsz,wght@9..144,400..900&family=Fredoka:wght@700&family=Hanken+Grotesk:wght@400;500;600;800&family=Jost:wght@800&family=Oswald:wght@500;600;700&family=Shrikhand&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -51,6 +52,7 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 .champ>span{font-size:12px;color:#5b6270}
 .reglages select{width:100%;padding:6px 8px;border:1px solid #cdccc4;border-radius:6px;background:#fff;font:inherit;color:var(--encre)}
 .reglages input[type=text]{width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid #cdccc4;border-radius:6px;background:#fff;font:inherit;color:var(--encre)}
+.reglages textarea{width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid #cdccc4;border-radius:6px;background:#fff;font:inherit;font-size:12.5px;line-height:1.4;color:var(--encre);resize:vertical}
 .reglages input[type=file]{font-size:12px;max-width:100%}
 .deux{display:flex;align-items:center;gap:8px}
 .coche{display:flex;gap:8px;align-items:flex-start;margin-top:9px;cursor:pointer}
@@ -100,7 +102,7 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
   .mob-bar button.modif .mob-dot{display:inline-block}
   .mob-bar button[aria-pressed="true"] .mob-dot{background:#fff}
   .reglages{position:static;height:auto;border-right:0;padding:14px 16px calc(86px + env(safe-area-inset-bottom,0px))}
-  .reglages select,.reglages input[type=text]{font-size:16px}
+  .reglages select,.reglages input[type=text],.reglages textarea{font-size:16px}
   .vue{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   .navvue{padding:8px 10px;gap:6px;flex-direction:column;align-items:stretch}
   .navvue div:first-child{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
@@ -163,6 +165,7 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 .info .saint{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--doux)}
 .info .ferie{color:var(--c2);font-weight:700}
 .info .fete{color:var(--c1);font-weight:700}
+.info .perso-evt,.mc em.perso-evt,.lt em.perso-evt{color:var(--c2);font-weight:700}
 .rappel{margin:1mm 0 1.4mm;border:.2mm solid var(--ligne);border-radius:1.2mm;padding:.9mm 1.5mm;
   font-size:2.4mm;letter-spacing:.3mm;text-transform:uppercase;color:var(--doux)}
 .h{position:relative;border-top:.2mm solid var(--ligne)}
@@ -312,6 +315,20 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 .obj-b h4{margin:0 0 1.5mm;font-family:var(--serif);font-weight:500;font-size:6mm;color:var(--c2);border-top:.7mm solid var(--c2);padding-top:2mm}
 .obj-b.grand{flex:1;display:flex;flex-direction:column}
 .obj-b.grand .points{margin-top:0}
+.garde{justify-content:space-between;padding-top:26mm;padding-bottom:22mm}
+.garde-tete{text-align:center}
+.garde-tete .coll{font-size:3mm;letter-spacing:1mm;text-transform:uppercase;color:var(--doux);min-height:4mm}
+.garde-tete h2{margin:4mm 0 2mm;font-family:var(--serif);font-size:15mm;font-weight:500;line-height:1.05;color:var(--c1)}
+.garde-tete .g-per{font-family:var(--serif);font-size:6mm;color:var(--c2)}
+.garde-tete .g-filet{width:28mm;height:.6mm;background:var(--c2);margin:6mm auto 0}
+.garde-bloc{margin:0 8mm}
+.garde-bloc h4{margin:0 0 3mm;font-family:var(--serif);font-size:6mm;font-weight:500;color:var(--c1)}
+.garde-champ{display:flex;align-items:flex-end;gap:3mm;height:11mm;border-bottom:.25mm solid var(--ligne);padding-bottom:1mm}
+.garde-champ span{font-size:2.7mm;letter-spacing:.35mm;text-transform:uppercase;color:var(--doux);font-weight:600;white-space:nowrap}
+.garde-notes{margin:0 8mm;display:flex;flex-direction:column;height:52mm}
+.garde-notes h4{margin:0 0 2mm;font-size:2.7mm;letter-spacing:.4mm;text-transform:uppercase;color:var(--c2);font-weight:600}
+.garde-notes .points{margin-top:0}
+.garde .pied{display:none}
 .lc{display:flex;align-items:center;gap:3mm;height:8.4mm;border-bottom:.2mm solid var(--ligne)}
 .lc span{width:3.6mm;height:3.6mm;border:.3mm solid var(--c1);border-radius:.8mm;flex:none}
 .todo{display:grid;grid-template-columns:1fr 1.5fr;gap:6mm;margin:2.5mm 1mm 0}
@@ -444,6 +461,7 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 </style>
 <style id="habillage"></style>
 <style id="format-page">@page{size:A4 portrait;margin:0}</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="35a00c29-b345-40d8-b66e-276396c8cb9a" data-domains="bonemast3r.github.io"></script>
 </head>
 <body data-mobile="apercu">
 
@@ -477,7 +495,7 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
       <option value="collage">Collage joyeux</option><option value="memphis">Pop années 80</option><option value="sobre">Sobre (texte seul)</option>
       <option value="galets">Galets et herbes</option><option value="visage">Visage au trait</option><option value="primaires">Formes primaires</option><option value="fleurs70">Fleurs 70</option>
       <option value="affiche">Affiche moderne</option><option value="pinceau">Pinceau et lune</option><option value="papiers">Papiers déchirés</option>
-      <option value="aqua1">Aquarelle et lune</option><option value="aqua2">Aquarelle éclaboussée</option><option value="aqua3">Grands coups de pinceau</option><option value="aqua4">Aquarelle terre cuite</option><option value="confettis">Confettis 80</option><option value="popgrille">Pop et grilles</option><option value="vagues">Vagues 70</option><option value="diagonales">Diagonales Bauhaus</option>
+      <option value="aqua1">Aquarelle et lune</option><option value="popgrille">Pop et grilles</option><option value="diagonales">Diagonales Bauhaus</option>
       <option value="folklune">Lune et champignons</option><option value="folk">Folk fleuri</option><option value="nuit">Nuit dorée</option><option value="retro">Années 70</option><option value="foret">Forêt gravée</option>
       <option value="perso">Ma propre image…</option></select>
     <div class="aide" id="avisCouv" role="status"></div>
@@ -513,6 +531,7 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
   <details open><summary>3 · Calendriers et objectifs<small>Dans l'ordre du carnet, tout est facultatif</small></summary>
     <div class="aide">Distinguez les <b>vues annuelles</b> (début et fin de carnet) des <b>vues mensuelles</b> détaillées autour des semaines.</div>
     <div class="groupe">Avant les semaines</div>
+    <label class="coche"><input type="checkbox" id="garde"><span>Page de garde « Cet agenda appartient à… »<small>Coordonnées et encadré en cas de perte, en ouverture</small></span></label>
     <div class="cal"><span class="cal-t" id="lblCour"></span><span class="cal-s">Vue annuelle complète en tête de carnet</span>
       <select id="anneeCour" hidden><option value="aucune">Non</option><option value="mois6" selected>6 mois par page</option><option value="mois3">3 mois par page</option><option value="mois1">Grandes cases</option></select></div>
     <div class="cal" id="calDebut"><span class="cal-t" id="lblDebut"></span><span class="cal-s" id="aideDebut"></span>
@@ -534,6 +553,9 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
     <label class="coche"><input type="checkbox" id="semaine" checked><span>Numéro de semaine</span></label>
     <label class="coche"><input type="checkbox" id="fetes"><span>Fêtes<small>Saint-Valentin, fête des mères…</small></span></label>
     <label class="coche"><input type="checkbox" id="saints"><span>Saint du jour</span></label>
+    <label class="champ"><span>Dates personnelles (anniversaires, RDV…)</span>
+      <textarea id="datesPerso" rows="4" placeholder="14/03 Anniv. Marie&#10;22/09/2027 RDV dentiste"></textarea></label>
+    <div class="aide" id="avisDatesPerso">Une par ligne : <b>JJ/MM</b> (chaque année) ou <b>JJ/MM/AAAA</b>, puis le texte.</div>
   </details>
 
   <details><summary>5 · Page de semaine<small>Heures, week-end, notes</small></summary>
@@ -578,15 +600,15 @@ body{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
 
   <button class="lien" id="reinit">Revenir aux réglages d'origine</button>
   <footer class="reglages-pied">
-    <a href="https://github.com/Bonemast3r/agenda-semainier" target="_blank" rel="noopener">Code source libre (MIT)</a>
+    <a href="https://github.com/Bonemast3r/agenda-semainier" target="_blank" rel="noopener">Code source libre (GPL v3)</a>
     <a href="https://github.com/Bonemast3r/agenda-semainier/issues" target="_blank" rel="noopener">Signaler une erreur (saints, bugs)</a>
-    <!-- Emplacement prêt pour un lien de soutien (ex. Ko-fi) -->
+    <a href="https://buymeacoffee.com/Bonemaster" target="_blank" rel="noopener">Offrir un café ☕</a>
   </footer>
 </aside>
 
 <div class="vue">
 <nav class="navvue" id="navvue">
-  <div><button data-partie="couv">Couverture</button><button data-partie="annee">Année</button><button data-partie="mois">Mois</button><button data-partie="objectifs">Objectifs</button><button data-partie="semaine">Semaines</button><button data-partie="finMois">Mois de fin</button><button data-partie="finAnnee">Année suivante</button><button data-partie="dos">Dos</button></div>
+  <div><button data-partie="couv">Couverture</button><button data-partie="garde" hidden>Garde</button><button data-partie="annee">Année</button><button data-partie="mois">Mois</button><button data-partie="objectifs">Objectifs</button><button data-partie="semaine">Semaines</button><button data-partie="finMois">Mois de fin</button><button data-partie="finAnnee">Année suivante</button><button data-partie="dos">Dos</button></div>
   <div><span id="msg" role="status"></span><button id="prec" aria-label="Page précédente">‹</button><span id="ou"></span><button id="suiv" aria-label="Page suivante">›</button><button type="button" id="mobPageMode" class="mob-seul">Double</button><button id="tout">Voir tout l'agenda</button></div>
 </nav>
 <main class="scene" id="scene"></main>
@@ -622,8 +644,28 @@ const JOURS = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi"];
 const MOIS  = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
 const PERIODES = {
   "T1":["Trimestre 1",0,2],"T2":["Trimestre 2",3,5],"T3":["Trimestre 3",6,8],"T4":["Trimestre 4",9,11],
-  "S1":["Premier semestre",0,5],"S2":["Deuxième semestre",6,11],"A":["Année complète",0,11]
+  "S1":["Premier semestre",0,5],"S2":["Deuxième semestre",6,11],"A":["Année complète",0,11],
+  "SC":["Année scolaire (sept. → août)",8,7]
 };
+const estScolaire = () => O.periode==="SC";
+const anneeFin = () => O.annee + (estScolaire()?1:0);
+const libAnnee = () => estScolaire() ? `${O.annee}–${O.annee+1}` : String(O.annee);
+const libAnneeCourt = () => estScolaire() ? `${O.annee}–${String(O.annee+1).slice(-2)}` : String(O.annee);
+function moisPeriode(){
+  const [,m1,m2]=PERIODES[O.periode], r=[];
+  if(estScolaire()){ for(let m=m1;m<=11;m++) r.push([O.annee,m]); for(let m=0;m<=m2;m++) r.push([O.annee+1,m]); }
+  else for(let m=m1;m<=m2;m++) r.push([O.annee,m]);
+  return r;
+}
+function listeMoisAnnee(y){
+  return estScolaire()
+    ? [8,9,10,11].map(m=>[y,m]).concat([0,1,2,3,4,5,6,7].map(m=>[y+1,m]))
+    : Array.from({length:12},(_,m)=>[y,m]);
+}
+function bornesPeriode(){
+  const [,m1,m2]=PERIODES[O.periode];
+  return [new Date(O.annee,m1,1), new Date(anneeFin(),m2+1,0)];
+}
 const el = id => document.getElementById(id);
 let O = {};                                   // options courantes
 
@@ -688,11 +730,13 @@ const saintDe = d => (SAINTS[d.getMonth()]||[])[d.getDate()-1] || "";
    [zone, nom, premier jour, jour de reprise (exclu)] — données disponibles jusqu'à l'été 2028. */
 const VACANCES = [["A","Vacances de Noël","2025-12-20","2026-01-05"],["B","Vacances de Noël","2025-12-20","2026-01-05"],["C","Vacances de Noël","2025-12-20","2026-01-05"],["A","Vacances d'Hiver","2026-02-07","2026-02-23"],["B","Vacances d'Hiver","2026-02-14","2026-03-02"],["C","Vacances d'Hiver","2026-02-21","2026-03-09"],["A","Vacances de Printemps","2026-04-04","2026-04-20"],["B","Vacances de Printemps","2026-04-11","2026-04-27"],["C","Vacances de Printemps","2026-04-18","2026-05-04"],["A","Pont de l'Ascension","2026-05-14","2026-05-18"],["B","Pont de l'Ascension","2026-05-14","2026-05-18"],["C","Pont de l'Ascension","2026-05-14","2026-05-18"],["A","Vacances d'Été","2026-07-04","2026-09-01"],["B","Vacances d'Été","2026-07-04","2026-09-01"],["C","Vacances d'Été","2026-07-04","2026-09-01"],["A","Vacances de la Toussaint","2026-10-17","2026-11-02"],["B","Vacances de la Toussaint","2026-10-17","2026-11-02"],["C","Vacances de la Toussaint","2026-10-17","2026-11-02"],["A","Vacances de Noël","2026-12-19","2027-01-04"],["B","Vacances de Noël","2026-12-19","2027-01-04"],["C","Vacances de Noël","2026-12-19","2027-01-04"],["C","Vacances d'Hiver","2027-02-06","2027-02-22"],["A","Vacances d'Hiver","2027-02-13","2027-03-01"],["B","Vacances d'Hiver","2027-02-20","2027-03-08"],["C","Vacances de Printemps","2027-04-03","2027-04-19"],["A","Vacances de Printemps","2027-04-10","2027-04-26"],["B","Vacances de Printemps","2027-04-17","2027-05-03"],["A","Pont de l'Ascension","2027-05-07","2027-05-07"],["B","Pont de l'Ascension","2027-05-07","2027-05-07"],["C","Pont de l'Ascension","2027-05-07","2027-05-07"],["A","Vacances d'Été","2027-07-03","2027-09-02"],["B","Vacances d'Été","2027-07-03","2027-09-02"],["C","Vacances d'Été","2027-07-03","2027-09-02"],["A","Vacances de la Toussaint","2027-10-23","2027-11-08"],["B","Vacances de la Toussaint","2027-10-23","2027-11-08"],["C","Vacances de la Toussaint","2027-10-23","2027-11-08"],["A","Vacances de Noël","2027-12-18","2028-01-03"],["B","Vacances de Noël","2027-12-18","2028-01-03"],["C","Vacances de Noël","2027-12-18","2028-01-03"],["B","Vacances d'Hiver","2028-02-05","2028-02-21"],["C","Vacances d'Hiver","2028-02-12","2028-02-28"],["A","Vacances d'Hiver","2028-02-19","2028-03-06"],["B","Vacances de Printemps","2028-04-08","2028-04-24"],["C","Vacances de Printemps","2028-04-15","2028-05-02"],["A","Vacances de Printemps","2028-04-22","2028-05-09"],["A","Pont de l'Ascension","2028-05-25","2028-05-29"],["B","Pont de l'Ascension","2028-05-25","2028-05-29"],["C","Pont de l'Ascension","2028-05-25","2028-05-29"],["A","Début des Vacances d'Été","2028-07-04","2028-07-04"],["B","Début des Vacances d'Été","2028-07-04","2028-07-04"],["C","Début des Vacances d'Été","2028-07-04","2028-07-04"]];
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-const nomCourt = n => n.replace(/^(Début des )?Vacances (de la |de |d')/i,"").replace(/^Pont de l'Ascension$/,"Pont");
+const nomCourt = (n, ponctuel) => ponctuel && /^Début des Vacances/i.test(n)
+  ? n.replace(/^Début des Vacances (de la |de |d')/i,"Début ")
+  : n.replace(/^(Début des )?Vacances (de la |de |d')/i,"").replace(/^Pont de l'Ascension$/,"Pont");
 const zonesChoisies = () => ["A","B","C"].filter(z=>O["z"+z]);
 function vacZone(d,z){
   const k=iso(d);
-  for(const [zz,nom,a,b] of VACANCES) if(zz===z && k>=a && (k<b || k===a)) return {nom:nomCourt(nom),debut:k===a};
+  for(const [zz,nom,a,b] of VACANCES) if(zz===z && k>=a && (k<b || k===a)) return {nom:nomCourt(nom,a===b),debut:k===a};
   return null;
 }
 /* le ruban n'existe que pour les semaines où une zone choisie est en vacances (même hauteur sur les 2 pages de la double page) */
@@ -724,7 +768,7 @@ const legendeVac = () => zonesChoisies().length>1
   ? `Vacances scolaires : <span class="vz tout">toutes les zones (${zonesChoisies().join(" ")})</span> <span class="vz part">une partie des zones</span>`
   : `<span class="vz tout">Vacances scolaires, zone ${zonesChoisies()[0]||""}</span>`;
 const avecOnglet = (html,m) => O.onglets==="non" ? html
-  : html.replace('<div class="pied">',`<div class="onglet ${O.onglets}" style="top:${14+m*22}mm">${["Jan","Fév","Mars","Avr","Mai","Juin","Juil","Août","Sept","Oct","Nov","Déc"][m]}</div><div class="pied">`);
+  : html.replace('<div class="pied">',`<div class="onglet ${O.onglets}" style="top:${14+(estScolaire()?(m+4)%12:m)*22}mm">${["Jan","Fév","Mars","Avr","Mai","Juin","Juil","Août","Sept","Oct","Nov","Déc"][m]}</div><div class="pied">`);
 const avecCoin = html => !O.coin ? html
   : html.replace('<div class="pied">',`<svg class="coin" viewBox="0 0 16 16"><path d="${html.includes('page gauche')?"M0 0L16 16":"M16 0L0 16"}"/></svg><div class="pied">`);
 
@@ -745,15 +789,44 @@ function colonneHeures(){
   for(let h=O.h1;h<O.h2;h++) s+=`<div class="h"><b>${h}</b>${O.demi?"<s>30</s>":""}</div>`;
   return s+"</div>";
 }
-const avecEvt = () => O.feries||O.fetes;
+const avecEvt = () => O.feries||O.fetes||aDatesPerso();
 const hauteurInfo = () => 4.4;          // mm : une seule ligne
 const lignes = () => `grid-template-rows:11mm ${hauteurVac()?hauteurVac()+'mm ':''}${(avecEvt()||O.saints)?hauteurInfo()+'mm ':''}${O.rappel?'auto ':''}${poidsHeures()}`;
 
-/* une seule ligne : férié / fête en gras, puis saint du jour (omis s'il porte le même nom) */
+/* dates personnelles : JJ/MM (récurrentes) ou JJ/MM/AAAA (ponctuelles) */
+let CACHE_DATES=null;
+function parseDatesPerso(raw){
+  if(CACHE_DATES && CACHE_DATES.raw===raw) return CACHE_DATES;
+  const rec=new Map(), fix=new Map(); let ok=0, err=0;
+  for(const ligne of String(raw||"").split(/\r?\n/)){
+    const l=ligne.trim();
+    if(!l || l.startsWith("#") || l.startsWith("//")) continue;
+    let j, m, y, lib;
+    let r=l.match(/^(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{4}))?(?:\s*[:\-—]\s*|\s+)(.+)$/);
+    if(r){ j=+r[1]; m=+r[2]; y=r[3]?+r[3]:0; lib=r[4].trim(); }
+    else if((r=l.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:\s*[:\-—]\s*|\s+)(.+)$/))){ y=+r[1]; m=+r[2]; j=+r[3]; lib=r[4].trim(); }
+    else { err++; continue; }
+    if(!lib || m<1 || m>12 || j<1 || j>31 || new Date(y||2024,m-1,j).getDate()!==j){ err++; continue; }
+    const map=y?fix:rec, key=y?`${y}-${m-1}-${j}`:`${m-1}-${j}`;
+    if(!map.has(key)) map.set(key,[]);
+    map.get(key).push(lib);
+    ok++;
+  }
+  return CACHE_DATES={raw,rec,fix,ok,err};
+}
+const aDatesPerso = () => parseDatesPerso(O.datesPerso||"").ok>0;
+function persoJour(d){
+  const p=parseDatesPerso(O.datesPerso||"");
+  return [...(p.fix.get(`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`)||[]), ...(p.rec.get(`${d.getMonth()}-${d.getDate()}`)||[])];
+}
+const persoLab = d => persoJour(d).map(x=>`<em class="perso-evt">★ ${txt(x)}</em>`).join("");
+
+/* une seule ligne : férié / fête en gras, puis dates personnelles, puis saint du jour (omis s'il porte le même nom) */
 function infoJour(d){
   const e=evenements(d.getFullYear()), k=cle(d), p=[];
   if(O.feries&&e.f[k]) p.push(`<span class="ferie">${e.f[k]}</span>`);
   if(O.fetes&&e.t[k])  p.push(`<span class="fete">${e.t[k]}</span>`);
+  persoJour(d).forEach(x=>p.push(`<span class="perso-evt">★ ${txt(x)}</span>`));
   const st=O.saints?saintDe(d):"";
   if(st && st!==e.f[k] && st!==e.t[k]) p.push(`<span class="saint">${st}</span>`);
   return p.join('<i>·</i>');
@@ -775,7 +848,7 @@ function enteteSemaine(lundi){
 
 /* mois d'une semaine : celui de son jeudi, sans sortir de la période (onglet et mini-calendrier concordent) */
 function moisRef(lundi){
-  const [,m1,m2]=PERIODES[O.periode], debut=new Date(O.annee,m1,1), fin=new Date(O.annee,m2+1,0), j=plusJours(lundi,3);
+  const [debut,fin]=bornesPeriode(), j=plusJours(lundi,3);
   return j<debut?debut:j>fin?fin:j;
 }
 function miniMois(ref, lundi){
@@ -947,7 +1020,7 @@ const PHRASES={
     "À la Saint-Laurent, la chaleur se rend.|Dicton d'août",
     "Pluie d'août donne miel et bon moût.|Dicton d'août",
     "À la Saint-Barthélemy, la perche au noyer, le trident au fumier.|Dicton d'août",
-    "Quand il pleut en août, il pleut miel et bon moût.|Dicton d'août",
+    "À la mi-août, l'hiver se noue.|Dicton d'août",
     "Septembre se nomme le mai de l'automne.|Dicton de septembre",
     "Pluie de septembre est bonne à la semence et aux vignes.|Dicton de septembre",
     "À la Saint-Matthieu, l'automne arrive peu à peu.|Dicton de septembre",
@@ -1077,10 +1150,10 @@ const PHRASES={
 };
 const PHRASE_COUV={
   sobre:"pro",grille:"pro",geo3:"pro",geo2:"pro",diagonales:"pro",bauhaus:"pro",cercles:"pro",perso:"pro",
-  galets:"calme",visage:"calme",olivier:"calme",eucalyptus:"calme",pinceau:"calme",papiers:"calme",aqua1:"calme",aqua2:"calme",aqua3:"calme",aqua4:"calme",foret:"calme",
+  galets:"calme",visage:"calme",olivier:"calme",eucalyptus:"calme",pinceau:"calme",papiers:"calme",aqua1:"calme",foret:"calme",
   folk:"dictons",folklune:"dictons",collage:"dictons",
   nuit:"culture",affiche:"culture",soleil:"culture",
-  memphis:"pop",confettis:"pop",popgrille:"pop",vagues:"pop",retro:"pop",fleurs70:"pop",primaires:"pop"
+  memphis:"pop",popgrille:"pop",retro:"pop",fleurs70:"pop",primaires:"pop"
 };
 function citationSemaine(lundi){
   if(!O.phrase||O.phrase==="aucune") return "";
@@ -1108,10 +1181,9 @@ const pageNotes = n => page(n,"",
 /* Couvertures : dessinées ici, ou images (fichiers du dossier couvertures/, ou image choisie) */
 let IMAGE_PERSO="";
 const IMAGES_ABSENTES=new Set();   // couvertures personnelles dont le fichier ne se charge pas ici
-const IMAGES={aqua1:"couvertures/aquarelle-lune.webp",aqua2:"couvertures/aquarelle-eclats.webp",aqua3:"couvertures/aquarelle-pinceaux.webp",aqua4:"couvertures/aquarelle-terre.webp",confettis:"couvertures/confettis.webp",popgrille:"couvertures/pop-grilles.webp",vagues:"couvertures/vagues-70.webp",diagonales:"couvertures/diagonales.webp",
-  folklune:"couvertures/folk-lune.webp",
-  folk:"couvertures/folk.webp",nuit:"couvertures/nuit-doree.webp",retro:"couvertures/annees-70.webp",foret:"couvertures/foret.webp"};   // images complètes, ou fonds illustrés avec texte dynamique
-const ANNEE_IMAGE={aqua1:2027,aqua2:2027,aqua3:2027,aqua4:2027,confettis:2027,vagues:2027,diagonales:2027,folklune:2027,folk:2027,nuit:2027,retro:2027,foret:2027};
+const IMAGES={aqua1:"couvertures/aquarelle-lune.webp",popgrille:"couvertures/pop-grilles.webp",diagonales:"couvertures/diagonales.webp",
+  folklune:"couvertures/folk-lune.webp",folk:"couvertures/folk.webp",nuit:"couvertures/nuit-doree.webp",retro:"couvertures/annees-70.webp",foret:"couvertures/foret.webp"};   // fonds illustrés avec texte dynamique (seul retro conserve 2027)
+const ANNEE_IMAGE={retro:2027};
 /* surimpression SVG dynamique (titre + année + légende) pour les couvertures images nettoyées de leur texte fixe */
 const IMAGES_TEXTE={
   popgrille:()=>{
@@ -1129,7 +1201,6 @@ const IMAGES_TEXTE={
 
     /* 1. Fond : ronds & triangles colorés nets + nuages de pois noirs légèrement adoucis et inclinés (sans lignes droites rigides) */
     const cConf=["#f43f8e","#f7d02c","#1d3a8f","#4ac495","#f0635a","#0f1118"];
-    const flouId=`pg-flou-${uid}`;
     const confettis=[
       [70,11,1.5,15],[80,20,1,-25],[91,9,1.3,40],[67,26,.9,60],[98,23,1.4,-10],
       [78,31,1.1,20],[105,13,.85,75],[150,33,1.2,-20],[159,41,.95,35],[18,45,1.1,50],
@@ -1160,7 +1231,7 @@ const IMAGES_TEXTE={
       }
       return `<g transform="translate(${cx} ${cy}) rotate(${ang})">${p}</g>`;
     };
-    const fondPois=`<g fill="#0f1118" filter="url(#${flouId})">${poisTrame(40,224,-24,24,19,1)}${poisTrame(158,196,18,22,18,2)}${poisTrame(150,272,-16,26,16,3)}${poisTrame(88,274,12,24,14,4)}</g>`;
+    const fondPois=`<g fill="#0f1118">${poisTrame(40,224,-24,24,19,1)}${poisTrame(158,196,18,22,18,2)}${poisTrame(150,272,-16,26,16,3)}${poisTrame(88,274,12,24,14,4)}</g>`;
 
     /* 2. Titre : lettres 100 % noir pur + contre-forme géométrique adaptée à CHAQUE lettre (A–Z), palette alternée si répétition */
     const PAL_L=[["#f43f8e","#f7d02c"],["#f0635a","#4ac495"],["#f7d02c","#4ac495"],["#4ac495","#1d3a8f"],["#f43f8e","#4ac495"],["#1d3a8f","#f0635a"]];
@@ -1205,7 +1276,7 @@ const IMAGES_TEXTE={
     });
 
     /* 3. Année (2026–2040) : jaune + corail lumineux, hachures partielles uniquement, vrai détourage sticker blanc */
-    const an=[...String(O.annee)];
+    const scol=estScolaire(), an=scol?[...`${String(O.annee).slice(-2)}/${String(O.annee+1).slice(-2)}`]:[...String(O.annee)];
     const hach=(x,y,dx,dy,n=8)=>Array.from({length:n},(_,k)=>`M${(x+k*2.7).toFixed(1)} ${y}l${dx} ${dy}`).join("");
     const decorsChiffre=(cx,y,i)=>{
       const x0=cx-24, y0=y-58;
@@ -1226,34 +1297,74 @@ const IMAGES_TEXTE={
     };
     let defs="", anSticker="", anOmbre="", anLayers="", anContour="";
     an.forEach((c,i)=>{
-      const cx=44+i*40, yA=256, mId=`pg-mc-${uid}-${i}`;
-      const cAttr=`x="${cx}" y="${yA}" text-anchor="middle" font-family="${POLICES.fredoka}" font-weight="700" font-size="64"`;
+      const cx=scol?37+i*34:44+i*40, yA=256, fsA=scol?52:64, mId=`pg-mc-${uid}-${i}`;
+      const cAttr=`x="${cx}" y="${yA}" text-anchor="middle" font-family="${POLICES.fredoka}" font-weight="700" font-size="${fsA}"`;
       defs+=`<mask id="${mId}"><text ${cAttr} fill="#fff">${c}</text></mask>`;
       anSticker+=`<text ${cAttr} fill="none" stroke="#fff" stroke-width="7.2" stroke-linejoin="round">${c}</text>`
-        +`<text x="${cx+2.6}" y="${yA+2.8}" text-anchor="middle" font-family="${POLICES.fredoka}" font-weight="700" font-size="64" fill="none" stroke="#fff" stroke-width="7.2" stroke-linejoin="round">${c}</text>`;
-      anOmbre+=`<text x="${cx+2.6}" y="${yA+2.8}" text-anchor="middle" font-family="${POLICES.fredoka}" font-weight="700" font-size="64" fill="#0f1118" stroke="#0f1118" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke">${c}</text>`;
+        +`<text x="${cx+2.6}" y="${yA+2.8}" text-anchor="middle" font-family="${POLICES.fredoka}" font-weight="700" font-size="${fsA}" fill="none" stroke="#fff" stroke-width="7.2" stroke-linejoin="round">${c}</text>`;
+      anOmbre+=`<text x="${cx+2.6}" y="${yA+2.8}" text-anchor="middle" font-family="${POLICES.fredoka}" font-weight="700" font-size="${fsA}" fill="#0f1118" stroke="#0f1118" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke">${c}</text>`;
       anLayers+=`<g mask="url(#${mId})">${decorsChiffre(cx,yA,i)}</g>`;
       anContour+=`<text ${cAttr} fill="none" stroke="#0f1118" stroke-width="2.5" stroke-linejoin="round">${c}</text>`;
     });
 
     return `<svg class="cg-forme" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs><filter id="${flouId}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0.04"/></filter>${defs}</defs>
+      <defs>${defs}</defs>
       ${fondPois}${ronds}${confettis}
       ${layerDerriere}${layerTitreNoir}
       ${anSticker}${anOmbre}${anLayers}${anContour}
     </svg>`
     +`<div style="position:absolute;left:0;right:0;top:64mm;display:flex;justify-content:center">${legendeCouv("position:static;background:#fff;color:#1d3a8f;border:.35mm solid #0f1118;padding:.5mm 3mm;border-radius:3mm;white-space:nowrap;font-size:2.3mm;letter-spacing:.35mm"," · ")}</div>`;
+  },
+  aqua1:()=>`<svg class="cg-forme" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    ${titreSVG({x:24,y:86,l:74,t:9.2,couleur:"#262522",poids:400,famille:"sans",ecart:3.8})}
+    ${anneeSVG(22,262,39,92,"#262522","cormorant",500)}
+  </svg>${legendeCouv("left:max(24mm,calc(var(--gouttiere) + 7mm));top:17mm")}`,
+  diagonales:()=>{
+    const scol=estScolaire(), an=scol?`${O.annee}–<tspan fill="#ad3a24">${String(O.annee+1).slice(-2)}</tspan>`:`${String(O.annee).slice(0,2)}<tspan fill="#ad3a24">${String(O.annee)[2]}</tspan>${String(O.annee)[3]}`;
+    return `<svg class="cg-forme" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      ${titreSVG({x:21,y:44,l:168,t:24,couleur:"#1d1f21",poids:800,famille:"jost",ecart:2.4,ancre:"middle"})}
+      <rect x="65" y="13" width="28" height="2.4" fill="#ad3a24"/><rect x="97" y="13" width="22" height="2.4" fill="#17496b"/><rect x="123" y="13" width="22" height="2.4" fill="#d9a52c"/>
+      <text x="22" y="276" font-family="${POLICES.jost}" font-weight="800" font-size="${scol?36:54}" fill="#17496b" textLength="166" lengthAdjust="spacingAndGlyphs">${an}</text>
+    </svg>${legendeCouv("left:0;right:0;top:50mm;text-align:center;color:#1d1f21"," · ")}`;
+  },
+  folklune:()=>`<svg class="cg-forme" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g transform="translate(0.9 1.1)" opacity=".85">${titreSVG({x:37,y:72,l:136,t:22,couleur:"#c2952f",poids:900,famille:"fraunces",ecart:1.2,ancre:"middle"})}</g>
+    ${titreSVG({x:37,y:72,l:136,t:22,couleur:"#f8f0dc",poids:900,famille:"fraunces",ecart:1.2,ancre:"middle"})}
+    ${anneeSVG(38,118,40,134,"#f8f0dc","fraunces",900,'stroke="#c2952f" stroke-width="1.1" paint-order="stroke"')}
+  </svg>${legendeCouv("left:0;right:0;top:125mm;text-align:center;color:#e6d5a8"," · ")}`,
+  folk:()=>`<svg class="cg-forme" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    ${titreSVG({x:66,y:202,l:78,t:13.5,couleur:"#1f304a",poids:900,famille:"fraunces",ecart:1,ancre:"middle"})}
+    ${anneeSVG(68,229,26,74,"#c4533a","fraunces",900)}
+  </svg>${legendeCouv("left:0;right:0;top:234mm;text-align:center;color:#2c4a38;font-size:2mm;letter-spacing:.25mm"," · ")}`,
+  nuit:()=>`<svg class="cg-forme" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    ${titreSVG({x:54,y:230,l:102,t:11,couleur:"#f4e4b8",poids:600,famille:"cormorant",ecart:4,ancre:"middle"})}
+    ${anneeSVG(58,263,34,94,"#e6c97a","cormorant",700)}
+  </svg>${legendeCouv("left:0;right:0;top:270mm;text-align:center;color:#c8ad68;font-size:2.1mm;letter-spacing:.5mm"," · ")}`,
+  foret:()=>{
+    const scol=estScolaire(), an=scol?`${O.annee}–<tspan fill="#c8962e">${String(O.annee+1).slice(-2)}</tspan>`:`${String(O.annee).slice(0,2)}<tspan fill="#c8962e">${String(O.annee)[2]}</tspan>${String(O.annee)[3]}`;
+    return `<svg class="cg-forme" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="44" y="200" width="122" height="29" rx="2.5" fill="#24272e"/>
+      ${titreSVG({x:48,y:222,l:114,t:21,couleur:"#f8f5ec",poids:700,famille:"etroit",ecart:2,ancre:"middle"})}
+      <text x="45" y="269" font-family="${POLICES.etroit}" font-weight="700" font-size="${scol?28:42}" fill="#a2441f" textLength="120" lengthAdjust="spacingAndGlyphs">${an}</text>
+    </svg>${legendeCouv("left:0;right:0;top:275mm;text-align:center;color:#24272e;font-size:2.1mm;letter-spacing:.35mm"," · ")}`;
   }
 };
-const STYLES=[["Épuré",["galets","visage"]],["Artistique",["pinceau","papiers"]],["Botanique",["olivier","eucalyptus"]],["Géométrique",["affiche","primaires","bauhaus","cercles","geo3","geo2","grille","soleil"]],
-  ["Coloré",["fleurs70","collage","memphis"]],["Aquarelle (images)",["aqua1","aqua2","aqua3","aqua4"]],["Pop et rétro (images)",["confettis","popgrille","vagues","diagonales"]],
-  ["Illustré (images)",["folklune","folk","nuit","retro","foret"]],["Sobre",["sobre"]],["Image personnelle",["perso"]]];
+const STYLES=[
+  ["Épuré",["galets","visage"]],
+  ["Artistique & Aquarelle",["aqua1","pinceau","papiers"]],
+  ["Botanique",["olivier","eucalyptus"]],
+  ["Géométrique",["diagonales","affiche","primaires","bauhaus","cercles","geo3","geo2","grille","soleil"]],
+  ["Pop & Rétro",["popgrille","fleurs70","collage","memphis","retro"]],
+  ["Illustré",["folklune","folk","nuit","foret"]],
+  ["Sobre",["sobre"]],
+  ["Image personnelle",["perso"]]
+];
 
 let SVG_UID=0;
 function couverture(n, lazy=false){
-  const [nom,m1,m2]=PERIODES[O.periode];
-  const titre=`<div><div class="coll">${txt(O.collection)}</div><h1 style="font-size:${Math.min(21,230/(O.titre.length+5)).toFixed(1)}mm">${txt(O.titre).toUpperCase()} ${O.annee}</h1><div class="per">${nom}</div></div>`;
-  const dates=`<div class="dates">${MOIS[m1]} — ${MOIS[m2]}</div>`;
+  const [nomRaw,m1,m2]=PERIODES[O.periode], nom=nomRaw.replace(/ \(.*\)$/,""), anTxt=libAnnee();
+  const titre=`<div><div class="coll">${txt(O.collection)}</div><h1 style="font-size:${Math.min(21,230/(O.titre.length+anTxt.length+1)).toFixed(1)}mm">${txt(O.titre).toUpperCase()} ${anTxt}</h1><div class="per">${nom}</div></div>`;
+  const dates=`<div class="dates">${estScolaire()?`${MOIS[m1]} ${O.annee} — ${MOIS[m2]} ${O.annee+1}`:`${MOIS[m1]} — ${MOIS[m2]}`}</div>`;
   if(IMAGES_ABSENTES.has(O.couv)) return couvGeo(n,"geo3");   // le choix reste mémorisé
   const imageFixe=O.couv in IMAGES;
   const src = imageFixe ? IMAGES[O.couv] : O.couv==="perso" ? IMAGE_PERSO : "";
@@ -1282,7 +1393,7 @@ function couverture(n, lazy=false){
   if(O.couv==="sobre")
     return page(n,"couverture sobre",
       `<div class="coll">${txt(O.collection)}</div>
-       <div><div class="grand">${O.annee}</div><div class="filet"></div><div class="per">${txt(O.titre)} · ${nom}</div></div>
+       <div><div class="grand"${estScolaire()?' style="font-size:34mm"':""}>${libAnneeCourt()}</div><div class="filet"></div><div class="per">${txt(O.titre)} · ${nom}</div></div>
        ${dates}`);
   return couvGeo(n,"geo3");
 }
@@ -1291,9 +1402,9 @@ const dosCouv = n => O.rappels!=="non" ? page(n,"dos orne",`${decor(n,"grand")}<
 
 /* ============ Vue du mois, pages de fin ============ */
 const COLONNES = () => `--cols:${O.semaine?"7mm ":""}repeat(7,1fr)`;
-const titrePeriode = () => `${PERIODES[O.periode][0]} ${O.annee}`;
+const titrePeriode = () => `${PERIODES[O.periode][0].replace(/ \(.*\)$/,"")} ${libAnnee()}`;
 
-function pageMois(n,y,m){
+function pageMois(n,y,m,ong=true){
   const fin=new Date(y,m+1,0), ev=evenements(y), lundis=[];
   for(let l=lundiDe(new Date(y,m,1)); l<=fin; l=plusJours(l,7)) lundis.push(new Date(l));
   let g=`<div class="mh">${O.semaine?"<span></span>":""}${["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"].map(x=>`<span>${x}</span>`).join("")}</div>`;
@@ -1303,16 +1414,22 @@ function pageMois(n,y,m){
       const d=plusJours(l,i), hors=d.getMonth()!==m, k=cle(d);
       const zs=(!hors&&O.vacances)?zonesEnVac(d):[];
       const barres=zs.length?`<div class="mv"><i class="${classeVac(zs)}">${(i===0||d.getDate()===1||vacNouveau(d))?txt(libVac(d)):""}</i></div>`:"";
-      const lab=hors?"":((O.feries&&ev.f[k]?`<em class="ferie">${ev.f[k]}</em>`:"")+(O.fetes&&ev.t[k]?`<em class="fete">${ev.t[k]}</em>`:"")+saintLab(d,ev));
+      const lab=hors?"":((O.feries&&ev.f[k]?`<em class="ferie">${ev.f[k]}</em>`:"")+(O.fetes&&ev.t[k]?`<em class="fete">${ev.t[k]}</em>`:"")+persoLab(d)+saintLab(d,ev));
       g+=`<div class="mc${hors?" hors":""}${i>4?" we":""}"><b>${hors?"":d.getDate()}</b>${lab}${barres}</div>`;
     }
     g+="</div>";
   });
   const h=page(n,"",`<div class="mois-tete"><span class="mt-nom">${MOIS[m]}</span><span class="mt-an">${y}</span></div><div class="mgrille" style="${COLONNES()}">${g}</div>`);
-  return y===O.annee ? avecOnglet(h,m) : h;   // pas d'onglets sur l'année suivante : ils se confondraient
+  return ong ? avecOnglet(h,m) : h;   // pas d'onglets sur l'année suivante : ils se confondraient
 }
 
 const lignesCase = k => Array.from({length:k},()=>`<div class="lc"><span></span></div>`).join("");
+const pageGarde = n => page(n,"garde",
+  `<div class="garde-tete"><div class="coll">${txt(O.collection)}</div><h2>${txt(O.titre)} ${libAnnee()}</h2><div class="g-per">${periodeCouv()}</div><div class="g-filet"></div></div>
+   <div class="garde-bloc"><h4>Cet agenda appartient à</h4>
+     ${["Nom & prénom","Téléphone","E-mail","Adresse","En cas de perte"].map(l=>`<div class="garde-champ"><span>${l}</span></div>`).join("")}
+   </div>
+   <div class="garde-notes"><h4>Notes &amp; repères</h4><div class="points f-${O.fond}"></div></div>`);
 const pageObjectifs = (n,label) => page(n,"",
   `<div class="mois-tete"><span class="mt-nom">Objectifs</span><span class="mt-an">${label||titrePeriode()}</span></div>
    <div class="obj"><div class="obj-b"><h4>Priorités</h4>${lignesCase(6)}</div>
@@ -1321,6 +1438,7 @@ const pageObjectifs = (n,label) => page(n,"",
 
 /* mois restants jusqu'à la fin de l'année */
 function moisSuivants(){
+  if(estScolaire()) return [];
   const m2=PERIODES[O.periode][2], r=[];
   for(let m=m2+1;m<=11;m++) r.push([O.annee,m]);
   return r;
@@ -1340,8 +1458,8 @@ function couvGeo(n,forme){
          : `<path d="M105 0H210V114.5A105 114.5 0 0 1 105 0Z" fill="var(--c1)"/>
             <line x1="17" y1="32.5" x2="109" y2="32.5" stroke="var(--c1)" stroke-width=".35"/>`}</svg>
      <svg class="cg-forme" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg">${titreSVG({x:16,y:21,l:86,t:4.8,poids:500,ecart:2.4,couleur:"var(--c1)"})}</svg>
-     <div class="cg-periode">${nom} · ${MOIS[m1]} — ${MOIS[m2]}</div>
-     <div class="cg-an">${O.annee}</div>
+     <div class="cg-periode">${periodeCouv()}</div>
+     <div class="cg-an"${estScolaire()?' style="font-size:32mm"':""}>${libAnneeCourt()}</div>
      <div class="coll cv-ligne" style="right:16mm;bottom:19mm;width:68mm;text-align:right">${txt(O.collection)}</div>`);
 }
 
@@ -1353,7 +1471,7 @@ const POLICES={sans:"'Hanken Grotesk',system-ui,sans-serif",serif:"'Bodoni Moda'
 /* chaque couverture donne à tout l'agenda : couleur principale (foncée), accent, teinte de fond, police des grands textes.
    Les couleurs restent assez soutenues pour être lues sur papier. */
 const HABILLAGE={
-  aqua1:["#34455c","#a0553c","#ece6d8","cormorant"],aqua2:["#34455c","#8d5f14","#ede5d3","cormorant"],aqua3:["#2f4058","#8d5f14","#e6e4dc","cormorant"],aqua4:["#34455c","#9c4a33","#eee2d7","cormorant"],confettis:["#25306f","#b81f6e","#fff1c4","sans"],popgrille:["#1d3a8f","#b8392f","#fff0bd","sans"],vagues:["#5a2a18","#b0471c","#f5dfb4","fraunces"],diagonales:["#17496b","#ad3a24","#efe6c8","etroit"],
+  aqua1:["#34455c","#a0553c","#ece6d8","cormorant"],popgrille:["#1d3a8f","#b8392f","#fff0bd","sans"],diagonales:["#17496b","#ad3a24","#efe6c8","etroit"],
   affiche:["#22407a","#b5432a","#e9e4c9","etroit"],pinceau:["#34455c","#a0553c","#ece6d8","cormorant"],
   papiers:["#34455c","#9c4a33","#eee2d7","cormorant"],folklune:["#14234a","#a4472f","#f1e3c4","fraunces"],
   galets:["#3f5247","#a4543a","#f0ede2","cormorant"],visage:["#2f4a48","#8a6414","#f8f0da","cormorant"],
@@ -1381,9 +1499,9 @@ function titreSVG({x,y,l,t,couleur,poids=500,famille="sans",ecart=t*.6,ancre="st
   const gauche=ancre==="end"?x+l-total:ancre==="middle"?x+(l-total)/2:x;
   return `<text class="cg-titre" x="${gauche}" y="${y}" font-family="${POLICES[famille].replace(/"/g,"'")}" font-weight="${poids}" font-size="${corps}" letter-spacing="${esp}" fill="${couleur}">${txt(mot)}</text>`;
 }
-const periodeCouv=()=>{ const [nom,m1,m2]=PERIODES[O.periode]; return `${nom} · ${MOIS[m1]} — ${MOIS[m2]}`; };
+const periodeCouv=()=>{ const [nom,m1,m2]=PERIODES[O.periode], n=nom.replace(/ \(.*\)$/,""); return estScolaire()?`${n} · ${MOIS[m1]} ${O.annee} — ${MOIS[m2]} ${O.annee+1}`:`${n} · ${MOIS[m1]} — ${MOIS[m2]}`; };
 const anneeSVG=(x,y,t,l,couleur,famille,poids,extra="")=>
-  `<text x="${x}" y="${y}" font-family="${POLICES[famille]}" font-weight="${poids}" font-size="${t}" fill="${couleur}" textLength="${l}" lengthAdjust="spacingAndGlyphs" ${extra}>${O.annee}</text>`;
+  `<text x="${x}" y="${y}" font-family="${POLICES[famille]}" font-weight="${poids}" font-size="${estScolaire()?(t*0.62).toFixed(1):t}" fill="${couleur}" textLength="${l}" lengthAdjust="spacingAndGlyphs" ${extra}>${libAnneeCourt()}</text>`;
 /* page de couverture dessinée : un SVG plein format, puis les petites lignes de texte */
 const formeSVG=(n,dessin,textes,boite="0 0 210 297")=>page(n,"couv-forme",
   `<svg class="cg-forme" viewBox="${boite}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">${dessin}</svg>${textes}`);
@@ -1396,7 +1514,7 @@ function couvGrille(n){
      <line x1="14" y1="240.5" x2="196" y2="240.5" stroke="var(--encre)" stroke-width=".55"/>
      ${titreSVG({x:107,y:236,l:89,t:13,couleur:"var(--c2)",ancre:"end",ecart:7})}
      ${anneeSVG(106,278.5,47,90,"var(--encre)","serif",700)}`,
-    legendeCouv("left:17mm;top:17mm"));
+    legendeCouv("left:max(17mm,calc(var(--gouttiere) + 7mm));top:17mm"));
 }
 function couvSoleil(n){
   return formeSVG(n,
@@ -1404,7 +1522,7 @@ function couvSoleil(n){
      <rect x="78.5" y="82.5" width="114" height="10.3" fill="#1846a8"/>
      ${titreSVG({x:18,y:227,l:93,t:15,couleur:"#1846a8",poids:800,ecart:7})}
      ${anneeSVG(17.5,277,62,94,"#1846a8","sans",800)}`,
-    legendeCouv("left:17mm;top:17mm"));
+    legendeCouv("left:max(17mm,calc(var(--gouttiere) + 7mm));top:17mm"));
 }
 
 /* ---- les dessins suivants sont tracés sur une grille de 864 × 1216 ---- */
@@ -1472,7 +1590,7 @@ function couvBauhaus(n){
      <path d="M635 981H826V1173H635Z" fill="${B}"/><path d="M635 1173C635 1067 720 981 826 981C826 1087 741 1173 635 1173Z" fill="${K}"/><path d="M826 981V1173H635C741 1173 826 1087 826 981Z" fill="${J}"/>
      <path d="M232 190C245 100 330 41 432 41V112M635 41C740 41 825 126 825 232C825 355 740 450 635 457M108 975V420C108 322 160 245 228 224M578 424H634V232H826M432 232L300 365M432 477L320 590M426 767L305 890M362 650C362 760 450 860 560 862M396 692L358 740" fill="none" stroke="${V}" stroke-width="1.6"/>
      ${titreSVG({x:437,y:601,l:388,t:118,couleur:K,poids:800,ecart:3,ancre:"middle"})}
-     <text x="433" y="742" font-family="${POLICES.sans}" font-weight="800" font-size="160" fill="#0c0c0b" textLength="392" lengthAdjust="spacingAndGlyphs">${String(O.annee).slice(0,2)}<tspan fill="${R}">${String(O.annee)[2]}</tspan>${String(O.annee)[3]}</text>`,
+     <text x="433" y="742" font-family="${POLICES.sans}" font-weight="800" font-size="${estScolaire()?102:160}" fill="#0c0c0b" textLength="392" lengthAdjust="spacingAndGlyphs">${estScolaire()?`${O.annee}–<tspan fill="${R}">${String(O.annee+1).slice(-2)}</tspan>`:`${String(O.annee).slice(0,2)}<tspan fill="${R}">${String(O.annee)[2]}</tspan>${String(O.annee)[3]}`}</text>`,
     legendeCouv("left:107mm;top:184.5mm;width:94mm;font-size:2.2mm;letter-spacing:.3mm;line-height:1.5"),GRILLE);
 }
 
@@ -1508,7 +1626,7 @@ function couvCollage(n){
      ${lune(185,365,26,J)}${lune(690,718,25,N)}${lune(605,1100,17,N)}
      <rect x="150" y="765" width="565" height="320" rx="30" fill="#f8f3e8"/>
      ${titreSVG({x:170,y:862,l:525,t:122,couleur:N,poids:900,famille:"fraunces",ecart:4,ancre:"middle"})}
-     <text x="165" y="1062" font-family="${POLICES.fraunces}" font-weight="900" font-size="228" fill="${N}" textLength="520" lengthAdjust="spacingAndGlyphs">${an.slice(0,2)}<tspan fill="${O1}">${an.slice(2)}</tspan></text>`,
+     <text x="165" y="1062" font-family="${POLICES.fraunces}" font-weight="900" font-size="${estScolaire()?144:228}" fill="${N}" textLength="520" lengthAdjust="spacingAndGlyphs">${estScolaire()?`${O.annee}<tspan fill="${O1}">–${String(O.annee+1).slice(-2)}</tspan>`:`${an.slice(0,2)}<tspan fill="${O1}">${an.slice(2)}</tspan>`}</text>`,
     `<div style="position:absolute;left:0;right:0;bottom:4mm;display:flex;justify-content:center">${legendeCouv("position:static;background:#f8f3e8;padding:.6mm 3mm;border-radius:3mm;white-space:nowrap;font-size:2.3mm;letter-spacing:.35mm"," · ")}</div>`,GRILLE);
 }
 
@@ -1520,8 +1638,8 @@ function couvCercles(n){
      <circle cx="456" cy="463" r="132" fill="${J}"/><rect x="587" y="242" width="90" height="358" fill="${B}"/>
      <path d="M697 600V472C766 472 821 530 821 600Z" fill="${B}"/>
      ${titreSVG({x:78,y:962,l:334,t:72,couleur:B,poids:800,ecart:5})}
-     <text x="74" y="1140" font-family="${POLICES.sans}" font-weight="800" font-size="200" fill="${B}" stroke="${B}" stroke-width="5" textLength="526" lengthAdjust="spacingAndGlyphs">${O.annee}</text>`,
-    legendeCouv("left:17mm;top:17mm"),"0 -34 896 1267");
+     <text x="74" y="1140" font-family="${POLICES.sans}" font-weight="800" font-size="${estScolaire()?128:200}" fill="${B}" stroke="${B}" stroke-width="5" textLength="526" lengthAdjust="spacingAndGlyphs">${libAnneeCourt()}</text>`,
+    legendeCouv("left:max(17mm,calc(var(--gouttiere) + 7mm));top:17mm"),"0 -34 896 1267");
 }
 
 /* pop années 80 : chaque forme est fermée, cernée de bleu nuit et doublée d'une ombre */
@@ -1536,8 +1654,8 @@ function couvMemphis(n){
   let grille=""; for(let x=24;x<864;x+=48) grille+=`M${x} 0V1216`; for(let y=28;y<1216;y+=48) grille+=`M0 ${y}H864`;
   const confettis=[[362,186,55,N],[408,188,-60,J],[466,222,30,N],[508,262,-35,M],[532,213,15,V],[404,277,-75,J],[436,305,70,R],[457,335,-40,V],[505,336,0,V],[545,290,20,N],[568,322,-55,V],[622,333,35,R],[428,360,5,J],[450,385,-60,J],[420,440,-25,M],[392,470,-45,J],[470,482,20,R],[468,525,-60,N],[525,290,80,M],[730,474,-25,R],[795,470,-35,N],[835,445,65,"#4b4fa8"],[800,790,20,N],[828,796,35,R],[772,842,-55,J],[800,858,-30,M],[760,872,75,N],[832,852,-20,N],[52,832,50,V],[28,860,-20,R],[96,852,40,J],[385,1060,-35,N],[405,1040,60,N],[420,1093,-30,M],[655,1130,35,N],[300,955,0,"none"]]
     .map(([x,y,a,c])=>`<rect x="-17" y="-5" width="34" height="10" rx="5" fill="${c}" transform="translate(${x} ${y}) rotate(${a})"/>`).join("");
-  const an=[...String(O.annee)], teintes=[R,V,M,J];
-  const chiffres=an.map((c,i)=>{ const x=181+i*128+(i>1?4:0), t=(plein,dx)=>`<text x="${x+dx}" y="${922+dx}" font-family="${POLICES.sans}" font-weight="800" font-size="218" textLength="120" lengthAdjust="spacingAndGlyphs" fill="${plein}" stroke="${N}" stroke-width="14" stroke-linejoin="round" paint-order="stroke">${c}</text>`; return t(N,11)+t(teintes[i],0); }).join("");
+  const scol=estScolaire(), an=scol?[...`${String(O.annee).slice(-2)}/${String(O.annee+1).slice(-2)}`]:[...String(O.annee)], teintes=scol?[R,V,"#fff",M,J]:[R,V,M,J];
+  const chiffres=an.map((c,i)=>{ const x=scol?176+i*102:181+i*128+(i>1?4:0), w=scol?96:120, fs=scol?176:218, t=(plein,dx)=>`<text x="${x+dx}" y="${922+dx}" font-family="${POLICES.sans}" font-weight="800" font-size="${fs}" textLength="${w}" lengthAdjust="spacingAndGlyphs" fill="${plein}" stroke="${N}" stroke-width="14" stroke-linejoin="round" paint-order="stroke">${c}</text>`; return t(N,11)+t(teintes[i],0); }).join("");
   return formeSVG(n,
     `${fond(F)}<path d="${grille}" stroke="#fff" stroke-width="3" fill="none"/>
      ${forme("M0 137A81 81 0 0 1 0 297Z",M)}${pois(14,163,60,115,40,10,"#e8e6f1")}
@@ -1593,7 +1711,7 @@ function couvGalets(n){
      <path d="M534 838C536 800 540 775 546 760C560 710 580 665 610 620C640 578 670 530 690 495C705 468 722 447 739 422M568 692C575 660 579 620 576 590V535M550 748C565 725 580 712 598 706C615 699 622 693 630 690M608 622C630 595 660 575 692 559L712 547M657 546C668 520 672 500 675 480L677 462"/>
      ${f.map(feuilleFine).join("")}</g>
      ${titreEpure(86,1024)}`,
-    legendeCouv("left:17mm;top:17mm"),GRILLE);
+    legendeCouv("left:max(17mm,calc(var(--gouttiere) + 7mm));top:17mm"),GRILLE);
 }
 function couvVisage(n){
   return formeSVG(n,
@@ -1606,7 +1724,7 @@ function couvVisage(n){
      <path d="M424 549C430 566 420 568 419 556C418 535 424 530 422 515C418 480 400 445 405 400C412 345 462 312 481 252C486 230 492 229 498 235C532 270 560 345 566 415C567 429 560 428 556 417C546 395 535 385 520 379"/>
      <path d="M544 434C530 448 488 446 467 433C490 417 528 414 549 427"/></g>
      ${titreEpure(108,1000)}`,
-    legendeCouv("left:17mm;top:17mm"),GRILLE);
+    legendeCouv("left:max(17mm,calc(var(--gouttiere) + 7mm));top:17mm"),GRILLE);
 }
 function couvPrimaires(n){
   const C="#ff6e48";
@@ -1618,7 +1736,7 @@ function couvPrimaires(n){
      <circle cx="705" cy="554" r="122" fill="#fcd02c"/>
      ${titreSVG({x:70,y:968,l:424,t:92,couleur:"#060a1f",poids:800,ecart:3})}
      ${anneeSVG(66,1127,172,428,"#060a1f","sans",800)}`,
-    legendeCouv("left:17mm;top:17mm"),"0 -34 896 1267");
+    legendeCouv("left:max(17mm,calc(var(--gouttiere) + 7mm));top:17mm"),"0 -34 896 1267");
 }
 const etoile4=(x,y,r,c)=>`<path d="M${x} ${y-r}Q${x+r*.18} ${y-r*.18} ${x+r} ${y}Q${x+r*.18} ${y+r*.18} ${x} ${y+r}Q${x-r*.18} ${y+r*.18} ${x-r} ${y}Q${x-r*.18} ${y-r*.18} ${x} ${y-r}Z" fill="${c}"/>`;
 const ronds=(x,y,liste)=>liste.map(([r,c])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join("");
@@ -1656,7 +1774,7 @@ function couvFleurs70(n){
      </g>
      ${mot(B,7,9,B)}${mot(O1,0,0,B)}
      ${an(8,9,B,B,14)}${an(0,0,P,J,12)}`,
-    legendeCouv("left:12mm;bottom:5mm"),"-23 0 894 1264");
+    legendeCouv("left:max(18mm,calc(var(--gouttiere) + 7mm));bottom:5mm"),"-23 0 894 1264");
 }
 
 /* contour irrégulier, comme déchiré ou peint : chaque côté est redécoupé avec un écart reproductible */
@@ -1730,7 +1848,7 @@ function couvAffiche(n){
 }
 
 /* ============ Rappels du thème : quelques pièces tirées de la couverture, dix arrangements ============ */
-const fondTheme=couv=>({aqua1:"#f5efe6",aqua2:"#f5efe6",aqua3:"#f3eee5",aqua4:"#f5efe6",confettis:"#ffffff",popgrille:"#ffffff",vagues:"#fbeac8",diagonales:"#f5f6ee",
+const fondTheme=couv=>({aqua1:"#f5efe6",popgrille:"#ffffff",diagonales:"#f5f6ee",
   galets:"#f9f7f1",visage:"#f7f6f0",primaires:"#f5f3ec",fleurs70:"#fbfaf3",affiche:"#f3f1e0",pinceau:"#f5f2e9",papiers:"#f5f0e7",
   bauhaus:"#f1eedb",cercles:"#f7f4e8",collage:"#f8f3e8",memphis:"#e8e6f1",soleil:"#fffaee",olivier:"#fcf8f4",eucalyptus:"#f8f9f7",
   folklune:"#f8f0dc",folk:"#fcf5e1",nuit:"#f8f2e2",retro:"#f9edd1",foret:"#f8f5ec"})[IMAGES_ABSENTES.has(couv)?"geo3":couv]||"#fbfaf6";
@@ -1869,18 +1987,13 @@ const PIECES={
 };
 /* pièces qui doivent rester orientées vers le haut (jamais retournées à 180°/90°) */
 const DROITES=new Set(["sapin","sapinFin","champi","champiFin","tulipe","clochette","coeur","soleilDemi","escalier","arche","grille","damier","palme","oiseau","oiseauV","herbe","fougere","phases","mArche","mArcheBi","mDamierDemi","mEscalierPop","mGrillePop","mDrapeauPop","mEclair"]);
-const CHARGEES=["confettis","popgrille","vagues","diagonales","fleurs70","collage","memphis","bauhaus","affiche","folklune","folk","nuit","retro","foret"];
+const CHARGEES=["popgrille","diagonales","fleurs70","collage","memphis","bauhaus","affiche","folklune","folk","nuit","retro","foret"];
 /* chaque couverture possède son propre vocabulaire (6 à 8 pièces fidèles), sa palette et sa famille de compositions */
 const MOTIFS={
   /* Aquarelles */
   aqua1:[["lavis","tige","luneTrait","aster","eclats","pinceau","etoile5","griffon"],["#bd8a37","#3a4a60","#b4674c","#8fa389"],"organique"],
-  aqua2:[["eclats","lavis","tache","griffon","pinceau","goutte","point"],["#bd8a37","#b4674c","#8fa389","#3a4a60"],"organique"],
-  aqua3:[["pinceau","pinceauDoub","lavis","eclats","griffon","tache","goutte"],["#3a4a60","#bd8a37","#b4674c","#8fa389"],"organique"],
-  aqua4:[["tache","lavis","pinceau","griffon","eclats","galet","goutte"],["#b4674c","#bd8a37","#3a4a60","#8fa389"],"organique"],
   /* Pop & rétro (images) */
-  confettis:[["confetti","grille","zigzag","demiRaye","croix","equerre","serpentin","pois"],["#25306f","#f05d5e","#f4c93d","#57c59d"],"pop"],
   popgrille:[["grille","triangle","demi","vagueDoub","zigzagDoub","fanion","rayures","anneau"],["#1d3a8f","#e8544b","#f2c938","#4ac495"],"pop"],
-  vagues:[["vagueDoub","damier","arc","etoile","etoile8","marguerite","volute","bourgeon"],["#b0471c","#d98a23","#6f8242","#5a2a18"],"pop"],
   diagonales:[["rayures","grille","demi","triangle","disque","escalier","pilule","carre"],["#17496b","#ad3a24","#d9a52c","#1d1f21"],"geo"],
   /* Illustré (images) */
   folklune:[["champi","lune","fougere","soleil","baies","tulipe","etoile","etoile8"],["#c9705c","#c2952f","#6f8044","#14234a"],"folk"],
@@ -2035,7 +2148,7 @@ function avecDecor(html,n){
 
 function etiquetteMois(g){
   const a=g[0], b=g[g.length-1];
-  return g.length===1 ? `${MOIS[a[1]]} ${a[0]}` : `${MOIS[a[1]]} — ${MOIS[b[1]]} ${b[0]}`;
+  return g.length===1 ? `${MOIS[a[1]]} ${a[0]}` : `${MOIS[a[1]]}${a[0]!==b[0]?" "+a[0]:""} — ${MOIS[b[1]]} ${b[0]}`;
 }
 function pageMois3(n,g){
   const vac=O.vacances&&g.some(([y,m])=>Array.from({length:new Date(y,m+1,0).getDate()},(_,j)=>new Date(y,m,j+1)).some(d=>zonesEnVac(d).length));
@@ -2046,7 +2159,7 @@ function pageMois3(n,g){
       if(j>nb){ lignes+='<div class="lj nul"></div>'; continue; }
       const d=new Date(y,m,j), k=cle(d), i=(d.getDay()+6)%7;
       const zs=O.vacances?zonesEnVac(d):[], barres=zs.length?`<i class="${classeVac(zs)}"></i>`:"";
-      const lab=(O.feries&&e.f[k]?`<em class="ferie">${e.f[k]}</em>`:"")+(O.fetes&&e.t[k]?`<em class="fete">${e.t[k]}</em>`:"")+saintLab(d,e);
+      const lab=(O.feries&&e.f[k]?`<em class="ferie">${e.f[k]}</em>`:"")+(O.fetes&&e.t[k]?`<em class="fete">${e.t[k]}</em>`:"")+persoLab(d)+saintLab(d,e);
       lignes+=`<div class="lj${i>4?" wk":""}${O.feries&&e.f[k]?" fe":""}"><span class="lv">${barres}</span><b>${j}</b><span class="ll">${"LMMJVSD"[i]}</span><span class="lt">${zs.length&&(j===1||vacNouveau(d))?vacTexte(d):""}${lab}</span>${O.semaine&&i===0?`<span class="sm">S${semaineISO(d)}</span>`:""}</div>`;
     }
     return `<div class="lm"><div class="lm-t"><span>${MOIS[m]}</span><small>${y}</small></div>${lignes}</div>`;
@@ -2056,31 +2169,34 @@ function pageMois3(n,g){
 
 /* ============ Assemblage ============ */
 /* une année entière, au choix : 2 pages (6 mois), 4 pages (3 mois) ou 12 pages (1 mois, grande grille) */
-function vueAnnee(y,mode,c){
-  if(mode==="mois6") c.push(n=>pageAnnee(n,0,y), n=>pageAnnee(n,1,y));
-  if(mode==="mois3") for(let i=0;i<12;i+=3) c.push(n=>pageMois3(n,[[y,i],[y,i+1],[y,i+2]]));
-  if(mode==="mois1") for(let m=0;m<12;m++) c.push(n=>pageMois(n,y,m));
+function vueAnnee(y,mode,c,ong=true){
+  const ms=listeMoisAnnee(y);
+  if(mode==="mois6") c.push(n=>pageMois3(n,ms.slice(0,6)), n=>pageMois3(n,ms.slice(6,12)));
+  if(mode==="mois3") for(let i=0;i<12;i+=3) c.push(n=>pageMois3(n,ms.slice(i,i+3)));
+  if(mode==="mois1") ms.forEach(([yy,m])=>c.push(n=>pageMois(n,yy,m,ong)));
 }
 
 let SECTIONS={}, SEG=[], NB=0, DEPART={};   // première page de chaque partie et tronçons successifs, pour l'aperçu ciblé
 function construire(){
-  const [, m1, m2]=PERIODES[O.periode];
-  const debut=new Date(O.annee,m1,1), fin=new Date(O.annee,m2+1,0);
+  const [debut,fin]=bornesPeriode();
   const c=[n=>couverture(n)];
   SECTIONS={couv:0}; SEG=[[0,"couv"]];
   const partie=nom=>{ SEG.push([c.length,nom]); if(SECTIONS[nom]===undefined) SECTIONS[nom]=c.length; };
   const carton=O.carton==="oui", blanche=n=>page(n,"blanche","");
-  if(carton) c.push(blanche, n=>pageNotes(n));        // verso de la couverture blanc, les semaines restent à gauche / à droite
-  const vueMois=(liste,mode)=>{
-    if(mode==="mois1") liste.forEach(([y,m])=>c.push(n=>pageMois(n,y,m)));
+  if(carton||O.garde){
+    c.push(blanche);
+    if(O.garde){ partie("garde"); c.push(n=>pageGarde(n)); }
+    else c.push(n=>pageNotes(n));
+  }
+  const vueMois=(liste,mode,ong=true)=>{
+    if(mode==="mois1") liste.forEach(([y,m])=>c.push(n=>pageMois(n,y,m,ong)));
     if(mode==="mois3") for(let i=0;i<liste.length;i+=3){ const g=liste.slice(i,i+3); c.push(n=>pageMois3(n,g)); }
   };
-  if(O.anneeCour!=="aucune"){ partie("annee"); vueAnnee(O.annee,O.anneeCour,c); }   // toute l'année avant les mois
+  if(O.anneeCour!=="aucune"){ partie("annee"); vueAnnee(O.annee,O.anneeCour,c,true); }   // toute l'année avant les mois
   DEPART.debut=c.length;
   if(O.debut!=="aucune"){
     partie("mois");
-    const mois=[]; for(let m=m1;m<=m2;m++) mois.push([O.annee,m]);
-    vueMois(mois,O.debut);
+    vueMois(moisPeriode(),O.debut,true);
     if((c.length-1)%2) c.push(n=>pageNotes(n));        // garde les semaines à gauche / à droite
   }
   // une double page « objectifs + notes » : deux pages, la parité des semaines ne change pas
@@ -2088,15 +2204,15 @@ function construire(){
   if(O.objectifs==="une") objectifs();
   let trimestre=0;
   for(let l=lundiDe(debut); l<=fin; l=plusJours(l,7)){
-    const lu=new Date(l), ref=moisRef(lu), t=Math.floor(ref.getMonth()/3)+1;
-    if(O.objectifs==="trimestre" && t!==trimestre) objectifs(`Trimestre ${t} ${O.annee}`);
+    const lu=new Date(l), ref=moisRef(lu), m=ref.getMonth(), t=Math.floor((estScolaire()?(m+4)%12:m)/3)+1;
+    if(O.objectifs==="trimestre" && t!==trimestre) objectifs(`Trimestre ${t} · ${libAnnee()}`);
     trimestre=t;
     partie("semaine");
-    c.push(n=>avecCoin(avecOnglet(pageGauche(n,lu),ref.getMonth())), n=>avecCoin(avecOnglet(pageDroite(n,lu),ref.getMonth())));
+    c.push(n=>avecCoin(avecOnglet(pageGauche(n,lu),m)), n=>avecCoin(avecOnglet(pageDroite(n,lu),m)));
   }
   DEPART.fin=c.length;
-  if(O.fin!=="aucune" && moisSuivants().length){ partie("finMois"); vueMois(moisSuivants(),O.fin); if((c.length-1)%2) c.push(n=>pageNotes(n)); }
-  if(O.anneeSuiv!=="aucune"){ if((c.length+1)%2) c.push(n=>pageNotes(n)); partie("finAnnee"); vueAnnee(O.annee+1,O.anneeSuiv,c); }
+  if(O.fin!=="aucune" && moisSuivants().length){ partie("finMois"); vueMois(moisSuivants(),O.fin,true); if((c.length-1)%2) c.push(n=>pageNotes(n)); }
+  if(O.anneeSuiv!=="aucune"){ if((c.length+1)%2) c.push(n=>pageNotes(n)); partie("finAnnee"); vueAnnee(O.annee+1,O.anneeSuiv,c,false); }
   if((c.length+(carton?2:1))%4) partie("notes");     // le complément n'appartient à aucun calendrier
   while((c.length+(carton?2:1))%4) c.push(n=>pageNotes(n));
   if(carton) c.push(blanche);
@@ -2108,7 +2224,7 @@ function construire(){
 }
 
 /* ============ Aperçu ciblé : une double page à la fois (ou 1 page sur mobile), qui saute à ce qu'on modifie ============ */
-const NOMS={couv:"Couverture",annee:"Année",mois:"Mois",objectifs:"Objectifs",semaine:"Semaines",finMois:"Mois de fin",finAnnee:"Année suivante",dos:"Dos"};
+const NOMS={couv:"Couverture",garde:"Garde",annee:"Année",mois:"Mois",objectifs:"Objectifs",semaine:"Semaines",finMois:"Mois de fin",finAnnee:"Année suivante",dos:"Dos"};
 const MQ_MOB=matchMedia("(max-width:900px)");
 let TOUT=false, BLOC=0, VUS=[0], REPERE={partie:"couv",decalage:0,groupe:false,page:0}, MOB_SIMPLE=true;
 const estMobile=()=>MQ_MOB.matches;
@@ -2181,29 +2297,33 @@ function creerChoix(){
   });
 }
 function majCalendriers(){
-  const [,m1,m2]=PERIODES[O.periode];
+  const [,m1,m2]=PERIODES[O.periode], scol=estScolaire();
+  const anCur=libAnnee(), anNext=scol?`${O.annee+1}–${O.annee+2}`:String(O.annee+1);
+  [...el("annee").options].forEach(o=>{ const a=+o.value; o.textContent=scol?`${a}–${a+1}`:String(a); });
   const plage=(a,b)=>a===b?MOIS[a]:`${MOIS[a]} → ${MOIS[b].toLowerCase()}`;
-  Object.assign(NOMS,{annee:`Année ${O.annee}`,mois:plage(m1,m2),finMois:m2<11?plage(m2+1,11):"Reste de l'année",finAnnee:`Année ${O.annee+1}`});
+  Object.assign(NOMS,{annee:`Année ${anCur}`,mois:plage(m1,m2),finMois:m2<11?plage(m2+1,11):"Reste de l'année",finAnnee:`Année ${anNext}`});
   document.querySelectorAll("[data-partie]").forEach(b=>b.textContent=NOMS[b.dataset.partie]);
-  el("lblCour").textContent=`Vue annuelle ${O.annee}`;
-  el("lblSuiv").textContent=`Vue annuelle ${O.annee+1}`;
-  const entiere=O.periode==="A", double=O.anneeCour!=="aucune";
-  if(entiere&&double) NOMS.mois=`${O.annee}, 2e vue`;
+  document.querySelector('[data-partie="garde"]').hidden=!O.garde;
+  el("lblCour").textContent=`Vue annuelle ${anCur}`;
+  el("lblSuiv").textContent=`Vue annuelle ${anNext}`;
+  const entiere=O.periode==="A"||scol, double=O.anneeCour!=="aucune";
+  if(entiere&&double) NOMS.mois=`${anCur}, 2e vue`;
   document.querySelector('[data-partie="mois"]').textContent=NOMS.mois;
-  el("lblDebut").textContent=!entiere?`Mois avant les semaines (${NOMS.mois})`:`Mois détaillés ${O.annee} (avant les semaines)`;
+  el("lblDebut").textContent=!entiere?`Mois avant les semaines (${NOMS.mois})`:`Mois détaillés ${anCur} (avant les semaines)`;
   el("lblFin").textContent=`Mois après les semaines (${NOMS.finMois})`;
-  el("calFin").hidden=m2===11;
-  document.querySelector('[data-partie="finMois"]').hidden=m2===11;
+  const rest=moisSuivants().length;
+  el("calFin").hidden=!rest;
+  document.querySelector('[data-partie="finMois"]').hidden=!rest;
   el("aideDebut").textContent=!double?"Détail mois par mois juste avant les semaines":entiere?"Vue plus détaillée (utile en « Grandes cases » pour noter vos rendez-vous)."
     :O.debut!=="aucune"?"Ces mois apparaîtront aussi en détail juste avant les semaines.":"Détail mois par mois juste avant les semaines";
   el("aideFin").textContent=`Pour finir ${O.annee} en colonnes ou grandes cases après la dernière semaine`;
   const premier=VACANCES.reduce((m,v)=>!m||v[2]<m?v[2]:m,"");
-  const dernier=VACANCES.reduce((m,v)=>v[3]>m?v[3]:m,""), vise=O.annee+(O.anneeSuiv!=="aucune"?1:0);
-  el("avisAnnee").textContent=!O.vacances?"":premier>`${O.annee}-02-01`
+  const dernier=VACANCES.reduce((m,v)=>v[3]>m?v[3]:m,""), vise=anneeFin()+(O.anneeSuiv!=="aucune"?1:0);
+  el("avisAnnee").textContent=!O.vacances?"":premier>`${O.annee}-${scol?"09":"02"}-01`
     ?`Vacances scolaires disponibles à partir de ${MOIS[+premier.slice(5,7)-1].toLowerCase()} ${premier.slice(0,4)} seulement.`
-    :dernier<`${vise}-10-01`
+    :dernier<`${vise}-${scol?"07":"10"}-01`
     ?`Vacances scolaires publiées jusqu'à ${MOIS[+dernier.slice(5,7)-1].toLowerCase()} ${dernier.slice(0,4)} seulement : rien n'est affiché au-delà.`:"";
-  const nb={anneeCour:12,debut:m2-m1+1,fin:11-m2,anneeSuiv:12}, parPage={mois6:6,mois3:3,mois1:1};
+  const nb={anneeCour:12,debut:moisPeriode().length,fin:rest,anneeSuiv:12}, parPage={mois6:6,mois3:3,mois1:1};
   IDS_CAL.forEach(id=>el(id).parentElement.querySelectorAll(".choix button").forEach(b=>{
     const v=b.dataset.v, n=v==="aucune"?0:Math.ceil(nb[id]/parPage[v]);
     b.setAttribute("aria-pressed",O[id]===v);
@@ -2216,11 +2336,11 @@ function majCalendriers(){
 const VERS={annee:["couv",".couverture, .couv-geo, .couv-forme"],periode:["couv",".couverture, .couv-geo, .couv-forme"],
   couv:["couv"],imgmode:["couv"],theme:[null],papier:[null],fondCouleur:[null],titre:["couv","h1, .cg-titre"],collection:["couv",".coll"],
   mode:["couv"],carton:["couv"],imprime:["couv"],gouttiere:["semaine"],marge:["semaine"],
-  debut:["mois"],anneeCour:["annee"],objectifs:["objectifs"],fin:["finMois"],anneeSuiv:["finAnnee"],
+  debut:["mois"],anneeCour:["annee"],garde:["garde",".garde"],objectifs:["objectifs"],fin:["finMois"],anneeSuiv:["finAnnee"],
   h1:["semaine",".hcol"],h2:["semaine",".hcol"],dens:["semaine",".hcol"],demi:["semaine",".h.demi"],pause:["semaine",".h.midi"],p1:["semaine",".h.midi"],p2:["semaine",".h.midi"],
   todo:["semaine",".todo"],mini:["semaine",".mini"],weekend:["semaine",".wes, .notes"],fond:["semaine",".points"],phrase:["semaine",".citation"],rappel:["semaine",".rappel"],rappels:["semaine",".decor"],
   onglets:["semaine",".onglet"],coin:["semaine",".coin"],
-  feries:["jours",".ferie"],fetes:["jours",".fete"],saints:["jours",".saint"],semaine:["jours",".sem, .sm, .msem"],
+  feries:["jours",".ferie"],fetes:["jours",".fete"],saints:["jours",".saint"],datesPerso:["jours",".perso-evt"],semaine:["jours",".sem, .sm, .msem"],
   vacances:["vac",".vac i, .lt .vz, .leg:not(.creuse) .vz, .mv i"],zA:["vac",".vac i, .lt .vz, .leg:not(.creuse) .vz, .mv i"],zB:["vac",".vac i, .lt .vz, .leg:not(.creuse) .vz, .mv i"],zC:["vac",".vac i, .lt .vz, .leg:not(.creuse) .vz, .mv i"],vacLettres:["vac",".vac i, .lt .vz, .leg:not(.creuse) .vz, .mv i"]};
 function cibler(id){
   el("msg").textContent="";
@@ -2251,8 +2371,8 @@ function cibler(id){
   (marque.length?marque:TOUT?[]:visibles()).slice(0,300).forEach(x=>x.classList.add("flash"));
 }
 
-const IDS_TEXTES=["titre","collection","fondCouleur"];
-const IDS_COCHES=["reliure","semaine","feries","fetes","saints","vacances","zA","zB","zC","todo","rappel","mini","demi","pause","vacLettres","coin"];
+const IDS_TEXTES=["titre","collection","fondCouleur","datesPerso"];
+const IDS_COCHES=["reliure","garde","semaine","feries","fetes","saints","vacances","zA","zB","zC","todo","rappel","mini","demi","pause","vacLettres","coin"];
 const IDS_LISTES=["annee","periode","mode","objectifs","onglets","carton","imprime","papier","rappels","gouttiere","marge","weekend","theme","h1","h2","fond","phrase","zoom","couv","imgmode","dens","debut","fin","anneeCour","anneeSuiv","p1","p2"];
 
 /* 420 mm = double page A4 ; 210 mm = 1 page A4 en mode mobile 1 page */
@@ -2282,13 +2402,14 @@ function lireOptions(){
   O={}; IDS_LISTES.forEach(id=>O[id]=el(id).value); IDS_COCHES.forEach(id=>O[id]=el(id).checked); IDS_TEXTES.forEach(id=>O[id]=el(id).value);
   O.annee=+O.annee; O.h1=+O.h1; O.h2=+O.h2; O.p1=+O.p1; O.p2=+O.p2;
   if(O.h2<=O.h1){ O.h2=O.h1+1; el("h2").value=O.h2; }
+  if(O.p2<=O.p1){ O.p2=O.p1+1; el("p2").value=O.p2; }
 }
 
 let AVIS_IMAGE_PERSO="";
 function majFondPerso(){
   O.fondCouleur=el("fondCouleur").value;
   try{ localStorage.setItem("agenda-options-v2",JSON.stringify(O)); }catch(e){}
-  el("habillage").textContent=`.scene{${habillage(O.couv,O.theme)}${fondPages(O.couv)}}`;
+  el("habillage").textContent=`.scene,#testImpr{${habillage(O.couv,O.theme)}${fondPages(O.couv)}}`;
   el("avisFond").textContent=O.papier==="perso"&&clarte(O.fondCouleur)<.6?"Couleur foncée : ce que vous écrirez dessus se lira mal.":"";
   if(estMobile()&&document.body.dataset.mobile==="reglages") document.querySelector('[data-mob="apercu"]')?.classList.add("modif");
 }
@@ -2298,7 +2419,7 @@ function rendre(){
   try{ localStorage.setItem("agenda-options-v2",JSON.stringify(O)); }catch(e){}
   document.documentElement.style.setProperty("--gouttiere",O.gouttiere);
   document.documentElement.style.setProperty("--marge",O.marge);
-  el("habillage").textContent=`.scene{${habillage(O.couv,O.theme)}${fondPages(O.couv)}}`;
+  el("habillage").textContent=`.scene,#testImpr{${habillage(O.couv,O.theme)}${fondPages(O.couv)}}`;
   el("zoneFond").style.display=O.papier==="perso"?"":"none";
   el("avisFond").textContent=O.papier==="perso"&&clarte(O.fondCouleur)<.6?"Couleur foncée : ce que vous écrirez dessus se lira mal.":"";
   const nu=O.papier==="creme"?"#fdfcf8":"#fff";   // « assorti » : la teinte est posée sur la scène, plus bas
@@ -2311,8 +2432,12 @@ function rendre(){
   el("aideWe").textContent=weCol?"En mode « Colonnes », priorités/to-do et mini-calendrier sont masqués pour laisser place aux colonnes Samedi et Dimanche.":"";
   const p=construire().map((h,i)=>h.replace("<section ",`<section data-i="${i}" `)), N=p.length;
   el("ouvrirGalerie").textContent=`${el("couv").selectedOptions[0].textContent} — changer…`;
+  const dp=parseDatesPerso(O.datesPerso||"");
+  el("avisDatesPerso").innerHTML=!String(O.datesPerso||"").trim()
+    ?"Une par ligne : <b>JJ/MM</b> (chaque année) ou <b>JJ/MM/AAAA</b>, puis le texte."
+    :`${dp.ok} date${dp.ok>1?"s":""} ajoutée${dp.ok>1?"s":""}${dp.err?` (${dp.err} ligne${dp.err>1?"s":""} ignorée${dp.err>1?"s":""}, format attendu JJ/MM Texte)`:""}.`;
   el("avisCouv").textContent=IMAGES_ABSENTES.has(O.couv)?"Cette image de couverture ne se charge pas ici : « Grand disque » est affichée à sa place. Votre choix est conservé."
-    :O.couv in ANNEE_IMAGE?"Cette image contient déjà son texte : titre, nom et période n'y sont pas ajoutés."+(ANNEE_IMAGE[O.couv]!==O.annee?` Elle affiche « ${ANNEE_IMAGE[O.couv]} », pas ${O.annee}.`:"")
+    :O.couv in ANNEE_IMAGE?"Cette image contient déjà son texte : titre, nom et période n'y sont pas ajoutés."+((estScolaire()||ANNEE_IMAGE[O.couv]!==O.annee)?` Elle affiche « ${ANNEE_IMAGE[O.couv]} », pas ${libAnnee()}.`:"")
     :O.couv==="perso"?AVIS_IMAGE_PERSO:"";
   majCalendriers();
   let feuilles="", doubles="";
@@ -2401,7 +2526,7 @@ for(let h=11;h<=13;h++) el("p1").add(new Option(h+" h",h,false,h===12));
 for(let h=13;h<=15;h++) el("p2").add(new Option(h+" h",h,false,h===13));
 function appliquer(s){   // ne reprend que les valeurs encore valides : un réglage disparu est ignoré
   if(!s) return;
-  const remplacees={marine:"geo3",geo:"geo3",fleurs:"olivier",img2026:"geo3",img2027:"geo3"};   // couvertures retirées
+  const remplacees={marine:"geo3",geo:"geo3",fleurs:"olivier",img2026:"geo3",img2027:"geo3",aqua2:"aqua1",aqua3:"aqua1",aqua4:"aqua1",confettis:"popgrille",vagues:"retro"};   // couvertures retirées
   if(remplacees[s.couv]) s={...s,couv:remplacees[s.couv]};
   if(s.rappels==="oui") s={...s,rappels:"auto"};
   if(s.rappels===undefined) s={...s,rappels:"auto",papier:s.papier==="creme"?"creme":"theme"};   // réglages d'avant les fonds assortis, où « Blanc » était la valeur d'office
@@ -2442,8 +2567,10 @@ el("presDel").addEventListener("click",()=>{
   if(!confirm(`Supprimer les réglages « ${n} » ? Cette action est définitive.`)) return;
   const l=lirePresets(); delete l[n]; ecrirePresets(l); majPresets();
 });
+const track=(nom,data)=>{ try{ window.umami?.track?.(nom,data); }catch(e){} };
 el("presExp").addEventListener("click",()=>{
   lireOptions();
+  track("export-json");
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([JSON.stringify({courant:O,enregistres:lirePresets()},null,2)],{type:"application/json"}));
   a.download="reglages-agenda.json"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
@@ -2477,11 +2604,22 @@ function onErreurImage(e){
   clearTimeout(MAJ_IMG_TIMER);
   MAJ_IMG_TIMER=setTimeout(()=>{
     const r=MAJ_IMG_RENDRE; MAJ_IMG_RENDRE=false;
+    GAL_CLE="";
     if(r) rendre();
     if(el("galerie").open) remplirGalerie();
   },60);
 }
 ["scene","planches","galContenu"].forEach(id=>el(id).addEventListener("error",onErreurImage,true));
+let GAL_CLE="";
+const cleGalerie=()=>[O.annee,O.periode,O.titre,O.collection,O.papier,O.fondCouleur,O.imgmode,IMAGE_PERSO.length,IMAGE_PERSO.slice(-24),[...IMAGES_ABSENTES].sort().join(",")].join("\0");
+function majChoixGalerie(){
+  const choisi=O.couv;
+  el("galContenu").querySelectorAll(".vig").forEach(v=>{
+    const b=v.querySelector("button[data-couv]"), act=b?.dataset.couv===choisi;
+    v.classList.toggle("choisie",act);
+    b?.setAttribute("aria-pressed",act);
+  });
+}
 function remplirGalerie(){
   const choisi=O.couv, vise=document.activeElement?.dataset?.couv;   // le redessin ne doit pas faire perdre la place au clavier
   try{
@@ -2495,6 +2633,7 @@ function remplirGalerie(){
       return vignettes.length?`<h3>${style}</h3><div class="vignettes">${vignettes.join("")}</div>`:"";
     }).join("");
   }finally{ O.couv=choisi; }
+  GAL_CLE=cleGalerie();
   if(el("galerie").open) majEchelleGalerie();
   if(vise) (el("galContenu").querySelector(`[data-couv="${vise}"]`)||el("galContenu").querySelector('[aria-pressed="true"]'))?.focus({preventScroll:true});
 }
@@ -2504,21 +2643,25 @@ function majEchelleGalerie(){
   const sc=gp.clientWidth/(210*96/25.4);
   if(sc>0) el("galerie").style.setProperty("--gal-sc",sc.toFixed(4));
 }
-function ouvrirGalerie(){ remplirGalerie(); el("galerie").showModal(); majEchelleGalerie(); el("galContenu").querySelector('[aria-pressed="true"]')?.focus(); }
+function ouvrirGalerie(){
+  if(GAL_CLE!==cleGalerie()||!el("galContenu").childElementCount) remplirGalerie();
+  else majChoixGalerie();
+  el("galerie").showModal(); majEchelleGalerie(); el("galContenu").querySelector('[aria-pressed="true"]')?.focus();
+}
 el("ouvrirGalerie").addEventListener("click",ouvrirGalerie);
 el("fermerGalerie").addEventListener("click",()=>el("galerie").close());
-el("galerie").addEventListener("close",()=>{ el("galContenu").innerHTML=""; });
 el("galContenu").addEventListener("click",e=>{
   const v=e.target.dataset.couv; if(!v) return;
+  track("cover-select",{couv:v});
   el("galerie").close(); el("theme").value="auto"; el("couv").value=v; el("couv").dispatchEvent(new Event("change"));
   if(v==="perso"&&!IMAGE_PERSO) el("fichier").click();
 });
 // les titres sont mesurés : on redessine une fois les polices arrivées
-Promise.all(["400","500","800"].map(p=>document.fonts.load(`${p} 20px "Hanken Grotesk"`)).concat(["400","700","900"].map(p=>document.fonts.load(`${p} 20px "Bodoni Moda"`)),document.fonts.load('900 20px "Fraunces"'),document.fonts.load('500 20px "Cormorant Garamond"'),document.fonts.load('400 20px "Shrikhand"'),document.fonts.load('700 20px "Oswald"'),document.fonts.load('800 20px "Jost"'),document.fonts.load('700 20px "Fredoka"'))).then(()=>{ rendre(); if(el("galerie").open) remplirGalerie(); }).catch(()=>{});
+Promise.all(["400","500","800"].map(p=>document.fonts.load(`${p} 20px "Hanken Grotesk"`)).concat(["400","700","900"].map(p=>document.fonts.load(`${p} 20px "Bodoni Moda"`)),document.fonts.load('900 20px "Fraunces"'),document.fonts.load('500 20px "Cormorant Garamond"'),document.fonts.load('400 20px "Shrikhand"'),document.fonts.load('700 20px "Oswald"'),document.fonts.load('800 20px "Jost"'),document.fonts.load('700 20px "Fredoka"'))).then(()=>{ GAL_CLE=""; rendre(); if(el("galerie").open) remplirGalerie(); }).catch(()=>{});
 chargerVacances();
 [...IDS_LISTES,...IDS_COCHES].forEach(id=>el(id).addEventListener("change",()=>{ rendre(); cibler(id); }));
 let DEBOUNCE_TXT=0;
-["titre","collection"].forEach(id=>el(id).addEventListener("input",()=>{ clearTimeout(DEBOUNCE_TXT); DEBOUNCE_TXT=setTimeout(()=>{ rendre(); cibler(id); },120); }));
+["titre","collection","datesPerso"].forEach(id=>el(id).addEventListener("input",()=>{ clearTimeout(DEBOUNCE_TXT); DEBOUNCE_TXT=setTimeout(()=>{ rendre(); cibler(id); },160); }));
 el("fondCouleur").addEventListener("input",majFondPerso);
 const PROFILS={
   pro:{couv:"grille",papier:"blanc",theme:"marine",rappels:"non",h1:8,h2:19,demi:true,pause:true,p1:12,p2:13,weekend:"cases",todo:true,mini:true,rappel:true,fond:"lignes",phrase:"pro",feries:true,vacances:false,fetes:false,saints:false},
@@ -2528,6 +2671,7 @@ const PROFILS={
 };
 document.querySelectorAll("[data-profil]").forEach(b=>b.addEventListener("click",()=>{
   const p=PROFILS[b.dataset.profil]; if(!p) return;
+  track("profil",{nom:b.dataset.profil});
   appliquer(p); rendre(); cibler("h1");
 }));
 document.querySelectorAll("[data-mob]").forEach(b=>b.addEventListener("click",()=>{
@@ -2616,7 +2760,7 @@ el("mobPrint").addEventListener("click",()=>{
 });
 el("mobPrintAnnuler").addEventListener("click",()=>el("mobAidePrint").close());
 el("mobPrintTest").addEventListener("click",()=>{ el("mobAidePrint").close(); lancerTestImpr(); });
-el("mobPrintLancer").addEventListener("click",()=>{ el("mobAidePrint").close(); window.print(); });
+el("mobPrintLancer").addEventListener("click",()=>{ el("mobAidePrint").close(); track("print",{mode:O.mode,periode:O.periode,couv:O.couv,carton:O.carton,garde:O.garde}); window.print(); });
 el("mobPageMode").addEventListener("click",()=>{ MOB_SIMPLE=!MOB_SIMPLE; montrer(BLOC,REPERE.page,REPERE.groupe); });
 // swipe horizontal sur l'aperçu mobile pour tourner les pages
 let TX=0, TY=0, TACTIF=false;
@@ -2642,11 +2786,12 @@ el("reinit").addEventListener("click",()=>{
   location.reload();
 });
 function lancerTestImpr(){
+  track("print-test",{mode:O.mode});
   el("testImpr").innerHTML=construireTestImpr();
   document.body.classList.add("test-impr");
   window.print();
 }
-el("imprimer").addEventListener("click",()=>window.print());
+el("imprimer").addEventListener("click",()=>{ track("print",{mode:O.mode,periode:O.periode,couv:O.couv,carton:O.carton,garde:O.garde}); window.print(); });
 el("imprimerTest").addEventListener("click",lancerTestImpr);
 // le navigateur nomme le PDF d'après le titre de la page : un nom court et exact le temps d'imprimer
 const TITRE_PAGE=document.title;

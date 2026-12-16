@@ -12,11 +12,11 @@ Composez votre agenda sur mesure de **2026 à 2040**, visualisez chaque page en 
 
 ## Ce que vous pouvez personnaliser
 
-- **Périodes et années (2026 à 2040) :** année complète, semestre ou trimestre, avec vue annuelle et vues mensuelles détaillées avant ou après les semaines
+- **Périodes et années (2026 à 2040) :** année complète, année scolaire (septembre à août), semestre ou trimestre, avec vue annuelle et vues mensuelles détaillées avant ou après les semaines
 - **Formats d'impression :** pages **A4** (reliure spirale avec marge de reliure réglable) ou **livret A3** (imposition automatique des feuilles prêtes à plier et agrafer), avec impression séparée possible des couvertures sur papier cartonné
 - **Grille professionnelle par demi-heures (`:30`) :** amplitude horaire réglable, repères `:30` et traits pointillés, pause midi grisée, priorités et liste *À faire*, ou **4 profils prêts à l'emploi** (*Pro / Bureau*, *Épuré*, *Pop / Créatif*, *Famille*)
 - **Couvertures et harmonie graphique :** modèles classés par style (épuré, artistique, botanique, géométrique, coloré, aquarelle, pop et rétro, illustré, sobre) ou image personnelle ; couleurs, polices, fonds de pages et motifs coordonnés
-- **Repères calendaires et lecture :** jours fériés, vacances scolaires des zones A, B et C, fêtes, saints du jour, numéros de semaine, phrases ou dictons hebdomadaires, pages *Objectifs*, onglets de mois et coin à découper
+- **Repères calendaires et lecture :** jours fériés, vacances scolaires des zones A, B et C, fêtes, saints du jour, dates personnelles (anniversaires, rendez-vous), numéros de semaine, phrases ou dictons hebdomadaires, page de garde, pages *Objectifs*, onglets de mois et coin à découper
 - **Sauvegarde :** réglages mémorisés localement dans le navigateur, enregistrables sous un nom ou exportables/importables en fichier JSON (également consultable sur mobile en aperçu page par page)
 
 ## Imprimer sans mauvaise surprise
@@ -38,11 +38,12 @@ Pour l'installer en local avec tous ses visuels, téléchargez l'archive complè
 
 ## Sources, licences et retours
 
-- **Code :** licence MIT (voir [LICENSE](LICENSE)).
+- **Code :** licence GNU GPL v3 (voir [LICENSE](LICENSE)).
 - **Vacances scolaires :** calendrier scolaire du Ministère de l'Éducation nationale via `data.education.gouv.fr`, sous Licence Ouverte 2.0 (Etalab). Chargées en direct avec copie intégrée de 2026 à l'été 2028.
-- **Polices :** Bodoni Moda, Cormorant Garamond, Fraunces, Hanken Grotesk, Oswald et Shrikhand (Google Fonts), sous licence SIL Open Font License.
+- **Polices :** Bodoni Moda, Cormorant Garamond, Fraunces, Fredoka, Hanken Grotesk, Jost, Oswald et Shrikhand (Google Fonts), sous licence SIL Open Font License.
 - **Phrases de la semaine :** citations d'auteurs classiques du domaine public (*Wikiquote*), dictons et proverbes traditionnels français (*Wiktionnaire* / domaine public), et repères encyclopédiques issus de *Wikipédia* sous licence CC BY-SA 4.0 (contributeurs Wikipédia, Wikiquote et Wiktionnaire).
 - **Saints du jour :** saisis à la main et susceptibles de contenir des erreurs — si vous repérez une coquille ou un décalage, n'hésitez pas à la signaler via les [Issues GitHub](https://github.com/Bonemast3r/agenda-semainier/issues).
+- **Mesure d'audience :** statistiques anonymes sans cookie ni suivi individuel via Umami (aucun texte personnel saisi n'est transmis).
 
 ## ☕ Soutenir le projet
 
