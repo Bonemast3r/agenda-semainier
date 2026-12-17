@@ -30,7 +30,13 @@ Composez votre agenda sur mesure de **2026 à 2040**, visualisez chaque page en 
 
 ## Utilisation locale (technique)
 
-Le projet fonctionne avec `index.html`, le dossier `couvertures/` et les polices chargées depuis Google Fonts (sans accès réseau, les polices retombent sur les polices système ; si le dossier `couvertures/` est absent, les couvertures illustrées basculent automatiquement sur un modèle vectoriel).
+Le projet fonctionne sans build ni serveur (fichiers statiques : `index.html`, `styles/`, `data/`, `js/`, `couvertures/`) et charge les polices depuis Google Fonts (sans accès réseau, elles retombent sur les polices système ; si le dossier `couvertures/` est absent, les couvertures illustrées basculent automatiquement sur un modèle vectoriel).
+
+Pour vérifier la logique métier (calcul de Pâques, jours fériés, dates personnelles et imposition livret A3) :
+
+```bash
+node --test tests/calendrier.test.js
+```
 
 Pour l'installer en local avec tous ses visuels, téléchargez l'archive complète :
 - **[Télécharger le projet complet (ZIP)](https://github.com/Bonemast3r/agenda-semainier/archive/refs/heads/main.zip)**, décompressez l'archive et ouvrez `index.html` dans Chrome ou Edge (ou servez le dossier localement).

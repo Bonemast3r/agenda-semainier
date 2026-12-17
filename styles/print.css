@@ -1,0 +1,39 @@
+/* ---------- impression ---------- */
+@media screen{#planches,#testImpr{display:none !important}}
+#planches:empty,#testImpr:empty{display:none}
+.test-page{width:210mm;height:297mm;position:relative;background:var(--papier,#fff);color:var(--encre);padding:17mm 22mm 16mm;display:flex;flex-direction:column;gap:5mm;overflow:hidden;box-sizing:border-box}
+.test-page.droite{padding-left:calc(20mm + var(--gouttiere))}.test-page.gauche{padding-right:calc(20mm + var(--gouttiere))}
+.test-feuille{display:flex;width:420mm;height:297mm;position:relative;background:var(--papier,#fff);overflow:hidden}
+.test-feuille .test-page{background:transparent}
+.test-mires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.test-bloc{border:.3mm solid var(--ligne);border-radius:2mm;padding:4mm 5mm;background:#fff}
+.test-bloc h3{margin:0 0 2mm;font-family:var(--serif);font-size:5.5mm;color:var(--c1)}
+.test-bloc p,.test-bloc li{margin:0 0 1.4mm;font-size:3.2mm;line-height:1.45}
+.test-fleche{display:flex;align-items:center;gap:4mm;padding:3.5mm 5mm;border:.5mm solid var(--c1);border-radius:2mm;background:var(--teinte)}
+.test-fleche b{font-size:8mm;color:var(--c1);line-height:1}
+.test-num{margin-left:auto;font-family:var(--serif);font-size:13mm;font-weight:700;line-height:1;color:var(--c1);padding:1.5mm 3.5mm;border:.45mm solid var(--c1);border-radius:1.8mm;background:#fff;flex:none}
+.test-regle{display:block;width:100mm;height:11mm;margin:2.5mm 0 1mm}
+.test-ech{display:grid;grid-template-columns:12mm 1fr;border-top:.6mm solid var(--c1);margin-top:2mm}
+.test-ech .h{height:9mm;border-top:.2mm solid var(--ligne);position:relative}
+@media print{
+  body[data-planches] #scene{display:none}
+  body.test-impr #scene,body.test-impr #planches{display:none !important}
+  body:not(.test-impr) #testImpr{display:none !important}
+  body.test-impr #testImpr{display:block !important}
+  .test-page,.test-feuille{break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .test-page:last-child,.test-feuille:last-child{break-after:auto}
+  body{background:#fff}
+  body{display:block}
+  #galerie,#mobAidePrint{display:none !important}
+  .reglages,.navvue,.mob-bar{display:none !important}
+  body[data-mobile] .vue{display:block !important;padding-bottom:0 !important}
+  .scene{display:block;padding:0;gap:0;zoom:1 !important}
+  .double{display:block;box-shadow:none}
+  .double .vide{display:none}
+  .double .page{break-after:page}
+  .feuille{box-shadow:none;break-after:page}
+  .feuille::before{display:none}
+  .page{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body[data-imprime="couv"] .p-int, body[data-imprime="interieur"] .p-couv{display:none !important}
+  .double .p-fin,.feuille.p-fin{break-after:auto !important}
+}
