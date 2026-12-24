@@ -1,6 +1,6 @@
-# Agenda semainier 2027 à imprimer, gratuit (2026–2040 · A4 et livret A3)
+# Agenda semainier 2027 à imprimer, gratuit (2026–2040 · A4 et A5)
 
-Composez votre agenda sur mesure de **2026 à 2040**, visualisez chaque page en direct, puis imprimez-le ou enregistrez-le en PDF — **gratuit et sans compte**. Imposition automatique en **livret A3 plié** ou en **pages A4 pour reliure spirale**, avec grille horaire **par demi-heures (`:30`)**.
+Composez votre agenda sur mesure de **2026 à 2040**, visualisez chaque page en direct, puis imprimez-le ou enregistrez-le en PDF — **gratuit et sans compte**. Choisissez des pages A4 à relier ou un livret A4 ou A5 déjà mis dans l’ordre du pliage.
 
 👉 **[Ouvrir le générateur d'agenda en ligne](https://agenda-semainier.vercel.app/)**
 
@@ -10,11 +10,28 @@ Composez votre agenda sur mesure de **2026 à 2040**, visualisez chaque page en 
 |---|---|---|
 | ![Page de choix des couvertures, classées par style](captures/couverture.png) | ![Année sur une double page](captures/annee.png) | ![Mois en grandes cases](captures/grandes-cases.png) |
 
+## En trois gestes
+
+L’agenda est déjà prêt à l’ouverture.
+
+1. Choisissez un **modèle** : Famille, Bureau, Doux ou Coloré.
+2. Choisissez une **période** : année, année scolaire (septembre à août), semestre, trimestre ou mois.
+3. Touchez **Imprimer mon agenda**, dites où vous l’imprimez (à la maison, dans un magasin ou en petit format), puis **Télécharger le PDF**.
+
+Tout le reste est facultatif et rangé sous **Personnaliser**, dans des tiroirs fermés : couverture, horaires et week-end, notes, vacances et anniversaires, calendriers en plus, enregistrement des choix. Sur téléphone, l’aperçu reste au-dessus des réglages ; **Agrandir** l’affiche en grand.
+
+**Petit format** prépare des carnets A5 à plier et agrafer. Une année est partagée en 4 carnets, réunis dans un seul PDF ; chacun a sa couverture. **Faire plusieurs carnets** permet d’en choisir 2, 4 ou 12. Une semaine à cheval sur deux carnets figure dans les deux.
+
+Le PDF téléchargé contient des images à 300 ppp. Pour garder le texte sélectionnable et des traits plus fins, utilisez **Marges et qualité → Imprimer depuis le navigateur** et choisissez une destination PDF.
+
+Des agendas 2027 tout prêts, sans personnalisation : [Bureau](exemples/pro.pdf), [Doux](exemples/epure.pdf), [Coloré](exemples/pop.pdf), [Famille](exemples/famille.pdf), ou [un extrait](exemples/semaine.pdf).
+
 ## Ce que vous pouvez personnaliser
 
-- **Périodes et années (2026 à 2040) :** année complète, année scolaire (septembre à août), semestre ou trimestre, avec vue annuelle et vues mensuelles détaillées avant ou après les semaines
-- **Formats d'impression :** pages **A4** (reliure spirale avec marge de reliure réglable) ou **livret A3** (imposition automatique des feuilles prêtes à plier et agrafer), avec impression séparée possible des couvertures sur papier cartonné
-- **Grille professionnelle par demi-heures (`:30`) :** amplitude horaire réglable, repères `:30` et traits pointillés, pause midi grisée, priorités et liste *À faire*, ou **4 profils prêts à l'emploi** (*Pro / Bureau*, *Épuré*, *Pop / Créatif*, *Famille*)
+- **Périodes et années (2026 à 2040) :** année complète, année scolaire (septembre à août), semestre, trimestre ou mois, avec vue annuelle et vues mensuelles détaillées avant ou après les semaines
+- **Fabrication** — Sur l’écran d’impression, choisissez le type de reliure affiché, le format du carnet, le papier et la capacité de l’agrafeuse. L’épaisseur reste indicative. Le calcul suppose 0,10 mm pour 80 g/m² et une épaisseur proportionnelle au grammage. Vérifiez la pile et la profondeur de l’agrafeuse.
+- **Grille** — Dans « Horaires et week-end », choisissez 10, 15, 20, 30, 45 ou 60 minutes. Le dernier créneau est raccourci si nécessaire. Pour des horaires différents selon les jours, utilisez « Mes horaires ». Les jours de repos disparaissent de la grille. Les semaines A/B alternent depuis le lundi de la première semaine affichée, ou depuis la semaine du 1er janvier pour une collection.
+- **Contraste** — Dans « Marges et qualité », activez « Traits plus foncés » pour assombrir la grille et les horaires.
 - **Couvertures et harmonie graphique :** modèles classés par style (épuré, artistique, botanique, géométrique, coloré, aquarelle, pop et rétro, illustré, sobre) ou image personnelle ; couleurs, polices, fonds de pages et motifs coordonnés
 - **Repères calendaires et lecture :** jours fériés, vacances scolaires des zones A, B et C, fêtes, saints du jour, dates personnelles (anniversaires, rendez-vous), numéros de semaine, phrases ou dictons hebdomadaires, page de garde, pages *Objectifs*, onglets de mois et coin à découper
 - **Sauvegarde :** réglages mémorisés localement dans le navigateur, enregistrables sous un nom ou exportables/importables en fichier JSON (également consultable sur mobile en aperçu page par page)
@@ -26,7 +43,9 @@ Composez votre agenda sur mesure de **2026 à 2040**, visualisez chaque page en 
 
 - **Réglages d'impression :** échelle à **100 %** (ne pas cocher « Ajuster à la page »), **sans marges**, **graphiques / couleurs d'arrière-plan activés**.
 - **En livret A3 :** réglez le papier sur **A3 paysage**, imprimez en **recto-verso avec retournement sur le bord COURT** (indispensable pour que les pages ne sortent pas à l'envers), puis pliez chaque feuille en deux, emboîtez et agrafez au pli.
-- Faites toujours un essai sur 2 à 4 pages avant de lancer tout le carnet.
+- **En livret A5** — Papier A4 paysage, recto verso sur le bord court. L’aperçu conserve la même disposition, la grille est réduite au pliage. Sur les deux formats de livret, laissez la fonction « Livret » du pilote désactivée.
+- **En A4 à relier** — Papier A4 portrait, recto verso sur le bord long. Gardez les versos blancs des couvertures.
+- Utilisez la feuille de test et vérifiez que la règle mesure 10 cm avant le tirage complet.
 
 ## Utilisation locale (technique)
 
@@ -35,8 +54,21 @@ Le projet fonctionne sans build ni serveur (fichiers statiques : `index.html`, `
 Pour vérifier la logique métier (calcul de Pâques, jours fériés, dates personnelles et imposition livret A3) :
 
 ```bash
-node --test tests/calendrier.test.js
+node --test
 ```
+
+Pour tester l’interface et les PDF, utilisez Python 3 avec PyMuPDF et Chrome ou Chromium. Si nécessaire, indiquez le chemin de l’exécutable dans la variable d’environnement `CHROME`.
+
+```bash
+python3 tests/verifier_pdf.py --interface
+python3 tests/verifier_pdf.py
+```
+
+La deuxième commande inclut la première. Les tests utilisent des copies temporaires, sans charger les polices distantes ni les vacances en ligne. Ils vérifient notamment les photos, le partage, les formats A4 et A3, l’ordre des pages et la stabilité de trois couvertures. Aucun document n’est envoyé à l’imprimante.
+
+Le test supplémentaire `python3 tests/telechargements.py` utilise Playwright pour Python, Chrome et PyMuPDF. Il vérifie les téléchargements, le mode hors ligne et les largeurs de 320, 390 et 1440 px.
+
+Après modification des styles ou des illustrations, régénérez le fichier de ressources utilisé uniquement par le téléchargement direct en ouverture locale avec `python3 outils/hors_ligne.py`. Pour actualiser les PDF tout prêts, utilisez `python3 outils/modeles.py` (Chrome, Playwright et PyMuPDF). Cet outil travaille dans un navigateur vierge avec les dates intégrées et autorise les polices Google.
 
 Pour l'installer en local avec tous ses visuels, téléchargez l'archive complète :
 - **[Télécharger le projet complet (ZIP)](https://github.com/Bonemast3r/agenda-semainier/archive/refs/heads/main.zip)**, décompressez l'archive et ouvrez `index.html` dans Chrome ou Edge (ou servez le dossier localement).

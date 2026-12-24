@@ -135,3 +135,42 @@ describe("données calendrier intégrées", () => {
     assert.ok(VACANCES.length >= 20);
   });
 });
+
+describe("agenda annuel", () => {
+  it("numérote chaque jour de 2026 à 2040 selon la semaine contenant le 4 janvier", () => {
+    const debut = annee => {
+      const quatre = Date.UTC(annee, 0, 4);
+      return quatre - ((new Date(quatre).getUTCDay() + 6) % 7) * 86400000;
+    };
+    for (let an = 2025; an <= 2041; an++) {
+      const premier = debut(an);
+      for (let t = premier; t < debut(an + 1); t += 86400000) {
+        const date = new Date(t).toISOString().slice(0, 10);
+        if (date < "2026-01-01" || date > "2040-12-31") continue;
+        const locale = new Date(date + "T12:00:00");
+        assert.equal(iso(locale), date);
+        assert.equal(semaineISO(locale), 1 + Math.floor((t - premier) / 604800000), date);
+      }
+    }
+  });
+
+  it("conserve les fêtes qui tombent le jour du changement d’heure", () => {
+    const { t } = evenements(2027);
+    assert.deepEqual(new Set(t["2-28"]), new Set(["Pâques", "Heure d'été"]));
+    assert.deepEqual(new Set(t["9-31"]), new Set(["Halloween", "Heure d'hiver"]));
+  });
+
+  it("reconstitue le livre dans l’ordre après pliage de toutes les feuilles", () => {
+    for (const n of [116, 120, 148]) {
+      const pages = Array.from({ length: n }, (_, i) => i + 1);
+      const faces = imposerLivretA3(pages);
+      const livre = [];
+      for (let i = faces.length - 2; i >= 0; i -= 2) {
+        const recto = faces[i], verso = faces[i + 1];
+        livre.unshift(recto.droite, verso.gauche);
+        livre.push(verso.droite, recto.gauche);
+      }
+      assert.deepEqual(livre, pages);
+    }
+  });
+});

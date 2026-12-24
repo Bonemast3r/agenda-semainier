@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Agenda semainier 2027 à imprimer gratuit (2026–2040) – PDF A4 ou livret A3</title>
+<title>Agenda semainier 2027 à imprimer gratuit (2026–2040) – PDF A4 ou carnet A5</title>
 <meta name="description" content="Créez et imprimez gratuitement votre agenda semainier (2026 à 2040), sans compte : pages A4 pour spirale ou livret A3 plié, grille par demi-heures, vacances scolaires zones A, B et C, jours fériés, saints et citations.">
 <link rel="canonical" href="https://agenda-semainier.vercel.app/">
 <meta property="og:type" content="website">
@@ -24,8 +24,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cormorant+Garamond:wght@500;600;700&family=Fraunces:opsz,wght@9..144,400..900&family=Fredoka:wght@700&family=Hanken+Grotesk:wght@400;500;600;800&family=Jost:wght@800&family=Oswald:wght@500;600;700&family=Shrikhand&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles/app.css">
+<link id="styleAgenda" rel="stylesheet" href="styles/app.css">
 <link rel="stylesheet" href="styles/print.css">
+<link rel="stylesheet" href="styles/interface.css" media="screen">
 <style id="habillage"></style>
 <style id="format-page">@page{size:A4 portrait;margin:0}</style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="35a00c29-b345-40d8-b66e-276396c8cb9a" data-domains="agenda-semainier.vercel.app,bonemast3r.github.io"></script>
@@ -37,35 +38,57 @@ if(location.hostname==="agenda-semainier.vercel.app"){
 }
 </script>
 </head>
-<body data-mobile="apercu">
+<body data-mobile="reglages" data-ecran="agenda">
 
 <aside class="reglages">
-  <h1>Agenda semainier</h1>
-  <p class="aide" style="margin:0 0 12px">2026–2040 · Gratuit, sans compte, A4 ou livret A3.</p>
-  <button id="imprimer" class="principal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimer / enregistrer en PDF</button>
-  <button type="button" id="imprimerTest" class="test-btn">Imprimer une feuille de test (1 feuille)</button>
-  <div class="resume-format" id="resumeFormat" role="status"></div>
-  <div class="aide alerte" id="avisTirage" role="status"></div>
-  <div class="aide alerte" id="avisStockage" role="status"></div>
+  <header class="marque">
+    <svg viewBox="0 0 36 42" width="28" height="33" aria-hidden="true">
+      <rect x="4" y="2" width="30" height="38" rx="4" fill="currentColor"/>
+      <path d="M11 3v36M1 10h6M1 17h6M1 24h6M1 31h6" fill="none" stroke="#c38a63" stroke-width="2" stroke-linecap="round"/>
+      <path d="M22 8c0 6 3 10 8 11-5 1-8 5-8 11-1-6-3-10-8-11 5-1 7-5 8-11" fill="#fff6dc"/>
+    </svg>
+    <div><h1>Agenda semainier</h1><p>Gratuit et sans compte</p></div>
+  </header>
+  <div class="options">
 
-  <div class="onglets-reglages" role="tablist" aria-label="Catégories de réglages">
-    <button type="button" role="tab" id="tab-style" aria-selected="true" aria-controls="panel-style" data-tab="style">Style</button>
-    <button type="button" role="tab" id="tab-contenu" aria-selected="false" aria-controls="panel-contenu" data-tab="contenu" tabindex="-1">Contenu</button>
-    <button type="button" role="tab" id="tab-impression" aria-selected="false" aria-controls="panel-impression" data-tab="impression" tabindex="-1">Impression</button>
-  </div>
+  <div id="ecran-agenda">
+    <h2 id="titreAgenda" class="grand" tabindex="-1">Votre agenda est prêt</h2>
 
-  <div id="panel-style" class="tab-panel" role="tabpanel" aria-labelledby="tab-style">
-    <div class="groupe" style="margin-top:4px">Styles prêts à l'emploi</div>
-    <div class="profils" role="group" aria-label="Styles prêts à l'emploi">
-      <button type="button" data-profil="pro">Pro / Bureau<small>8 h–19 h, :30, sobre</small></button>
-      <button type="button" data-profil="epure">Épuré<small>Doux, points, calme</small></button>
-      <button type="button" data-profil="pop">Pop / Créatif<small>Coloré, motifs, esprit</small></button>
-      <button type="button" data-profil="famille">Famille<small>Week-end, vacances, dictons</small></button>
-    </div>
+    <section aria-labelledby="hModele">
+      <h3 id="hModele">Modèle</h3>
+      <div class="modeles" role="group" aria-labelledby="hModele">
+        <button type="button" data-profil="famille" data-nom="Famille"><span class="mini-couv" aria-hidden="true" inert></span>Famille</button>
+        <button type="button" data-profil="pro" data-nom="Bureau"><span class="mini-couv" aria-hidden="true" inert></span>Bureau</button>
+        <button type="button" data-profil="epure" data-nom="Doux"><span class="mini-couv" aria-hidden="true" inert></span>Doux</button>
+        <button type="button" data-profil="pop" data-nom="Coloré"><span class="mini-couv" aria-hidden="true" inert></span>Coloré</button>
+      </div>
+      <p class="explication" id="descModele" role="status"></p>
+      <button type="button" class="lien" id="annulerProfil" hidden>Annuler le changement de modèle</button>
+    </section>
 
-    <div class="boutons"><button id="annulerProfil" hidden>Annuler le changement de style</button></div>
-    <details open><summary>Couverture &amp; couleurs<small>Modèle, titre, papier et teintes</small></summary>
-      <div class="champ"><span>Modèle</span><button type="button" id="ouvrirGalerie"></button></div>
+    <section aria-labelledby="hPeriode">
+      <h3 id="hPeriode">Période</h3>
+      <div class="puces" id="typePeriode" role="group" aria-labelledby="hPeriode">
+        <button type="button" data-type="A">Année</button>
+        <button type="button" data-type="SC">Année scolaire</button>
+        <button type="button" data-type="S">Semestre</button>
+        <button type="button" data-type="T">Trimestre</button>
+        <button type="button" data-type="M">Mois</button>
+      </div>
+      <div class="deux-champs">
+        <label class="champ" id="ligneMorceau" hidden><span id="lblMorceau"></span><select id="morceau"></select></label>
+        <label class="champ"><span id="lblAnnee">Quelle année</span><select id="annee" aria-describedby="avisAnnee"></select></label>
+      </div>
+      <select id="periode" hidden></select>
+      <div class="aide" id="avisAnnee" role="status"></div>
+    </section>
+
+    <section aria-labelledby="hPerso">
+      <h3 id="hPerso">Personnaliser</h3>
+      <p class="explication">Facultatif : il s’imprime très bien ainsi.</p>
+
+    <details id="personnaliser" name="tiroir"><summary>Couverture<small id="rCouverture"></small></summary>
+      <div class="boutons"><button type="button" id="ouvrirGalerie">Changer de couverture</button></div>
       <select id="couv" hidden><option value="geo3">Grand disque</option><option value="geo2">Disque en retrait</option>
         <option value="grille">Lignes et bande de couleur</option><option value="soleil">Soleil levant</option><option value="bauhaus">Formes multicolores</option>
         <option value="cercles">Cercles et colonne</option><option value="olivier">Branche d'olivier</option><option value="eucalyptus">Eucalyptus au trait</option>
@@ -76,139 +99,204 @@ if(location.hostname==="agenda-semainier.vercel.app"){
         <option value="folklune">Lune et champignons</option><option value="folk">Folk fleuri</option><option value="nuit">Nuit dorée</option><option value="retro">Années 70</option><option value="foret">Forêt gravée</option>
         <option value="perso">Ma propre image…</option></select>
       <div class="aide" id="avisCouv" role="status"></div>
-      <div id="zoneImage" class="champ" style="display:none"><span>Votre image</span><input type="file" id="fichier" aria-label="Image personnelle" accept="image/*">
+      <div id="zoneImage" class="champ" style="display:none"><span>Votre image</span><input type="file" id="fichier" aria-label="Votre image" accept="image/*">
         <select id="imgmode" aria-label="Position de l’image"><option value="pleine">Image pleine page</option><option value="titre">Sous le titre</option></select>
-        <div class="aide">Une seule image sur cet appareil, commune aux profils. Elle reste hors des fichiers JSON.</div>
+        <div class="aide">L’image reste sur cet appareil.</div>
         <div class="boutons"><button id="retirerPhoto" hidden>Retirer l’image</button></div></div>
-      <label class="champ"><span>Titre de l'agenda</span><input type="text" id="titre" value="Agenda" maxlength="24"></label>
-      <label class="champ"><span>Nom ou marque (couverture et dos)</span><input type="text" id="collection" value="" maxlength="40" placeholder="Laisser vide pour ne rien afficher"></label>
+      <label class="champ"><span>Titre</span><input type="text" id="titre" value="Agenda" maxlength="24"></label>
+      <label class="champ"><span>Votre nom sur la couverture</span><input type="text" id="collection" value="" maxlength="40" placeholder="Facultatif"></label>
+      <label class="champ"><span>Couleurs des pages</span><select id="theme">
+        <option value="auto">Comme la couverture</option><option value="marine">Bleu marine</option><option value="sauge">Vert sauge</option>
+        <option value="terracotta">Terre cuite</option><option value="prune">Prune</option></select></label>
       <label class="champ"><span>Fond des pages</span><select id="papier">
-        <option value="theme">Assorti à la couverture</option><option value="soutenu">Assorti, plus coloré</option><option value="perso">Ma couleur…</option>
-        <option value="blanc">Blanc (économise l'encre)</option><option value="creme">Crème imprimé</option></select></label>
+        <option value="blanc">Blanc, économise l’encre</option><option value="theme">Teinté comme la couverture</option><option value="soutenu">Teinté, plus coloré</option>
+        <option value="creme">Crème</option><option value="perso">Ma couleur…</option></select></label>
       <div class="champ" id="zoneFond" style="display:none"><span>Couleur du fond</span><input type="color" id="fondCouleur" value="#fbe9e4" aria-label="Couleur du fond"><div class="aide" id="avisFond" role="status"></div></div>
-      <label class="champ"><span>Rappels du thème dans les pages</span><select id="rappels">
-        <option value="auto">Selon la couverture</option><option value="discrets">Discrets</option><option value="genereux">Généreux</option><option value="non">Aucun</option></select></label>
-      <div class="aide">Un fond imprimé utilise de l'encre ; une imprimante de bureau laisse un liseré blanc au bord.</div>
-      <label class="champ"><span>Couleurs</span><select id="theme">
-        <option value="auto">Assorties à la couverture</option><option value="marine">Marine</option><option value="sauge">Sauge</option>
-        <option value="terracotta">Terracotta</option><option value="prune">Prune</option></select></label>
+      <label class="champ"><span>Petits dessins dans les pages</span><select id="rappels">
+        <option value="auto">Selon la couverture</option><option value="discrets">Discrets</option><option value="genereux">Plus nombreux</option><option value="non">Aucun</option></select></label>
     </details>
 
-    <details><summary>Mes réglages<small>Enregistrer, retrouver ou exporter en JSON</small></summary>
-      <label class="champ"><span>Réglages enregistrés</span><select id="preset"></select></label>
-      <div class="boutons"><button id="presSave">Enregistrer les réglages actuels…</button><button id="presDel">Supprimer</button></div>
-      <div class="boutons"><button id="presShare">Partager ce modèle</button></div>
-      <p class="aide">Ce fichier contient la mise en page actuelle, sans nom, titre personnalisé, dates, image ni autres profils.</p>
-      <div class="boutons"><button id="presExp">Sauvegarde privée</button><button id="presImp">Ouvrir un fichier…</button></div>
-      <input type="file" id="presFile" aria-label="Fichier de réglages" accept=".json,application/json" hidden>
-      <p class="aide">La sauvegarde privée inclut vos textes, vos dates et tous vos profils, en clair et sans photo. Les réglages restent aussi sur cet appareil.</p>
-      <div class="aide" id="etatImport" role="status"></div>
+    <details id="maSemaine" name="tiroir"><summary>Horaires et week-end<small id="resumeHeures"></small></summary>
+      <div id="standardSemaine">
+        <div class="champ"><span>Heures affichées</span><div class="deux"><select id="h1" aria-label="Début de la journée"></select><span>à</span><select id="h2" aria-label="Fin de la journée"></select></div></div>
+        <fieldset class="choix-liste" data-pour="weekend"><legend>Samedi et dimanche</legend>
+          <label><input type="radio" name="choixWeekend" value="colonnes"><span>Comme les autres jours<small>Moins de place pour les notes</small></span></label>
+          <label><input type="radio" name="choixWeekend" value="cases"><span>En petit<small>Deux cases sous les notes</small></span></label>
+          <label><input type="radio" name="choixWeekend" value="aucun"><span>Sans week-end<small>Plus de place pour les notes</small></span></label>
+        </fieldset>
+        <select id="weekend" hidden><option value="cases">Cases</option><option value="colonnes">Colonnes</option><option value="aucun">Aucun</option></select>
+      </div>
+      <label class="champ"><span>Une ligne toutes les</span><select id="pas"></select></label>
+      <input type="checkbox" id="demi" hidden>
+      <div class="aide" role="status" id="avisPas"></div>
+      <label class="champ"><span>Mes horaires</span><select id="rythme" aria-describedby="aideRythme"><option value="standard">Les mêmes chaque jour</option><option value="fixe">Différents selon le jour</option><option value="alterne">Une semaine sur deux (A et B)</option></select></label>
+      <p class="aide" id="aideRythme">« Une semaine sur deux » convient à une garde alternée ou à des horaires tournants.</p>
+      <div id="horaires"><p class="aide">Les jours de repos disparaissent des pages. <span id="aideAlternance">La première semaine est A, la suivante B, et ainsi de suite.</span></p></div>
+      <label class="coche"><input type="checkbox" id="pause" checked><span>Griser la pause de midi</span></label>
+      <div class="deux" id="pauseHeures"><select id="p1" aria-label="Début de la pause"></select><span>à</span><select id="p2" aria-label="Fin de la pause"></select></div>
+      <select id="dens" hidden><option value="egale">Égale</option><option value="ajustee">Ajustée</option></select>
+      <label class="coche"><input type="checkbox" id="resserrer"><span>Resserrer les lignes tôt le matin et tard le soir</span></label>
     </details>
-  </div>
 
-  <div id="panel-contenu" class="tab-panel" role="tabpanel" aria-labelledby="tab-contenu" hidden>
-    <details open><summary>Période &amp; année<small>Année civile, scolaire, semestre ou trimestre</small></summary>
-      <label class="champ"><span>Année</span><select id="annee" aria-describedby="avisAnnee"></select></label>
-      <div class="aide" id="avisAnnee" role="status"></div>
-      <label class="champ"><span>Période</span><select id="periode"></select></label>
-    </details>
-
-    <details open><summary>Page de semaine<small>Horaires, week-end, notes et repères</small></summary>
-      <label class="champ"><span>Samedi et dimanche</span><select id="weekend">
-        <option value="cases">Petites cases sous les notes</option><option value="colonnes">Colonnes, notes réduites au quart</option><option value="aucun">Aucun, plus de place pour les notes</option></select></label>
-      <div class="champ"><span>Journée affichée</span><div class="deux"><select id="h1" aria-label="Début de journée"></select> à <select id="h2" aria-label="Fin de journée"></select></div></div>
-      <label class="coche"><input type="checkbox" id="demi"><span>Écrire par demi-heure<small>Repères :30 et traits pointillés</small></span></label>
-      <label class="coche"><input type="checkbox" id="pause" checked><span>Griser la pause du midi</span></label>
-      <div class="zones"><span>De</span><select id="p1" aria-label="Début de la pause"></select><span>à</span><select id="p2" aria-label="Fin de la pause"></select></div>
-      <label class="champ"><span>Fond des notes</span><select id="fond">
+    <details id="mesNotes" name="tiroir"><summary>Notes<small id="rNotes"></small></summary>
+      <label class="champ"><span>Papier des notes</span><select id="fond">
         <option value="lignes">Lignes</option><option value="points">Points</option>
         <option value="grille">Quadrillage</option><option value="blanc">Blanc</option></select></label>
+      <label class="coche"><input type="checkbox" id="todo" checked><span>Priorités et choses à faire</span></label>
+      <label class="coche"><input type="checkbox" id="mini" checked><span>Petit calendrier du mois</span></label>
+      <div class="aide" id="aideWe" role="status"></div>
+      <label class="coche"><input type="checkbox" id="rappel"><span>Case « À retenir » pour chaque jour</span></label>
       <label class="champ"><span>Phrase de la semaine</span><select id="phrase">
         <option value="aucune">Aucune</option>
-        <option value="auto" selected>Assortie à la couverture</option>
-        <option value="pro">Pro &amp; clarté (citations)</option>
-        <option value="calme">Apaisant &amp; nature (poésie)</option>
-        <option value="dictons">Dictons &amp; proverbes (saisons)</option>
-        <option value="culture">Culture &amp; anecdotes</option>
-        <option value="pop">Optimiste &amp; esprit</option></select></label>
-      <label class="coche"><input type="checkbox" id="todo" checked><span>Priorités et to-do</span></label>
-      <label class="coche"><input type="checkbox" id="mini" checked><span>Mini-calendrier du mois</span></label>
-      <div class="aide" id="aideWe" role="status"></div>
-      <label class="champ"><span>Repères de mois sur le côté</span><select id="onglets">
-        <option value="non">Aucun</option><option value="marge" selected>Dans la marge (à vérifier sur la feuille de test)</option><option value="bord">Jusqu'au bord (visible sur la tranche, à rogner)</option></select></label>
-      <label class="coche"><input type="checkbox" id="coin"><span>Coin à découper<small>Pointillé en bas, côté extérieur, sur les semaines</small></span></label>
+        <option value="auto" selected>Selon la couverture</option>
+        <option value="pro">Citations</option>
+        <option value="calme">Poésie et nature</option>
+        <option value="dictons">Dictons et proverbes</option>
+        <option value="culture">Culture et anecdotes</option>
+        <option value="pop">Bonne humeur</option></select></label>
+      <label class="champ"><span>Nom du mois sur le côté</span><select id="onglets">
+        <option value="non">Non</option><option value="marge" selected>Oui</option><option value="bord">Oui, jusqu’au bord de la feuille (à couper)</option></select></label>
+      <label class="coche"><input type="checkbox" id="coin" checked><span>Coin à découper<small>Pour retrouver la semaine en cours</small></span></label>
     </details>
 
-    <details><summary>Dans chaque jour<small>Fériés, vacances A/B/C, saints, dates perso</small></summary>
-      <label class="coche"><input type="checkbox" id="feries" checked><span>Jours fériés</span></label>
-      <label class="coche"><input type="checkbox" id="vacances" checked><span>Vacances scolaires</span></label>
+    <details id="mesDates" name="tiroir"><summary>Vacances et anniversaires<small id="rDates"></small></summary>
+      <fieldset class="choix-liste"><legend>Vacances scolaires</legend>
+        <label><input type="checkbox" id="zA"><span>Zone A<small>Lyon, Bordeaux, Grenoble, Dijon…</small></span></label>
+        <label><input type="checkbox" id="zB"><span>Zone B<small>Lille, Nantes, Rennes, Nice, Strasbourg…</small></span></label>
+        <label><input type="checkbox" id="zC"><span>Zone C<small>Paris, Toulouse, Montpellier…</small></span></label>
+      </fieldset>
+      <input type="checkbox" id="vacances" hidden>
+      <label class="coche"><input type="checkbox" id="vacLettres" checked><span>Écrire la lettre de la zone</span></label>
       <div class="aide" id="etatVac" role="status"></div>
-      <div class="zones"><span>Zones</span><label><input type="checkbox" id="zA" checked>A</label><label><input type="checkbox" id="zB" checked>B</label><label><input type="checkbox" id="zC" checked>C</label></div>
-      <label class="coche"><input type="checkbox" id="semaine" checked><span>Numéro de semaine</span></label>
+      <fieldset class="dates"><legend>Dates importantes</legend>
+        <label class="champ"><span>Quoi</span><input type="text" id="dateQuoi" maxlength="80" placeholder="Anniversaire de Léa" autocomplete="off"></label>
+        <div class="trois">
+          <label class="champ"><span>Jour</span><select id="dateJour"></select></label>
+          <label class="champ"><span>Mois</span><select id="dateMois"></select></label>
+          <label class="champ"><span>Année</span><select id="dateAnnee"></select></label>
+        </div>
+        <div class="boutons"><button type="button" id="dateAjouter">Ajouter</button></div>
+        <div class="aide" id="dateMessage" role="status"></div>
+        <ul id="listeDates"></ul>
+        <details class="interne"><summary>Coller toute une liste</summary>
+          <label class="champ"><span>Une date par ligne</span>
+            <textarea id="datesPerso" rows="4" aria-describedby="avisDatesPerso" maxlength="20000" placeholder="14/03 Anniversaire de Léa&#10;22/09/2027 Rentrée"></textarea></label>
+        </details>
+        <div class="aide" id="avisDatesPerso" role="status"></div>
+      </fieldset>
+      <label class="coche"><input type="checkbox" id="feries" checked><span>Jours fériés</span></label>
       <label class="coche"><input type="checkbox" id="fetes"><span>Fêtes<small>Saint-Valentin, fête des mères…</small></span></label>
       <label class="coche"><input type="checkbox" id="saints"><span>Saint du jour</span></label>
-      <label class="champ"><span>Dates personnelles (anniversaires, RDV…)</span>
-        <textarea id="datesPerso" rows="4" aria-describedby="avisDatesPerso" maxlength="20000" placeholder="14/03 Anniv. Marie&#10;22/09/2027 RDV dentiste"></textarea></label>
-      <div class="aide" id="avisDatesPerso" role="status">Une par ligne : <b>JJ/MM</b> (chaque année) ou <b>JJ/MM/AAAA</b>, puis le texte.</div>
+      <label class="coche"><input type="checkbox" id="semaine" checked><span>Numéro de la semaine</span></label>
     </details>
 
-    <details><summary>Calendriers &amp; objectifs<small>Page de garde, vues annuelles et mensuelles</small></summary>
-      <div class="aide">Distinguez les <b>vues annuelles</b> (début et fin de carnet) des <b>vues mensuelles</b> détaillées autour des semaines.</div>
+    <details id="mesCalendriers" name="tiroir"><summary>Calendriers en plus</summary>
       <div class="groupe">Avant les semaines</div>
-      <label class="coche"><input type="checkbox" id="garde"><span>Page de garde « Cet agenda appartient à… »<small>Coordonnées et encadré en cas de perte, en ouverture</small></span></label>
-      <div class="cal"><span class="cal-t" id="lblCour"></span><span class="cal-s">Vue annuelle complète en tête de carnet</span>
+      <label class="coche"><input type="checkbox" id="garde"><span>Page « Cet agenda appartient à… »</span></label>
+      <div class="cal"><span class="cal-t" id="lblCour"></span><span class="cal-s">Les douze mois de l’année</span>
         <select id="anneeCour" hidden><option value="aucune">Non</option><option value="mois6" selected>6 mois par page</option><option value="mois3">3 mois par page</option><option value="mois1">Grandes cases</option></select></div>
       <div class="cal" id="calDebut"><span class="cal-t" id="lblDebut"></span><span class="cal-s" id="aideDebut"></span>
         <select id="debut" hidden><option value="mois3">3 mois par page</option><option value="mois1">Grandes cases</option><option value="aucune" selected>Non</option></select></div>
       <label class="champ"><span>Pages « Objectifs »</span><select id="objectifs">
-        <option value="une" selected>Une double page avant les semaines</option><option value="trimestre">Avant chaque trimestre</option><option value="aucune">Aucune</option></select></label>
+        <option value="une" selected>Une fois, au début</option><option value="trimestre">Avant chaque trimestre</option><option value="aucune">Aucune</option></select></label>
       <div class="groupe">Après les semaines</div>
       <div class="cal" id="calFin"><span class="cal-t" id="lblFin"></span><span class="cal-s" id="aideFin"></span>
         <select id="fin" hidden><option value="mois3">3 mois par page</option><option value="mois1">Grandes cases</option><option value="aucune">Non</option></select></div>
-      <div class="cal"><span class="cal-t" id="lblSuiv"></span><span class="cal-s">Vue annuelle de l'année suivante en fin de carnet</span>
+      <div class="cal"><span class="cal-t" id="lblSuiv"></span><span class="cal-s">Les douze mois de l’année suivante</span>
         <select id="anneeSuiv" hidden><option value="aucune">Non</option><option value="mois6">6 mois par page</option><option value="mois3" selected>3 mois par page</option><option value="mois1">Grandes cases</option></select></div>
     </details>
+
+    <details id="mesChoix" name="tiroir"><summary>Enregistrer mes choix</summary>
+      <p class="aide">Vos choix restent déjà sur cet appareil. Donnez-leur un nom pour garder plusieurs agendas.</p>
+      <label class="champ"><span>Mes agendas</span><select id="preset"></select></label>
+      <div class="boutons"><button id="presSave">Enregistrer cet agenda…</button><button id="presDel">Supprimer</button></div>
+      <p class="aide">Pour changer d’appareil, enregistrez tout dans un fichier, puis ouvrez-le sur l’autre. Il contient vos textes et vos dates, sans la photo.</p>
+      <div class="boutons"><button id="presExp">Enregistrer dans un fichier</button><button id="presImp">Ouvrir un fichier…</button></div>
+      <input type="file" id="presFile" aria-label="Fichier de choix" accept=".json,application/json" hidden>
+      <p class="aide">Pour donner votre modèle à quelqu’un, sans vos textes, vos dates ni vos horaires par jour :</p>
+      <div class="boutons"><button id="presShare">Partager mon modèle</button></div>
+      <div class="aide" id="etatImport" role="status"></div>
+    </details>
+    </section>
+
+    <button class="lien" id="reinit">Tout remettre comme au début</button>
+    <footer class="reglages-pied">
+      <a href="https://github.com/Bonemast3r/agenda-semainier" target="_blank" rel="noopener">Code source</a>
+      <a href="https://github.com/Bonemast3r/agenda-semainier/issues" target="_blank" rel="noopener">Signaler une erreur</a>
+      <a href="https://buymeacoffee.com/Bonemaster" target="_blank" rel="noopener" data-umami-event="coffee-click">Offrir un café</a>
+    </footer>
   </div>
 
-  <div id="panel-impression" class="tab-panel" role="tabpanel" aria-labelledby="tab-impression" hidden>
-    <details open><summary>Format &amp; papier<small>Pages A4 spirale ou livret A3 plié</small></summary>
-      <label class="champ"><span>Impression</span><select id="mode">
-        <option value="spirale">Pages A4 (reliure spirale)</option><option value="livret">Livret A3 (feuilles pliées)</option></select></label>
-      <label class="coche"><input type="checkbox" id="reliure" checked><span>Voir la reliure à l'écran<small>Spirale ou pliure, jamais imprimée</small></span></label>
-      <label class="champ"><span>Couvertures sur papier cartonné</span><select id="carton">
-        <option value="non">Non, tout sur le même papier</option><option value="oui">Oui, avec leur verso blanc</option></select></label>
-      <label class="champ" id="zoneImprime"><span>Ce que je lance à l'impression</span><select id="imprime">
-        <option value="tout">Tout l'agenda</option><option value="couv">1. Les couvertures seules (sur carton)</option><option value="interieur">2. L'intérieur seul (papier normal)</option></select></label>
+  <div id="ecran-imprimer" hidden>
+    <button type="button" class="lien" id="retourAgenda">Revenir à mon agenda</button>
+    <h2 id="titreImprimer" class="grand" tabindex="-1">Où allez-vous l’imprimer&nbsp;?</h2>
+    <fieldset class="choix-liste" id="lieux"><legend class="invisible">Lieu d’impression</legend>
+      <label><input type="radio" name="lieu" value="maison"><span>À la maison<small id="lieuMaison"></small></span></label>
+      <label><input type="radio" name="lieu" value="magasin"><span>Dans un magasin<small>Vous donnez le fichier, il imprime et relie</small></span></label>
+      <label><input type="radio" name="lieu" value="petit"><span>À la maison, en petit format<small id="lieuPetit"></small></span></label>
+    </fieldset>
+    <h3>Comment faire</h3>
+    <ol class="etapes" id="etapes"></ol>
+    <div class="aide alerte" id="avisTirage" role="status"></div>
+
+    <details name="tiroir"><summary>Papier et reliure</summary>
+      <label class="champ"><span>Format de l’agenda</span><select id="mode">
+        <option value="spirale">Feuilles A4 à relier</option><option value="livret">Carnet à plier et agrafer</option></select></label>
+      <label class="champ" id="ligneFormat"><span>Taille du carnet fermé</span><select id="formatLivret"><option value="A4">A4, sur du papier A3</option><option value="A5">A5, sur du papier A4</option></select></label>
+      <label class="champ"><span>Couverture en papier épais</span><select id="carton">
+        <option value="non">Non, le même papier partout</option><option value="oui">Oui, avec le dos des couvertures blanc</option></select></label>
+      <label class="champ" id="zoneImprime"><span>Pages à imprimer</span><select id="imprime">
+        <option value="tout">Tout l’agenda</option><option value="couv">1. Les couvertures seules (papier épais)</option><option value="interieur">2. L’intérieur seul (papier normal)</option></select></label>
+      <label class="champ"><span>Papier des pages</span><select id="grammage"><option value="80">80 g, papier courant</option><option value="90">90 g</option><option value="100">100 g</option><option value="120">120 g</option></select></label>
+      <label class="champ" id="ligneCarton"><span>Papier de la couverture</span><select id="grammageCouv"><option value="160">160 g</option><option value="200">200 g</option><option value="250">250 g</option></select></label>
+      <label class="champ" id="ligneCap"><span>Votre agrafeuse peut agrafer</span><select id="capacite"></select></label>
+      <div class="aide" id="resumeFormat" role="status"></div>
+      <div class="aide" id="bilanReliure" role="status"></div>
+      <div class="boutons"><button id="fractionner">Passer à un carnet d’un trimestre</button></div>
+    </details>
+    <details id="exportRapide" name="tiroir"><summary>Faire plusieurs carnets</summary>
+      <label class="champ"><span>Partager l’année en</span><select id="decoupe">
+        <option value="1">Un seul carnet</option><option value="2">2 carnets</option><option value="4">4 carnets</option><option value="12">12 carnets, un par mois</option>
+      </select></label>
+      <label class="coche" id="ligneSaison" hidden><input type="checkbox" id="saisons"><span>Une couverture différente à chaque saison</span></label>
+      <p class="aide" id="detailExport"></p>
+      <div class="boutons"><button id="memphis">Essayer un carnet coloré de 3 mois</button><button id="annulerCahier" hidden>Annuler le changement</button></div>
+    </details>
+    <details name="tiroir"><summary>Marges et qualité</summary>
+      <label class="champ"><span>Bord blanc autour des pages</span><select id="marge">
+        <option value="8mm">8 mm</option><option value="10mm" selected>10 mm (conseillé)</option><option value="13mm">13 mm, si le bord est coupé</option></select></label>
+      <label class="champ"><span>Place pour la reliure</span><select id="gouttiere">
+        <option value="0mm">Aucune</option><option value="8mm" selected>8 mm</option><option value="12mm">12 mm</option></select></label>
+      <label class="coche"><input type="checkbox" id="contraste"><span>Traits plus foncés</span></label>
+      <p class="aide">Pour des traits plus fins, imprimez depuis le navigateur, sans télécharger le PDF.</p>
+      <div class="boutons"><button id="imprimer">Imprimer depuis le navigateur</button></div>
       <div class="aide aide-print" id="aide"></div>
     </details>
-
-    <details open><summary>Marges &amp; options avancées<small>Reliure, marge de sécurité, densité, zoom</small></summary>
-      <label class="coche"><input type="checkbox" id="rappel"><span>Case « À retenir » sous la date</span></label>
-      <label class="coche"><input type="checkbox" id="vacLettres" checked><span>Lettres A/B/C sur les vacances<small>Si plusieurs zones sont cochées</small></span></label>
-      <label class="champ"><span>Hauteur des lignes d'heures</span><select id="dens">
-        <option value="egale">Toutes égales</option><option value="ajustee">Resserrées tôt et tard</option></select></label>
-      <label class="champ"><span>Marge de reliure</span><select id="gouttiere">
-        <option value="0mm">Aucune</option><option value="8mm" selected>8 mm</option><option value="12mm">12 mm</option></select></label>
-      <label class="champ"><span>Marge de sécurité d'impression</span><select id="marge">
-        <option value="8mm">8 mm</option><option value="10mm" selected>10 mm (conseillée)</option><option value="13mm">13 mm</option></select></label>
-      <label class="champ"><span>Zoom de l'aperçu</span><select id="zoom">
-        <option value="fit">Ajusté à la fenêtre</option><option value="0.4">40 %</option><option value="0.6">60 %</option>
+    <details name="tiroir"><summary>Aperçu à l’écran</summary>
+      <label class="coche"><input type="checkbox" id="reliure" checked><span>Montrer la reliure<small>Elle n’est jamais imprimée</small></span></label>
+      <label class="champ" id="ligneAspect"><span>Type de reliure</span><select id="aspect"><option value="metal">Spirale en métal</option><option value="peigne">Anneaux en plastique</option></select></label>
+      <label class="champ"><span>Taille de l’aperçu</span><select id="zoom">
+        <option value="fit">Ajustée à l’écran</option><option value="0.4">40 %</option><option value="0.6">60 %</option>
         <option value="0.8">80 %</option><option value="1">100 %</option><option value="1.25">125 %</option><option value="1.5">150 %</option></select></label>
     </details>
+    <a class="standard" href="exemples/semaine.pdf" download>Télécharger une semaine d’exemple (PDF)</a>
+    <a class="standard" id="pret" download hidden></a>
+  </div>
   </div>
 
-  <button class="lien" id="reinit">Revenir aux réglages d'origine</button>
-  <footer class="reglages-pied">
-    <a href="https://github.com/Bonemast3r/agenda-semainier" target="_blank" rel="noopener">Code source libre (GPL v3)</a>
-    <a href="https://github.com/Bonemast3r/agenda-semainier/issues" target="_blank" rel="noopener">Signaler une erreur (saints, bugs)</a>
-    <a href="https://buymeacoffee.com/Bonemaster" target="_blank" rel="noopener" data-umami-event="coffee-click">Offrir un café ☕</a>
-  </footer>
+  <div class="sortie">
+    <div class="aide alerte" id="avisStockage" role="status"></div>
+    <button type="button" id="allerImprimer" class="principal">Imprimer mon agenda</button>
+    <button type="button" id="pdfDirect" class="principal" hidden><span id="libellePDF">Télécharger le PDF</span></button>
+    <button type="button" id="imprimerTest" class="test-btn" hidden>Imprimer une feuille d’essai</button>
+  </div>
 </aside>
 
 <div class="vue">
 <nav class="navvue" id="navvue" aria-label="Pages de l’agenda">
-  <div><button data-partie="couv">Couverture</button><button data-partie="garde" hidden>Garde</button><button data-partie="annee">Année</button><button data-partie="mois">Mois</button><button data-partie="objectifs">Objectifs</button><button data-partie="semaine">Semaines</button><button data-partie="finMois">Mois de fin</button><button data-partie="finAnnee">Année suivante</button><button data-partie="dates" hidden>Dates</button><button data-partie="dos">Dos</button></div>
-  <div><span id="msg" role="status"></span><span class="nav-pas"><button id="prec" aria-label="Page précédente">‹</button><span id="ou" role="status"></span><button id="suiv" aria-label="Page suivante">›</button></span><button type="button" id="mobPageMode" class="mob-seul">Double</button><button id="tout">Voir tout l'agenda</button></div>
+  <div class="bascule" role="group" aria-label="Aperçu"><button type="button" data-vue="semaine">Une semaine</button><button type="button" data-vue="couv">La couverture</button></div>
+  <button type="button" data-mob="apercu" class="mob-seul">Agrandir</button>
+  <div class="nav-detail"><span id="msg" role="status"></span><select id="allerA" aria-label="Aller à une partie de l’agenda"></select><span class="nav-pas"><button id="prec" aria-label="Page précédente">‹</button><span id="ou" role="status"></span><button id="suiv" aria-label="Page suivante">›</button></span><button type="button" id="mobPageMode" class="mob-seul">Double</button><button id="tout">Voir tout l'agenda</button></div>
 </nav>
 <main class="scene" id="scene"></main>
 <div class="scene" id="planches"></div>
@@ -216,27 +304,36 @@ if(location.hostname==="agenda-semainier.vercel.app"){
 <div id="testImpr"></div>
 
 <dialog id="galerie" aria-labelledby="galTitre">
-  <div class="gal-tete"><div><h2 id="galTitre">Choisissez votre couverture</h2><p>Les couleurs et les polices de tout l'agenda s'accordent avec elle.</p></div><button type="button" id="fermerGalerie">Fermer</button></div>
+  <div class="gal-entete">
+    <div class="gal-tete"><div><h2 id="galTitre">Les couvertures</h2><p>Chaque modèle propose ses couleurs et sa typographie pour les pages intérieures.</p></div><button type="button" id="fermerGalerie">Fermer</button></div>
+    <div id="filtresGalerie" role="group" aria-label="Collections de couvertures"></div>
+  </div>
   <div id="galContenu"></div>
 </dialog>
 <dialog id="mobAidePrint" aria-labelledby="mobPrintTitre">
-  <h2 id="mobPrintTitre">Conseils avant d'imprimer / PDF</h2>
-  <p id="mobPrintTexte"></p>
+  <h2 id="mobPrintTitre">Votre PDF</h2>
+  <div role="status" id="progres"></div>
+  <progress id="avancementPDF" aria-label="Création du PDF"></progress>
   <div class="boutons">
-    <button type="button" id="mobPrintAnnuler">Fermer</button>
-    <button type="button" id="mobPrintTest">Feuille de test</button>
-    <button type="button" id="mobPrintLancer" class="principal">Imprimer / PDF</button>
+    <button id="annulerPDF">Annuler</button>
+    <button id="mobPrintLancer" hidden>Imprimer depuis le navigateur</button>
+    <button id="fermerPDF" hidden>Fermer</button>
   </div>
 </dialog>
 
-<nav class="mob-bar" aria-label="Navigation mobile">
-  <button type="button" data-mob="apercu" aria-pressed="true">Aperçu<i class="mob-dot" aria-hidden="true"></i></button>
-  <button type="button" data-mob="reglages" aria-pressed="false">Réglages</button>
-  <button type="button" id="mobPrint" class="mob-print">PDF</button>
+<nav class="mob-bar" aria-label="Aperçu agrandi">
+  <button type="button" data-mob="reglages">Revenir à mes choix</button>
 </nav>
 
 <script src="data/calendrier.js"></script>
 <script src="js/calendrier.js"></script>
+<script src="js/fabrication.js"></script>
+<script src="js/profils.js"></script>
+<script src="js/semaines.js"></script>
+<script src="js/assemblage.js"></script>
+<script src="js/impression.js"></script>
+<script src="js/interface.js"></script>
 <script src="js/app.js"></script>
+<script src="js/telechargement.js"></script>
 </body>
 </html>
