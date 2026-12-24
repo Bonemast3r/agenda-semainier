@@ -1,0 +1,182 @@
+/* Habillage réservé à l’éditeur. Les pages papier utilisent app.css. */
+.marque{display:flex;align-items:center;gap:12px;color:var(--c1)}
+.marque h1{font-size:25px;line-height:1.2;letter-spacing:-.03em;margin:0}
+.marque p{font-size:12px;margin:3px 0 0;color:#596272}
+.onglets-reglages{background:none;border:none;border-bottom:1px solid #dcd7cb;padding:0;border-radius:0;margin:16px 0 0}
+.onglets-reglages button{padding:10px 0;border-radius:0;border-bottom:3px solid transparent;font-size:14px}
+.onglets-reglages button[aria-selected=true]{color:var(--c1);background:none;box-shadow:none;border-color:var(--c1)}
+.onglets-reglages button:hover{background:#eeeae0;color:var(--c1)}
+.options{padding-block:18px}
+.ligne-modeles{display:flex;justify-content:space-between;align-items:baseline}
+.ligne-modeles h2{margin:0;font:600 19px/1.3 var(--serif)}
+.ligne-modeles a,.reglages-pied a,.reglages .standard,.liens-sortie button,.reglages .raccourcis button{color:#384c63;font:500 13px var(--sans);text-underline-offset:3px}
+.profils{gap:10px}
+.profils button{font-size:14px;padding:9px 10px 11px;background:#fffefa}
+.profils button small{color:#515b6a;font-size:12px}
+.profils button img{width:calc(100% + 20px);margin:-9px -10px 8px}
+.profils button::before{display:none}
+.profils button[aria-pressed=true]{border-color:var(--c1);box-shadow:0 0 0 1px var(--c1)}
+.profils button[aria-pressed=true]::after{content:"✓";position:absolute;right:6px;top:6px;background:var(--c1);color:white;border-radius:50%;width:21px;text-align:center;line-height:21px}
+.raccourcis{justify-content:center;margin:5px 0 12px}
+.reglages .raccourcis button{background:none;border:none;color:var(--c1);font-weight:600}
+.raccourcis span{padding-left:4px}
+.reglages .raccourcis button:hover,.liens-sortie button:hover{text-decoration:underline}
+.reglages .tab-panel>details{padding:12px 0;margin-top:0}
+.reglages #personnaliser{border-top:1px solid #ddd7ca}
+.reglages summary{font-size:17px}
+.reglages summary small,.champ>span{font-size:12.5px;color:#525c69;letter-spacing:0}
+.reglages-pied a{font-size:12px}
+.reglages .sortie{border-top:1px solid #dbd5c9;padding-block:12px;background:#f8f6f0}
+.sortie .resume-format{padding:0;margin:0 0 10px;font-size:12.5px;justify-content:center;background:none;color:#35465a;text-align:center}
+.liens-sortie{display:flex;align-items:center;justify-content:space-evenly;gap:5px;margin-top:6px}
+.reglages .liens-sortie button,.reglages .liens-sortie .test-btn.recommande{width:auto;margin:0;padding:5px;border:none;background:none;cursor:pointer;text-decoration:underline}
+.reglages .liens-sortie .test-btn.recommande{color:#923b23}
+.options button:focus-visible,.liens-sortie button:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+.navvue [hidden]{display:none}
+.nav-pas button{font-size:21px}
+@media(min-width:901px){
+  body{grid-template-columns:clamp(332px,26vw,376px) minmax(0,1fr)}
+  .reglages{padding:0;display:flex;flex-direction:column;overflow:hidden}
+  .marque{padding:20px 22px 0}
+  .onglets-reglages{margin-inline:20px}
+  .options{overflow:auto;flex:1;scrollbar-width:thin;padding-inline:20px;overscroll-behavior:contain}
+  .reglages .sortie{padding-inline:20px;max-height:36vh;overflow:auto;flex:none}
+  .vue{background:radial-gradient(ellipse at top,#f4f2ec,#e7e4dc);min-height:100vh}
+  .navvue{padding:10px 16px}
+  .navvue div button{white-space:nowrap}
+}
+@media(max-width:900px){
+  .reglages{padding-top:18px}
+  body[data-mobile="reglages"] .reglages{display:flex;flex-direction:column}
+  .marque{order:-2}
+  .reglages .sortie{order:-1;border:none;padding-top:6px}
+  .reglages .sortie .principal{display:none}
+  .sortie .resume-format{margin:0}
+  .liens-sortie{margin:0}
+  .onglets-reglages{margin-top:0}
+  .reglages .sortie{padding-bottom:0}
+  .reglages .marque h1{font-size:23px}
+  .options{padding-bottom:12px}
+  .reglages .profils button small{font-size:clamp(11px,3vw,13px)}
+  .onglets-reglages{position:sticky;top:0;background:#f8f6f0;z-index:4}
+  .reglages .champ,.reglages details{scroll-margin-top:54px}
+}
+@media(max-height:520px) and (min-width:901px){
+  .reglages{display:block;overflow:auto}
+  .reglages .sortie{max-height:none}
+}
+
+/* Centrer le plat seul, en conservant la reliure sur son bord intérieur. */
+.scene.plat .vide{display:none}
+body[data-reliure="spirale"] .scene.plat .double:has(.droite)::after{left:0}
+body[data-reliure="spirale"] .scene.plat .double:has(.gauche)::after{left:100%}
+@media(min-width:901px) and (max-width:1280px){
+  .navvue{justify-content:center;gap:6px}
+}
+
+/* Le voile conserve le quadrillage et la couleur du papier sous le repère. */
+@media (prefers-reduced-motion:no-preference){
+  .scene .repere-modif{
+    --repere-encre:color-mix(in srgb,var(--c1) 72%,var(--c2));
+    animation:repere 2.2s ease-out;
+  }
+  @keyframes repere{
+    0%,42%{
+      box-shadow:inset 1.6mm 0 var(--repere-encre),
+        inset 0 0 0 300mm color-mix(in srgb,var(--repere-encre) 14%,transparent),
+        0 0 3mm color-mix(in srgb,var(--repere-encre) 16%,transparent);
+      outline:.45mm solid color-mix(in srgb,var(--repere-encre) 45%,transparent);
+    }
+    100%{box-shadow:inset 1.6mm 0 transparent,inset 0 0 0 300mm transparent,0 0 3mm transparent;outline:.45mm solid transparent}
+  }
+}
+.periode-choix{display:grid;grid-template-columns: minmax(94px,1fr) minmax(0,1.65fr);gap:10px}
+#panel-contenu details[open] summary small{display:none}
+#panel-contenu .champ{margin-top:9px}
+#panel-contenu .deux,#pauseHeures{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:9px;margin-left:0}
+#pauseHeures span:first-child{display:none}
+#panel-contenu .coche{padding-block:3px}
+#panel-contenu .aide{line-height:1.45}
+#galerie{background:#f6f4ee;padding-inline:max(20px,calc(50vw - 575px))}
+.gal-entete{position:sticky;top:0;z-index:4;background:#f6f4ee;border-bottom:1px solid #dcd7cb}
+.gal-tete{position:static;background:none;border:0;padding:24px 0 15px}
+.gal-tete h2{font-weight:600}
+#filtresGalerie{display:flex;flex-wrap:wrap;gap:5px;padding:3px 0 16px}
+#filtresGalerie button{padding:8px 13px;border:1px solid #d8d2c5;border-radius:20px;font:550 13px var(--sans);color:var(--c1);background:#fffdfa;cursor:pointer}
+#filtresGalerie button[aria-pressed=true]{color:white;background:var(--c1);border-color:var(--c1)}
+#filtresGalerie button:hover{border-color:var(--c1)}
+#galContenu{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 14px;padding-top:22px}
+#galContenu .vig{width:auto;box-sizing:border-box;min-width:0;padding:10px;border-radius:7px;scroll-margin-top:155px}
+#galContenu .vig.choisie{background:white;border-color:#263e54}
+.vig.choisie:after{content:"✓";position:absolute;top:18px;right:18px;padding:3px;background:#16283f;color:white;line-height:22px;width:22px;text-align:center;border-radius:50%;box-shadow:0 0 0 2px white}
+#galContenu .gal-page{width:100%;height:auto;aspect-ratio:210/297;border-radius:1px 5px 5px 1px;box-shadow:0 5px 12px #29251b1c,0 1px 3px #29251b24}
+#galContenu .gal-page .page{transform:scale(var(--gal-sc,.2394))}
+#galContenu .nom{font-size:14px;font-weight:650;color:#16283f}
+#galContenu .accord i{flex:none;width:10px;height:10px}
+#galContenu .accord b{color:#535d68;font:500 12px/1.2 var(--sans);margin-left:3px}
+@media(max-width:1050px){#galContenu{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){
+  #galContenu{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #filtresGalerie{flex-wrap:nowrap;overflow-x:auto;padding-bottom:10px}
+  #filtresGalerie button{white-space:nowrap;min-height:40px}
+  .gal-tete p{display:none}.gal-tete{padding:14px 0 8px}
+}
+@media(max-width:560px){
+  #galerie{padding-inline:12px}
+  #galContenu{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 4px;padding-top:10px}
+  #galContenu .vig{padding:6px}
+  #galContenu .accord{flex-wrap:wrap}
+  #galContenu .accord b{font-size:11px}
+  #galContenu .nom{font-size:13px}
+}
+
+/* Un format visible par calendrier, les alternatives à la demande. */
+.cal .format-cal{
+  display:flex;align-items:center;text-align:left;gap:14px;width:100%;margin-top:6px;
+  padding:7px 12px;border:1px solid #dcd6ca;border-radius:8px;
+  background:#fffdfa;color:var(--c1);font:600 14px var(--sans);cursor:pointer
+}
+.format-cal::after{content:"";margin-left:auto;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.format-cal[aria-expanded=true]::after{transform:rotate(225deg)}
+.format-cal svg{width:37px;height:52px;flex:none}
+.format-cal small{display:block;color:#546274;font:500 12px var(--sans)}
+.cal .choix{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.cal .choix button{padding:9px 3px;color:var(--c1);font-size:12px}
+.cal .choix svg{width:67px;height:94px;stroke:none;fill:none}
+.cal .choix small{font-size:11px;opacity:.8}
+.cal .choix button:hover,.cal .format-cal:hover{border-color:var(--c1)}
+.cal .cal-s{opacity:1;color:#596272}
+#mobAidePrint [hidden]{display:none}
+#avancementPDF{width:100%;height:8px;accent-color:var(--c1);margin-top:14px}
+#mobAidePrint .boutons{display:flex;gap:10px;margin-top:18px}
+#mobAidePrint button{font:600 14px var(--sans);padding:9px 16px;border:1px solid #dcd6ca;border-radius:7px;background:white;color:var(--c1);cursor:pointer}
+#mobAidePrint #fermerPDF{background:var(--c1);color:white}
+.reglages .tab-panel>details[open]>summary small{display:none}
+
+.onglets-reglages button::before{content:attr(data-etape);font-weight:500;opacity:.72;margin-right:5px}
+.guide{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:8px 20px 0;font:500 13px var(--sans);color:#445468}
+.guide button{border:0;background:transparent;color:var(--c1);font:700 13px var(--sans);padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#panel-style .ligne-modeles{display:none}
+@media(max-width:900px){
+  body[data-mobile="reglages"]{height:100dvh;grid-template-rows:clamp(110px,35dvh,350px) minmax(0,1fr) auto;overflow:hidden}
+  body[data-mobile="reglages"] .vue{display:flex;position:relative;grid-row:1;height:100%;padding:0;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse,#f8f6f0,#e6e3db)}
+  body[data-mobile="reglages"] #scene{padding:0}
+  body[data-mobile="reglages"] .navvue{position:absolute;inset:0;justify-content:center;pointer-events:none;background:none;border:0;box-shadow:none;backdrop-filter:none}
+  body[data-mobile="reglages"] .navvue>div:first-child,body[data-mobile="reglages"] .navvue :is(#tout,#msg,#mobPageMode,#ou){display:none}
+  body[data-mobile="reglages"] .nav-pas{width:100%;display:flex;justify-content:space-between;border:none;background:none;box-shadow:none}
+  body[data-mobile="reglages"] .nav-pas button{pointer-events:auto;background:#fffdfa;border-radius:50%;border:1px solid #dcd6ca}
+  body[data-mobile="reglages"] .reglages{grid-row:2;height:100%;min-height:0;padding:0;overflow:hidden}
+  body[data-mobile="reglages"] .marque{display:none}
+  body[data-mobile="reglages"] .mob-bar{position:static;grid-row:3}
+  .reglages .sortie{padding:4px 12px;max-height:12dvh;overflow:auto;flex:none}
+  .onglets-reglages{margin:0 12px}
+  .guide{padding:0 14px;border-bottom:1px solid #e6e1d7}
+  .options{min-height:0;overflow:auto;flex:1;padding:10px 16px 30px}
+  .reglages .champ,.reglages details{scroll-margin-top:6px}
+  .mob-dot{display:none!important}
+  .reglages .profils button img{max-height:82px;object-fit:contain}
+}
+@media(max-width:359px){
+  .guide,.guide button,.onglets-reglages button{font-size:12px}
+  .guide{padding-inline:10px}
+}

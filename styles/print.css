@@ -37,3 +37,6 @@
   body[data-imprime="couv"] .p-int, body[data-imprime="interieur"] .p-couv{display:none !important}
   .double .p-fin,.feuille.p-fin{break-after:auto !important}
 }
+@media print{
+  body[data-a5] .feuille,body[data-a5] .test-feuille{zoom:.707;width:420mm;height:297mm}
+}

@@ -8,6 +8,7 @@ const PERIODES = {
   "S1":["Premier semestre",0,5],"S2":["Deuxième semestre",6,11],"A":["Année complète",0,11],
   "SC":["Année scolaire (sept. → août)",8,7]
 };
+MOIS.forEach((nom,i)=>{PERIODES["M"+(i+1)]=[nom,i,i];});
 const estScolaire = () => O.periode==="SC";
 const anneeFin = () => O.annee + (estScolaire()?1:0);
 const libAnnee = () => estScolaire() ? `${O.annee}–${O.annee+1}` : String(O.annee);
@@ -41,7 +42,7 @@ function vacZone(d,z){
   return null;
 }
 /* le ruban n'existe que pour les semaines où une zone choisie est en vacances (même hauteur sur les 2 pages de la double page) */
-const semaineAvecVac = l => O.vacances && (O.weekend==="aucun"?[0,1,2,3,4]:[0,1,2,3,4,5,6]).some(i=>zonesChoisies().some(z=>vacZone(plusJours(l,i),z)));
+const semaineAvecVac = l => O.vacances && (O.rythme==="standard"&&O.weekend==="aucun"?[0,1,2,3,4]:[0,1,2,3,4,5,6]).some(i=>zonesChoisies().some(z=>vacZone(plusJours(l,i),z)));
 const hauteurVac = () => O.vacActif ? 4.6 : 0;   // mm
 const zonesEnVac = d => zonesChoisies().filter(z=>vacZone(d,z));
 const classeVac = zs => zs.length===zonesChoisies().length ? "tout" : "part";
@@ -77,19 +78,6 @@ const avecCoin = html => !O.coin ? html
 const page = (num, extra, inner) =>
   `<section class="page ${num%2?'droite':'gauche'} ${extra||''}">${inner}<div class="pied">${num}</div></section>`;
 
-function heures(){
-  let s="";
-  for(let h=O.h1;h<O.h2;h++) s+=`<div class="h${h===O.h1?' premiere':''}${O.pause&&h>=O.p1&&h<O.p2?' midi':''}${O.demi?' demi':''}"></div>`;
-  return s;
-}
-/* hauteur relative de chaque ligne : 1 dans la journée (8 h–19 h), 0,6 tôt le matin et tard le soir */
-const poidsHeures = () => { const r=[]; for(let h=O.h1;h<O.h2;h++) r.push(((O.dens==="ajustee"&&(h<8||h>19))?0.6:1)+"fr"); return r.join(" "); };
-function colonneHeures(){
-  const v="<div></div>";
-  let s=`<div class="jour hcol" style="${lignes()}">${v}${hauteurVac()?v:""}${(avecEvt()||O.saints)?v:""}${O.rappel?v:""}`;
-  for(let h=O.h1;h<O.h2;h++) s+=`<div class="h"><b>${h}</b>${O.demi?"<s>30</s>":""}</div>`;
-  return s+"</div>";
-}
 const avecEvt = () => O.feries||O.fetes||aDatesPerso();
 const hauteurInfo = () => 4.4;          // mm : une seule ligne
 const lignes = () => `grid-template-rows:11mm ${hauteurVac()?hauteurVac()+'mm ':''}${(avecEvt()||O.saints)?hauteurInfo()+'mm ':''}${O.rappel?'auto ':''}${poidsHeures()}`;
@@ -120,7 +108,7 @@ function annexesDates(premiere){
     if(!liste.length) continue;
     total+=liste.length;
     const k=cle(d),e=evenements(d.getFullYear());
-    const masque=O.weekend==="aucun"&&[0,6].includes(d.getDay());
+    const masque=jourAbsent(d);
     const autre=(O.feries&&e.f[k])||(O.fetes&&e.t[k]);
     if(!masque&&!autre&&liste.length===1&&mesure.measureText("★ "+liste[0]).width*2.5/100<33) continue;
     renvoisDates.set(iso(d),premiere+Math.floor(lignes.length/30));
@@ -167,14 +155,14 @@ function colonneJour(d, nom, suite, premier){
   const info=(avecEvt()||O.saints)?`<div class="info">${infoJour(d)}</div>`:"";
   const rap=O.rappel?`<div class="rappel">À retenir</div>`:"";
   const m=d.getDate()===1?`<small>${MOIS[d.getMonth()].slice(0,4).toLowerCase()}.</small>`:"";
-  return `<div class="jour" style="${lignes()}"><div class="tete"><span class="num">${d.getDate()}</span><span class="nom">${nom}</span>${m}</div>${vacJour(d,suite,premier)}${info}${rap}${heures()}</div>`;
+  return `<div class="jour" data-jour="${d.getDay()}" style="${lignes()}"><div class="tete"><span class="num">${d.getDate()}</span><span class="nom">${nom}</span>${m}</div>${vacJour(d,suite,premier)}${info}${rap}${heures(d)}</div>`;
 }
 
 function enteteSemaine(lundi){
-  const finSem=plusJours(lundi,O.weekend==="aucun"?4:6), m1=MOIS[lundi.getMonth()], m2=MOIS[finSem.getMonth()];
+  const finSem=plusJours(lundi,O.rythme==="standard"&&O.weekend==="aucun"?4:6), m1=MOIS[lundi.getMonth()], m2=MOIS[finSem.getMonth()];
   const an1=lundi.getFullYear(), an2=finSem.getFullYear();
   const mois = m1===m2 ? `${m1} ${an1}` : `${m1}${an1!==an2?" "+an1:""} — ${m2} ${an2}`;
-  return `<div class="entete"><span class="sem">${O.semaine?'Semaine '+semaineISO(lundi):''}</span><span class="mois">${mois}</span></div>`;
+  return `<div class="entete"><span class="sem">${O.semaine?'Semaine '+semaineISO(lundi):''}${O.rythme==='alterne'?' · '+cycleDu(lundi):''}</span><span class="mois">${mois}</span></div>`;
 }
 
 /* mois d'une semaine : celui de son jeudi, sans sortir de la période (onglet et mini-calendrier concordent) */
@@ -219,9 +207,9 @@ function citationSemaine(lundi){
 
 const lignesNum = k => Array.from({length:k},(_,i)=>`<div class="lc"><em>${i+1}</em></div>`).join("");
 const todoSemaine = () => O.todo ? `<div class="todo"><div><h5>Priorités</h5>${lignesNum(3)}</div><div><h5>À faire</h5>${lignesCase(6)}</div></div>` : "";
-const pageGauche = (n,l) => { O.vacActif=semaineAvecVac(l); return page(n,"", enteteSemaine(l)+
+const pageGauche = (n,l) => { if(O.rythme!=="standard") return pageRythme(n,l,false); O.vacActif=semaineAvecVac(l); return page(n,"", enteteSemaine(l)+
   `<div class="jours">${colonneHeures()}${[0,1,2,3].map(i=>colonneJour(plusJours(l,i),JOURS[i],i<3,i===0)).join("")}</div>`); };
-const pageDroite = (n,l) => { O.vacActif=semaineAvecVac(l); return page(n,"", enteteSemaine(l)+
+const pageDroite = (n,l) => { if(O.rythme!=="standard") return pageRythme(n,l,true); O.vacActif=semaineAvecVac(l); return page(n,"", enteteSemaine(l)+
   (O.weekend==="colonnes"
   ? `<div class="jours" style="grid-template-columns:7mm repeat(4,1fr)">${colonneHeures()}${colonneJour(plusJours(l,4),"Vendredi",true,true)}${colonneJour(plusJours(l,5),"Samedi",true,false)}${colonneJour(plusJours(l,6),"Dimanche",false,false)}
      <div class="notes etroit" style="grid-column:span 1"><div class="notes-tete">Notes</div><div class="points f-${O.fond}"></div>${citationSemaine(l)}</div></div>`
@@ -417,15 +405,15 @@ let SVG_UID=0;
 function couverture(n, lazy=false){
   const [nomRaw,m1,m2]=PERIODES[O.periode], nom=nomRaw.replace(/ \(.*\)$/,""), anTxt=libAnnee();
   const titre=`<div><div class="coll">${txt(O.collection)}</div><h1 style="font-size:${Math.min(21,230/(O.titre.length+anTxt.length+1)).toFixed(1)}mm">${txt(O.titre).toUpperCase()} ${anTxt}</h1><div class="per">${nom}</div></div>`;
-  const dates=`<div class="dates">${estScolaire()?`${MOIS[m1]} ${O.annee} — ${MOIS[m2]} ${O.annee+1}`:`${MOIS[m1]} — ${MOIS[m2]}`}</div>`;
+  const dates=`<div class="dates">${estScolaire()?`${MOIS[m1]} ${O.annee} — ${MOIS[m2]} ${O.annee+1}`:m1===m2?MOIS[m1]:`${MOIS[m1]} — ${MOIS[m2]}`}</div>`;
   if(IMAGES_ABSENTES.has(O.couv)) return couvGeo(n,"geo3");   // le choix reste mémorisé
   const imageFixe=O.couv in IMAGES;
   const src = imageFixe ? IMAGES[O.couv] : O.couv==="perso" ? IMAGE_PERSO : "";
   if(imageFixe || O.couv==="perso"){
-    if(!src) return page(n,"couverture",`${titre}<div class="fleurs vide-img">Choisissez une image<br>dans le panneau de réglages</div>${dates}`);
+    if(!src) return couvGeo(n,"geo3");
     const attrImg=`${imageFixe?` data-img-couv="${O.couv}"`:""}${lazy?' loading="lazy"':""}`;
-    if(imageFixe || O.imgmode==="pleine") return page(n,"couv-image",`<img src="${src}" alt=""${attrImg}>${IMAGES_TEXTE[O.couv]?IMAGES_TEXTE[O.couv]():""}`);
-    return page(n,"couverture",`${titre}<div class="fleurs"><img src="${src}" alt=""${attrImg}></div>${dates}`);
+    if(imageFixe || O.imgmode==="pleine") return page(n,"couv-image",`<img src="${txt(src)}" alt=""${attrImg}>${IMAGES_TEXTE[O.couv]?IMAGES_TEXTE[O.couv]():""}`);
+    return page(n,"couverture",`${titre}<div class="fleurs"><img src="${txt(src)}" alt=""${attrImg}></div>${dates}`);
   }
   if(O.couv.startsWith("geo")) return couvGeo(n,O.couv);
   if(O.couv==="grille") return couvGrille(n);
@@ -552,7 +540,7 @@ function titreSVG({x,y,l,t,couleur,poids=500,famille="sans",ecart=t*.6,ancre="st
   const gauche=ancre==="end"?x+l-total:ancre==="middle"?x+(l-total)/2:x;
   return `<text class="cg-titre" x="${gauche}" y="${y}" font-family="${POLICES[famille].replace(/"/g,"'")}" font-weight="${poids}" font-size="${corps}" letter-spacing="${esp}" fill="${couleur}">${txt(mot)}</text>`;
 }
-const periodeCouv=()=>{ const [nom,m1,m2]=PERIODES[O.periode], n=nom.replace(/ \(.*\)$/,""); return estScolaire()?`${n} · ${MOIS[m1]} ${O.annee} — ${MOIS[m2]} ${O.annee+1}`:`${n} · ${MOIS[m1]} — ${MOIS[m2]}`; };
+const periodeCouv=()=>{ const [nom,m1,m2]=PERIODES[O.periode], n=nom.replace(/ \(.*\)$/,""); if(m1===m2) return n; return estScolaire()?`${n} · ${MOIS[m1]} ${O.annee} — ${MOIS[m2]} ${O.annee+1}`:`${n} · ${MOIS[m1]} — ${MOIS[m2]}`; };
 const anneeSVG=(x,y,t,l,couleur,famille,poids,extra="")=>
   `<text x="${x}" y="${y}" font-family="${POLICES[famille]}" font-weight="${poids}" font-size="${estScolaire()?(t*0.62).toFixed(1):t}" fill="${couleur}" textLength="${l}" lengthAdjust="spacingAndGlyphs" ${extra}>${libAnneeCourt()}</text>`;
 /* page de couverture dessinée : un SVG plein format, puis les petites lignes de texte */
@@ -907,6 +895,9 @@ const fondTheme=couv=>({aqua1:"#f5efe6",popgrille:"#ffffff",diagonales:"#f5f6ee"
   folklune:"#f8f0dc",folk:"#fcf5e1",nuit:"#f8f2e2",retro:"#f9edd1",foret:"#f8f5ec"})[IMAGES_ABSENTES.has(couv)?"geo3":couv]||"#fbfaf6";
 /* déclarations CSS du fond choisi (vide pour blanc et crème) : le grisé et les lignes sont recalculés d'après ce papier */
 function fondPages(couv){
+  return fondPapier(couv)+(O.contraste?";--ligne:color-mix(in srgb,var(--c1) 43%,var(--papier));--doux:#40485a":"");
+}
+function fondPapier(couv){
   const choisi=O.papier;
   if(choisi!=="theme"&&choisi!=="soutenu"&&choisi!=="perso") return "";
   const f=choisi==="perso" ? O.fondCouleur : choisi==="soutenu" ? `color-mix(in srgb,var(--c2) 11%,${fondTheme(couv)})` : fondTheme(couv);
@@ -1220,71 +1211,13 @@ function pageMois3(n,g){
   return page(n,"",`<div class="entete"><span class="sem">Vue des mois</span><span class="mois">${etiquetteMois(g)}</span></div>${O.vacances&&zonesChoisies().length?`<div class="leg${vac?"":" creuse"}">${legendeVac()}</div>`:""}<div class="lms${g.length>3?" n6":""}">${cols}</div>`);
 }
 
-/* ============ Assemblage ============ */
-/* une année entière, au choix : 2 pages (6 mois), 4 pages (3 mois) ou 12 pages (1 mois, grande grille) */
-function vueAnnee(y,mode,c,ong=true){
-  const ms=listeMoisAnnee(y);
-  if(mode==="mois6") c.push(n=>pageMois3(n,ms.slice(0,6)), n=>pageMois3(n,ms.slice(6,12)));
-  if(mode==="mois3") for(let i=0;i<12;i+=3) c.push(n=>pageMois3(n,ms.slice(i,i+3)));
-  if(mode==="mois1") ms.forEach(([yy,m])=>c.push(n=>pageMois(n,yy,m,ong)));
-}
-
-let SECTIONS={}, SEG=[], NB=0, DEPART={};   // première page de chaque partie et tronçons successifs, pour l'aperçu ciblé
-function construire(){
-  const [debut,fin]=bornesPeriode();
-  const c=[n=>couverture(n)];
-  SECTIONS={couv:0}; SEG=[[0,"couv"]];
-  const partie=nom=>{ SEG.push([c.length,nom]); if(SECTIONS[nom]===undefined) SECTIONS[nom]=c.length; };
-  const carton=O.carton==="oui", blanche=n=>page(n,"blanche","");
-  if(carton||O.garde){
-    c.push(blanche);
-    if(O.garde){ partie("garde"); c.push(n=>pageGarde(n)); }
-    else c.push(n=>pageNotes(n));
-  }
-  const vueMois=(liste,mode,ong=true)=>{
-    if(mode==="mois1") liste.forEach(([y,m])=>c.push(n=>pageMois(n,y,m,ong)));
-    if(mode==="mois3") for(let i=0;i<liste.length;i+=3){ const g=liste.slice(i,i+3); c.push(n=>pageMois3(n,g)); }
-  };
-  if(O.anneeCour!=="aucune"){ partie("annee"); vueAnnee(O.annee,O.anneeCour,c,true); }   // toute l'année avant les mois
-  DEPART.debut=c.length;
-  if(O.debut!=="aucune"){
-    partie("mois");
-    vueMois(moisPeriode(),O.debut,true);
-    if((c.length-1)%2) c.push(n=>pageNotes(n));        // garde les semaines à gauche / à droite
-  }
-  // une double page « objectifs + notes » : deux pages, la parité des semaines ne change pas
-  const objectifs=label=>{ partie("objectifs"); c.push(n=>pageObjectifs(n,label), n=>pageNotes(n)); };
-  if(O.objectifs==="une") objectifs();
-  let trimestre=0;
-  for(let l=lundiDe(debut); l<=fin; l=plusJours(l,7)){
-    if(O.weekend==="aucun"&&plusJours(l,4)<debut) continue;
-    const lu=new Date(l), ref=moisRef(lu), m=ref.getMonth(), t=Math.floor((estScolaire()?(m+4)%12:m)/3)+1;
-    if(O.objectifs==="trimestre" && t!==trimestre) objectifs(`Trimestre ${t} · ${libAnnee()}`);
-    trimestre=t;
-    partie("semaine");
-    c.push(n=>avecCoin(avecOnglet(pageGauche(n,lu),m)), n=>avecCoin(avecOnglet(pageDroite(n,lu),m)));
-  }
-  DEPART.fin=c.length;
-  if(O.fin!=="aucune" && moisSuivants().length){ partie("finMois"); vueMois(moisSuivants(),O.fin,true); if((c.length-1)%2) c.push(n=>pageNotes(n)); }
-  if(O.anneeSuiv!=="aucune"){ if((c.length+1)%2) c.push(n=>pageNotes(n)); partie("finAnnee"); vueAnnee(O.annee+1,O.anneeSuiv,c,false); }
-  const annexes=annexesDates(c.length+1);
-  if(annexes.length){ partie("dates"); c.push(...annexes); }
-  if((c.length+(carton?2:1))%4) partie("notes");     // le complément n'appartient à aucun calendrier
-  while((c.length+(carton?2:1))%4) c.push(n=>pageNotes(n));
-  if(carton) c.push(blanche);
-  partie("dos");
-  c.push(n=>dosCouv(n));
-  NB=c.length;
-  DECOR_SLOT=0;
-  return c.map((f,i)=>avecDecor(f(i+1),i+1));
-}
-
 /* ============ Aperçu ciblé : une double page à la fois (ou 1 page sur mobile), qui saute à ce qu'on modifie ============ */
 const NOMS={couv:"Couverture",garde:"Garde",annee:"Année",mois:"Mois",objectifs:"Objectifs",semaine:"Semaines",finMois:"Mois de fin",finAnnee:"Année suivante",dates:"Dates",dos:"Dos"};
 const MQ_MOB=matchMedia("(max-width:900px)");
 let TOUT=false, BLOC=0, VUS=[0], REPERE={partie:"couv",decalage:0,groupe:false,page:0}, MOB_SIMPLE=true;
 const estMobile=()=>MQ_MOB.matches;
-const estMobileSimple=()=>estMobile()&&MOB_SIMPLE&&!TOUT;
+const apercuIntegre=()=>estMobile()&&document.body.dataset.mobile==="reglages"&&!TOUT;
+const estMobileSimple=()=>apercuIntegre()||(estMobile()&&MOB_SIMPLE&&!TOUT);
 const CALENDRIERS=["annee","mois","finMois","finAnnee"];   // montrés avec toutes leurs pages d'un coup
 const blocs=()=>[...el("scene").children];
 const blocDe=i=>Math.max(0,blocs().findIndex(b=>b.querySelector(`[data-i="${i}"]`)));
@@ -1310,18 +1243,19 @@ function montrer(k,i,groupe){
     delete document.body.dataset.mobPage;
     const nums=VUS.flatMap(pagesDuBloc).map(x=>x+1);
     el("ou").textContent=TOUT
-      ? (O.mode==="livret"?`${NB/4} feuilles A3`:`${NB} pages`)
+      ? (O.mode==="livret"?`${NB/4} feuilles ${papierLivret()}`:`${NB} pages`)
       : `${nums.length>1?"Pages":"Page"} ${nums[0]}${nums.length>1?"–"+nums.at(-1):""} / ${NB}`;
     el("prec").disabled=TOUT||VUS[0]===0; el("suiv").disabled=TOUT||VUS[VUS.length-1]===b.length-1;
   }
   el("tout").textContent=estMobile()?(TOUT?"Aperçu":"Tout voir"):(TOUT?"Revenir à l'aperçu":"Voir tout l'agenda");
   const btnMode=el("mobPageMode");
   if(btnMode){ btnMode.textContent=MOB_SIMPLE?"Double":"1 page"; btnMode.hidden=TOUT; }
+  el("scene").classList.toggle("plat",!TOUT&&(p==="couv"||p==="dos"));
   REPERE={partie:p,decalage:Math.max(0,i-SECTIONS[p]),groupe:!!groupe,page:i};
   document.querySelectorAll("[data-partie]").forEach(x=>{
     const actif=x.dataset.partie===p;
     x.disabled=SECTIONS[x.dataset.partie]===undefined;
-    if(x.dataset.partie==="dates") x.hidden=x.disabled;
+    x.hidden=x.disabled;
     x.classList.toggle("actif",actif);
     if(actif) x.setAttribute("aria-current","page"); else x.removeAttribute("aria-current");
     if(actif&&estMobile()){
@@ -1336,16 +1270,32 @@ function suivant(){ if(TOUT) return; if(estMobileSimple()){ if(REPERE.page<NB-1)
 function allerPage(i){ montrer(blocDe(i),i,CALENDRIERS.includes(partieDe(i))); if(TOUT) blocs()[BLOC].scrollIntoView({block:"center"}); else window.scrollTo(0,0); }
 
 /* calendriers : on choisit une présentation sur un dessin, la liste déroulante cachée garde la valeur */
-const DESSINS=(()=>{
-  const svg=d=>`<svg viewBox="0 0 30 40" aria-hidden="true">${d}</svg>`;
-  const feuille='<rect x=".5" y=".5" width="29" height="39" rx="1.5"/>';
-  const colonnes=n=>{ const w=24/n; let d=feuille; for(let i=0;i<n;i++){ const x=3+i*w; d+=`<path class="t" d="M${x} 6h${w-1.2}"/>`; for(let y=11;y<=35;y+=3) d+=`<path d="M${x} ${y}h${w-1.2}"/>`; } return svg(d); };
-  let grille=feuille+'<path class="t" d="M3 6h14"/>';
-  for(let y=12;y<=36;y+=6) grille+=`<path d="M3 ${y}h24"/>`;
-  for(let x=3;x<=27;x+=4) grille+=`<path d="M${x} 12v24"/>`;
-  return {aucune:svg('<rect x=".5" y=".5" width="29" height="39" rx="1.5" stroke-dasharray="2 2"/>'),mois6:colonnes(6),mois3:colonnes(3),mois1:svg(grille)};
-})();
-const NOM_DESSIN={aucune:"Aucun",mois6:"6 mois par page",mois3:"3 mois par page",mois1:"Grandes cases"};
+const NOM_DESSIN={aucune:"Sans calendrier",mois6:"6 mois par page",mois3:"3 mois par page",mois1:"1 mois par page"};
+function miniatureCalendrier(v){
+  const svg=d=>`<svg viewBox="0 0 84 118" aria-hidden="true">${d}</svg>`;
+  if(v==="aucune") return svg('<rect x="1" y="1" width="82" height="116" rx="4" fill="none" stroke="#ada99f" stroke-dasharray="5 4"/><path d="M29 59h26" stroke="currentColor" stroke-width="3"/>');
+  let d='<rect x=".5" y=".5" width="83" height="117" rx="3" fill="#fffefb" stroke="#d3cfc5"/><path stroke="currentColor" stroke-width="3" d="M6 8h30 M66 8h12"/>';
+  if(v==="mois1"){
+    d+='<path stroke="currentColor" stroke-width="5" d="M6 16h72"/>';
+    for(let i=0;i<35;i++){
+      const x=6+(i%7)*10.3, y=20+Math.floor(i/7)*18;
+      d+=`<rect x="${x}" y="${y}" width="10.3" height="18" stroke="#c7c9cd" stroke-width=".6" fill="${i%7>4?"#f5ede6":"white"}"/><circle cx="${x+2.5}" cy="${y+3}" r="1" fill="currentColor"/>`;
+    }
+  }else{
+    const n=v==="mois6"?6:3;
+    for(let i=0;i<n;i++){
+      const x=6+i*72/n, w=72/n-1.6;
+      d+=`<rect x="${x}" y="15" width="${w}" height="5" fill="currentColor"/>`;
+      for(let j=0;j<31;j++){
+        const y=21+j*2.9;
+        if((i*3+j)%7>4) d+=`<rect x="${x}" y="${y}" width="${w}" height="2.9" fill="#eccbb9"/>`;
+        d+=`<path d="M${x} ${y+2.8}h${w}" stroke="#c4cbd0" stroke-width=".5"/><path d="M${x} ${y+1.4}h2" stroke="currentColor"/>`;
+      }
+    }
+  }
+  return svg(d);
+}
+const DESSINS=Object.fromEntries(Object.keys(NOM_DESSIN).map(v=>[v,miniatureCalendrier(v)]));
 const IDS_CAL=["anneeCour","debut","fin","anneeSuiv"];
 function creerChoix(){
   IDS_CAL.forEach(id=>{
@@ -1358,7 +1308,22 @@ function creerChoix(){
       b.addEventListener("click",e=>{ if(e.detail) b.blur(); sel.value=v; sel.dispatchEvent(new Event("change")); });
       d.append(b);
     });
-    sel.after(d);
+    const ouvrir=document.createElement("button");
+    ouvrir.type="button"; ouvrir.className="format-cal";
+    d.id="formats-"+id;
+    ouvrir.setAttribute("aria-controls",d.id);
+    function deplier(actif){
+      d.hidden=!actif;
+      ouvrir.setAttribute("aria-expanded",String(actif));
+    }
+    deplier(false);
+    ouvrir.onclick=()=>deplier(d.hidden);
+    d.addEventListener("click",e=>{
+      if(!e.target.closest("button")) return;
+      deplier(false);
+      ouvrir.focus({preventScroll:true});
+    });
+    sel.after(ouvrir,d);
   });
 }
 let STATUT_VAC="Copie intégrée. Vérification des dates en cours…";
@@ -1368,7 +1333,7 @@ function majAvisVacances(){
   const limite=zones.map(z=>VACANCES.filter(v=>v[0]===z).reduce((max,v)=>v[3]>max?v[3]:max,"")).sort()[0];
   const fm=d=>d.split("-").reverse().join("/");
   const dernierMois=estScolaire()?7:11;
-  let finAffichee=plusJours(lundiDe(fin),O.weekend==="aucun"?4:6);
+  let finAffichee=plusJours(lundiDe(fin),O.rythme==="standard"&&O.weekend==="aucun"?4:6);
   if(O.anneeCour!=="aucune"||O.fin!=="aucune"||O.anneeSuiv!=="aucune"){
     const an=anneeFin()+(O.anneeSuiv==="aucune"?0:1);
     const finCalendrier=new Date(an,dernierMois+1,0);
@@ -1376,9 +1341,12 @@ function majAvisVacances(){
   }
   let avert="";
   if(O.vacances&&zones.length&&iso(finAffichee)>limite){
-    const cible=iso(debut)>limite?"Aucune date de vacances disponible pour cette période."
-      :iso(fin)<=limite?"Le calendrier complémentaire est partiel.":"Les vacances ne couvrent pas toute la période.";
-    avert=`${cible} Dernière date connue pour les zones choisies, le ${fm(limite)}.`;
+    const suite=O.anneeSuiv!=="aucune"?"le calendrier de l’année suivante":"les pages après la période choisie";
+    avert=iso(debut)>limite
+      ?`Vacances scolaires indisponibles pour cette période. Dernière date connue pour les zones choisies le ${fm(limite)}.`
+      :iso(fin)<=limite
+        ?`Sur ${suite}, les vacances scolaires sont indiquées jusqu’au ${fm(limite)}.`
+        :`Les dates des vacances scolaires sont disponibles jusqu’au ${fm(limite)} pour les zones choisies.`;
   }
   el("avisAnnee").textContent=avert;
   el("avisAnnee").classList.toggle("alerte",!!avert);
@@ -1398,14 +1366,13 @@ function majCalendriers(){
   const entiere=O.periode==="A"||scol, double=O.anneeCour!=="aucune";
   if(entiere&&double) NOMS.mois=`${anCur}, 2e vue`;
   document.querySelector('[data-partie="mois"]').textContent=NOMS.mois;
-  el("lblDebut").textContent=!entiere?`Mois avant les semaines (${NOMS.mois})`:`Mois détaillés ${anCur} (avant les semaines)`;
-  el("lblFin").textContent=`Mois après les semaines (${NOMS.finMois})`;
+  el("lblDebut").textContent=entiere?`Mois détaillés ${anCur}`:NOMS.mois;
+  el("lblFin").textContent=NOMS.finMois;
   const rest=moisSuivants().length;
   el("calFin").hidden=!rest;
   document.querySelector('[data-partie="finMois"]').hidden=!rest;
-  el("aideDebut").textContent=!double?"Détail mois par mois juste avant les semaines":entiere?"Vue plus détaillée (utile en « Grandes cases » pour noter vos rendez-vous)."
-    :O.debut!=="aucune"?"Ces mois apparaîtront aussi en détail juste avant les semaines.":"Détail mois par mois juste avant les semaines";
-  el("aideFin").textContent=`Pour finir ${O.annee} en colonnes ou grandes cases après la dernière semaine`;
+  el("aideDebut").textContent=double?"En plus de la vue annuelle":"Les mois de la période choisie";
+  el("aideFin").textContent="Les mois restants de "+O.annee;
   majAvisVacances();
   const nb={anneeCour:12,debut:moisPeriode().length,fin:rest,anneeSuiv:12}, parPage={mois6:6,mois3:3,mois1:1};
   IDS_CAL.forEach(id=>el(id).parentElement.querySelectorAll(".choix button").forEach(b=>{
@@ -1413,12 +1380,21 @@ function majCalendriers(){
     b.setAttribute("aria-pressed",O[id]===v);
     const notes=n&&(id==="debut"||id==="fin")&&(DEPART[id]+n-1)%2;
     b.querySelector("small").textContent=n?`${n} page${n>1?"s":""}${notes?" + Notes":""}`:"";
+    if(O[id]===v){
+      const ouvrir=el(id).parentElement.querySelector(".format-cal");
+      if(ouvrir.dataset.v!==v){
+        ouvrir.dataset.v=v;
+        ouvrir.innerHTML=DESSINS[v]+"<span>"+NOM_DESSIN[v]+"<small></small></span>";
+      }
+      ouvrir.querySelector("small").textContent=b.querySelector("small").textContent;
+      ouvrir.setAttribute("aria-label",el(id).parentElement.querySelector(".cal-t").textContent+" · "+ouvrir.textContent);
+    }
   }));
 }
 
 /* quelle partie montrer quand on touche un réglage, et quoi y surligner */
-const VERS={annee:["couv",".couverture, .couv-geo, .couv-forme"],periode:["couv",".couverture, .couv-geo, .couv-forme"],
-  couv:["couv"],imgmode:["couv"],theme:[null],papier:[null],fondCouleur:[null],titre:["couv","h1, .cg-titre"],collection:["couv",".coll"],
+const VERS={annee:["couv"],periode:["couv"],
+  couv:["couv"],imgmode:["couv"],theme:["semaine"],papier:["semaine"],fondCouleur:["semaine"],contraste:["semaine",".hcol"],aspect:["semaine"],reliure:["semaine"],formatLivret:["semaine"],titre:["couv","h1, .cg-titre"],collection:["couv",".coll"],
   mode:["couv"],carton:["couv"],imprime:["couv"],gouttiere:["semaine"],marge:["semaine"],
   debut:["mois"],anneeCour:["annee"],garde:["garde",".garde"],objectifs:["objectifs"],fin:["finMois"],anneeSuiv:["finAnnee"],
   h1:["semaine",".hcol"],h2:["semaine",".hcol"],dens:["semaine",".hcol"],demi:["semaine",".h.demi"],pause:["semaine",".h.midi"],p1:["semaine",".h.midi"],p2:["semaine",".h.midi"],
@@ -1426,10 +1402,24 @@ const VERS={annee:["couv",".couverture, .couv-geo, .couv-forme"],periode:["couv"
   onglets:["semaine",".onglet"],coin:["semaine",".coin"],
   feries:["jours",".ferie"],fetes:["jours",".fete"],saints:["jours",".saint"],datesPerso:["jours",".perso-evt"],semaine:["jours",".sem, .sm, .msem"],
   vacances:["vac",".vac i, .lt .vz, .leg:not(.creuse) .vz, .mv i"],zA:["vac",".vac i, .lt .vz, .leg:not(.creuse) .vz, .mv i"],zB:["vac",".vac i, .lt .vz, .leg:not(.creuse) .vz, .mv i"],zC:["vac",".vac i, .lt .vz, .leg:not(.creuse) .vz, .mv i"],vacLettres:["vac",".vac i, .lt .vz, .leg:not(.creuse) .vz, .mv i"]};
-function cibler(id){
+function cibler(id,avecRepere=true){
   el("msg").textContent="";
-  const v=VERS[id]; if(!v) return;
+  const horaire=champsHoraires.includes(id);
+  const v=VERS[horaire||id==="pas"||id==="rythme"?"h1":id]; if(!v) return;
   let [partie,quoi]=v;
+  if(horaire){
+    const cycle=id.at(-2), jour=(Number(id.at(-1))+1)%7;
+    // Une double page d’objectifs peut séparer deux semaines.
+    const semaines=SEG.filter(([,nom])=>nom==="semaine").map(([i])=>i);
+    const actif=semaines.findIndex(i=>REPERE.page===i||REPERE.page===i+1);
+    const parite=cycle==="B"?1:0;
+    if(!TOUT&&(actif<0||actif%2!==parite&&O.rythme==="alterne")) allerPage(semaines[parite]);
+    quoi=`.jour[data-jour="${jour}"]`;
+  }
+  // La zone Notes englobe les cases du week-end. Cibler uniquement les cases.
+  if(id==="weekend"&&O.weekend==="cases") quoi=".wes";
+  const colonnesWeekend=id==="weekend"&&O.weekend==="colonnes";
+  if(colonnesWeekend) quoi='.jour[data-jour="6"], .jour[data-jour="0"]';
   const visibles=()=>blocs().filter((b,j)=>TOUT||VUS.includes(j));
   const present=()=>quoi && !TOUT && visibles().some(b=>b.querySelector(quoi));
   if(partie==="jours"||partie==="vac"){
@@ -1451,28 +1441,38 @@ function cibler(id){
     }
   }
   if(estMobile()&&document.body.dataset.mobile==="reglages") document.querySelector('[data-mob="apercu"]')?.classList.add("modif");
-  const marque=visibles().flatMap(b=>quoi?[...b.querySelectorAll(quoi)]:[]);
-  (marque.length?marque:TOUT?[]:visibles()).slice(0,300).forEach(x=>x.classList.add("flash"));
+  // Un seul exemple, sauf pour les deux colonnes du week-end.
+  if(!avecRepere||!quoi||TOUT||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const support=estMobileSimple()?el("scene").querySelector(".p-vue"):visibles()[0];
+  if(!support) return;
+  const cibles=colonnesWeekend?support.querySelectorAll(quoi):[support.querySelector(quoi)];
+  for(const cible of cibles){
+    if(!cible) continue;
+    cible.classList.add("repere-modif");
+    cible.addEventListener("animationend",()=>cible.classList.remove("repere-modif"),{once:true});
+  }
+
 }
 
 const IDS_TEXTES=["titre","collection","fondCouleur","datesPerso"];
-const IDS_COCHES=["reliure","garde","semaine","feries","fetes","saints","vacances","zA","zB","zC","todo","rappel","mini","demi","pause","vacLettres","coin"];
-const IDS_LISTES=["annee","periode","mode","objectifs","onglets","carton","imprime","papier","rappels","gouttiere","marge","weekend","theme","h1","h2","fond","phrase","zoom","couv","imgmode","dens","debut","fin","anneeCour","anneeSuiv","p1","p2"];
+const IDS_COCHES=["contraste","reliure","garde","semaine","feries","fetes","saints","vacances","zA","zB","zC","todo","rappel","mini","demi","pause","vacLettres","coin"];
+installerHoraires();
+const IDS_LISTES=[...champsHoraires,"aspect","rythme","pas","formatLivret","grammage","grammageCouv","capacite","annee","periode","mode","objectifs","onglets","carton","imprime","papier","rappels","gouttiere","marge","weekend","theme","h1","h2","fond","phrase","zoom","couv","imgmode","dens","debut","fin","anneeCour","anneeSuiv","p1","p2"];
 
 /* 420 mm = double page A4 ; 210 mm = 1 page A4 en mode mobile 1 page */
 function appliquerZoom(){
-  const z=el("zoom").value, mob=estMobile(), simple=estMobileSimple();
-  const pw=(simple?210:420)*96/25.4, ph=297*96/25.4, ecart=mob?16:30;
+  const z=apercuIntegre()?"fit":el("zoom").value, mob=estMobile(), simple=estMobileSimple();
+  const pw=(simple?210:el("scene").classList.contains("plat")?226:420)*96/25.4, ph=297*96/25.4, ecart=mob?16:30;
   const barBas=mob?(document.querySelector(".mob-bar")?.offsetHeight||64):0;
   const W=Math.max(120,(el("scene").parentElement.clientWidth||innerWidth)-(mob?16:40));
-  const H=TOUT?Infinity:Math.max(180,innerHeight-el("navvue").offsetHeight-barBas-(mob?24:60));
+  const H=apercuIntegre()?el("scene").parentElement.clientHeight-20:TOUT?Infinity:Math.max(180,innerHeight-el("navvue").offsetHeight-barBas-(mob?24:60));
   const n=TOUT?1:VUS.length;
   let fit=0;
   for(let col=1;col<=Math.min(3,n);col++){
     const lig=Math.ceil(n/col);
     fit=Math.max(fit,Math.min(W/(col*pw+(col-1)*ecart),H/(lig*ph+(lig-1)*ecart)));
   }
-  const zoom=z==="fit" ? Math.max(.15,Math.min(1.5,fit)) : +z;
+  const zoom=z==="fit" ? Math.max(apercuIntegre() ? .05 : .15,Math.min(1.5,fit)) : +z;
   el("scene").style.zoom=zoom;
   el("scene").style.touchAction=mob&&zoom>fit?"pan-x pan-y pinch-zoom":"";
   if(z==="fit") el("scene").scrollLeft=0;
@@ -1481,12 +1481,13 @@ let DERNIER_MOB=estMobile();
 addEventListener("resize",()=>{
   const m=estMobile();
   if(m!==DERNIER_MOB){ DERNIER_MOB=m; montrer(BLOC,REPERE.page,REPERE.groupe); }
-  else if(el("zoom").value==="fit") appliquerZoom();
+  else if(apercuIntegre()||el("zoom").value==="fit") appliquerZoom();
   if(el("galerie").open) majEchelleGalerie();
 });
 
 function lireOptions(){
   O={}; IDS_LISTES.forEach(id=>O[id]=el(id).value); IDS_COCHES.forEach(id=>O[id]=el(id).checked); IDS_TEXTES.forEach(id=>O[id]=el(id).value);
+  O.demi=el("demi").checked=O.pas==="30";
   O.annee=+O.annee; O.h1=+O.h1; O.h2=+O.h2; O.p1=+O.p1; O.p2=+O.p2;
   if(O.h2<=O.h1){ O.h2=O.h1+1; el("h2").value=O.h2; }
   if(O.p2<=O.p1){ O.p2=O.p1+1; el("p2").value=O.p2; }
@@ -1495,7 +1496,7 @@ function lireOptions(){
 function memoriser(){
   try{
     const {vacActif,...reglages}=O;
-    localStorage.setItem("agenda-options-v2",JSON.stringify(reglages));
+    localStorage.setItem("agenda-options-v2",JSON.stringify({...reglages,coinVersion:1,dernierWeekend}));
     el("avisStockage").textContent="";
   }catch(e){
     el("avisStockage").textContent="Enregistrement local impossible. Utilisez la sauvegarde privée dans Style → Mes réglages.";
@@ -1510,8 +1511,34 @@ function majFondPerso(){
   if(estMobile()&&document.body.dataset.mobile==="reglages") document.querySelector('[data-mob="apercu"]')?.classList.add("modif");
 }
 
+// Le format enregistré reste cases / colonnes / aucun pour les anciens profils.
+let dernierWeekend="cases";
+el("afficherWeekend").addEventListener("change",e=>{
+  el("weekend").value=e.target.checked?dernierWeekend:"aucun";
+  el("weekend").dispatchEvent(new Event("change",{bubbles:true}));
+});
+
 function rendre(){
   lireOptions();
+  reglerHoraires(O);
+  el("standardSemaine").hidden=O.rythme!=="standard";
+  const afficherWeekend=O.weekend!=="aucun";
+  if(afficherWeekend) dernierWeekend=O.weekend;
+  el("afficherWeekend").checked=afficherWeekend;
+  el("dispositionWeekend").hidden=!afficherWeekend;
+  el("infoWeekend").textContent=O.weekend==="colonnes"
+    ?"Les notes occupent une colonne. Les priorités, les tâches et le mini-calendrier sont masqués."
+    :afficherWeekend?"":"Du lundi au vendredi, avec plus de place pour les notes.";
+  el("zA").closest(".zones").hidden=!O.vacances;
+  el("vacLettres").closest("label").hidden=!O.vacances||zonesChoisies().length<2;
+  el("pauseHeures").hidden=!O.pause;
+  el("resumeHeures").textContent=(O.rythme==="standard"?O.h1+" h – "+O.h2+" h":el("rythme").selectedOptions[0].textContent)+" · "+O.pas+" min"+(O.rythme==="standard"?(O.weekend==="aucun"?" · lun–ven":" · lun–dim"):"");
+  document.querySelectorAll("[data-profil]").forEach(b=>{
+    const profil=PROFILS[b.dataset.profil];
+    const actif=O.rythme==="standard"&&+O.pas===(profil.demi?30:60)
+      &&Object.entries(profil).every(([cle,val])=>O[cle]===val);
+    b.setAttribute("aria-pressed",String(actif));
+  });
   memoriser();
   document.documentElement.style.setProperty("--gouttiere",O.gouttiere);
   document.documentElement.style.setProperty("--marge",O.marge);
@@ -1521,13 +1548,17 @@ function rendre(){
   const nu=O.papier==="creme"?"#fdfcf8":"#fff";   // « assorti » : la teinte est posée sur la scène, plus bas
   document.documentElement.style.setProperty("--papier",nu);
   document.documentElement.style.setProperty("--papier-nu",nu);
+  document.body.dataset.aspect=O.aspect;
+  el("ligneAspect").hidden=O.mode==="livret"||!O.reliure;
   document.body.dataset.reliure=O.reliure?O.mode:"";
   el("zoneImage").style.display = O.couv==="perso" ? "" : "none";
-  const weCol=O.weekend==="colonnes";
+  el("retirerPhoto").hidden=!IMAGE_PERSO;
+  const weCol=O.weekend==="colonnes"||O.rythme!=="standard";
   el("todo").disabled=weCol; el("mini").disabled=weCol;
-  el("aideWe").textContent=weCol?"En mode « Colonnes », priorités/to-do et mini-calendrier sont masqués pour laisser place aux colonnes Samedi et Dimanche.":"";
+  el("aideWe").textContent=weCol?"Pour afficher ces deux options, choisissez le même horaire chaque jour et placez le week-end sous les notes ou masquez-le.":"";
   const indexerPage=(h,i)=>h.replace("<section ",`<section data-i="${i}" `);
   const p=construire().map(indexerPage), N=p.length;
+  afficherReliure(N);
   el("ouvrirGalerie").textContent=`${el("couv").selectedOptions[0].textContent} — changer…`;
   const dp=parseDatesPerso(O.datesPerso||"");
   const erreurs=dp.err?`Ligne${dp.err>1?"s":""} ${dp.erreurs.slice(0,8).join(", ")}${dp.err>8?"…":""} ignorée${dp.err>1?"s":""}. Utilisez JJ/MM ou JJ/MM/AAAA suivi du texte.`:"";
@@ -1535,16 +1566,15 @@ function rendre(){
   el("avisDatesPerso").classList.toggle("alerte",!!dp.err);
   el("avisCouv").textContent=IMAGES_ABSENTES.has(O.couv)?"Cette image de couverture ne se charge pas ici : « Grand disque » est affichée à sa place. Votre choix est conservé."
     :O.couv in ANNEE_IMAGE?"Cette image contient déjà son texte : titre, nom et période n'y sont pas ajoutés."+((estScolaire()||ANNEE_IMAGE[O.couv]!==O.annee)?` Elle affiche « ${ANNEE_IMAGE[O.couv]} », pas ${libAnnee()}.`:"")
-    :O.couv==="perso"?AVIS_IMAGE_PERSO:"";
+    :O.couv==="perso"?[AVIS_IMAGE_PERSO,!IMAGE_PERSO&&"Sans image, la couverture « Grand disque » sera imprimée."].filter(Boolean).join(" "):"";
   majCalendriers();
   let feuilles="", doubles="";
   if(O.mode==="livret"){
     for(const f of imposerLivretA3(p)){
       feuilles+=`<div class="feuille" data-face="Feuille ${f.feuille} — ${f.face}">${f.gauche}${f.droite}</div>`;
     }
-    el("format-page").textContent="@page{size:A3 landscape;margin:0}";
-    el("aide").textContent=`Meilleur rendu d'impression sur Chrome ou Edge : A3 paysage, échelle 100 %, sans marges, graphiques d'arrière-plan activés, recto-verso (retourner sur le bord COURT). Plier, emboîter, agrafer au pli.`
-      +(N/4>16?" Attention : au-delà de 16 feuilles A3 pliées ensemble, le livret devient trop épais à agrafer — préférez un trimestre, un semestre ou le format A4 spirale.":"");
+    el("format-page").textContent="@page{size:"+papierLivret()+" landscape;margin:0}";
+    el("aide").textContent=papierLivret()+" paysage · Taille réelle (100 %) · recto verso, bord court. L’ordre est déjà calculé. Dans Acrobat, choisissez « Taille » et désactivez « Livret ». Conservez les pages blanches. Pliez puis agrafez au centre.";
   }else{
     el("format-page").textContent="@page{size:A4 portrait;margin:0}";
     el("aide").textContent=`Meilleur rendu d'impression sur Chrome ou Edge : A4 portrait, échelle 100 %, sans marges, graphiques d'arrière-plan activés, recto-verso (bord long). La marge de reliure laisse la place de la spirale.`;
@@ -1552,7 +1582,8 @@ function rendre(){
   const btnTest=el("imprimerTest");
   if(btnTest){
     btnTest.classList.toggle("recommande",O.mode==="livret");
-    btnTest.textContent=O.mode==="livret"?"Imprimer une feuille de test (1 feuille — conseillé en A3)":"Imprimer une feuille de test (1 feuille)";
+    btnTest.textContent="Feuille de test";
+    btnTest.title=O.mode==="livret"?"Essai conseillé avant de lancer le livret":"Imprimer une feuille de contrôle";
   }
   // doubles pages telles qu'on les lit ; en livret, l'aperçu ciblé les garde et les feuilles A3 attendent l'impression à part
   if(O.mode!=="livret"||!TOUT){
@@ -1574,19 +1605,22 @@ function rendre(){
     // les blocs « couverture » : en spirale les pages 1, 2, avant-dernière et dernière ; en livret la feuille extérieure
     const ext=O.mode==="livret"?[0,1]:[0,1,pages.length-2,pages.length-1];
     pages.forEach((b,i)=>b.classList.add(ext.includes(i)?"p-couv":"p-int"));
-    el("aide").textContent+=choix==="couv"?" → Seules les couvertures sortiront : mettez le carton dans le bac, en recto-verso."
+    if(choix==="couv"&&O.mode==="livret") el("aide").textContent=papierLivret()+" paysage. Taille réelle, sans option Livret. Imprimez uniquement la première face en recto simple.";
+    else el("aide").textContent+=choix==="couv"?" → Seules les couvertures sortiront : mettez le carton dans le bac, en recto-verso."
       :choix==="interieur"?" → Seul l'intérieur sortira : remettez le papier normal."
       :" Pour le carton : lancez d'abord « les couvertures seules », puis « l'intérieur seul ».";
   }
   const imprimees=carton&&choix==="couv"?pages.filter(b=>b.classList.contains("p-couv"))
     :carton&&choix==="interieur"?pages.filter(b=>b.classList.contains("p-int")):pages;
-  const nbFeuilles=imprimees.length/2, format=O.mode==="livret"?"A3":"A4";
+  const nbFeuilles=imprimees.length/2, format=O.mode==="livret"?papierLivret():"A4";
   const objet={couv:"Couvertures",interieur:"Intérieur",tout:`${N} pages`}[choix];
-  el("resumeFormat").textContent=`${objet} · ${nbFeuilles} feuille${nbFeuilles>1?"s":""} ${format}${format==="A3"?" à plier":" spirale"}`;
+  el("resumeFormat").textContent=`${objet} · ${nbFeuilles} feuille${nbFeuilles>1?"s":""} ${format}${O.mode==="livret"?" → "+O.formatLivret:" à relier"}`;
+  el("resumeFormat").textContent+=O.mode==="livret"?(choix==="couv"?" · recto seul":" · bord court"):" · bord long";
   el("aide").textContent=el("resumeFormat").textContent+". "+el("aide").textContent;
   imprimees.at(-1)?.classList.add("p-fin");   // pas de page vide à la fin
   if(IMAGES_ABSENTES.has(O.couv)) el("aide").textContent+=" Attention : votre image de couverture ne se charge pas ici, c'est « Grand disque » qui sortira.";
   document.body.dataset.imprime=choix;
+  el("imprimer").title=el("aide").textContent;
   el("avisTirage").textContent=[
     choix==="couv"?"Seules les couvertures seront imprimées.":choix==="interieur"?"Impression sans les couvertures.":"",
     choix!=="couv"&&erreurs,
@@ -1667,9 +1701,12 @@ for(let h=11;h<=13;h++) el("p1").add(new Option(h+" h",h,false,h===12));
 for(let h=13;h<=15;h++) el("p2").add(new Option(h+" h",h,false,h===13));
 const remplacees={marine:"geo3",geo:"geo3",fleurs:"olivier",img2026:"geo3",img2027:"geo3",aqua2:"aqua1",aqua3:"aqua1",aqua4:"aqua1",confettis:"popgrille",vagues:"retro"};   // couvertures retirées
 function migrer(s){
+  if(s.pas===undefined&&typeof s.demi==="boolean") s={...s,pas:s.demi?"30":"60"};
+  if(s.mode==="livret"&&!s.formatLivret) s={...s,formatLivret:"A4"};
+  if(s.weekend&&!s.rythme) s={...s,rythme:"standard"};
   if(Object.hasOwn(remplacees,s.couv)) s={...s,couv:remplacees[s.couv]};
   if(s.rappels==="oui") s={...s,rappels:"auto"};
-  if(s.rappels===undefined) s={...s,rappels:"auto",papier:s.papier==="creme"?"creme":"theme"};   // réglages d'avant les fonds assortis, où « Blanc » était la valeur d'office
+  if(s.rappels===undefined&&s.theme!==undefined) s={...s,rappels:"auto",papier:s.papier==="creme"?"creme":"theme"};   // réglages d'avant les fonds assortis, où « Blanc » était la valeur d'office
   return s;
 }
 function appliquer(s){
@@ -1681,6 +1718,10 @@ function appliquer(s){
 }
 try{
   const s=JSON.parse(localStorage.getItem("agenda-options-v2")||"null");
+  // L'ancien état automatique enregistrait false même sans intervention.
+  // Seule la session courante est migrée, jamais les modèles ou imports.
+  if(s?.dernierWeekend==="colonnes") dernierWeekend="colonnes";
+  if(s&&s.coinVersion===undefined) s.coin=true;
   if(s&&s.theme==="marine"&&!localStorage.getItem("agenda-maj-habillage")) s.theme="auto";   // « Marine » était la valeur d'office
   if(s&&s.onglets==="non"&&!localStorage.getItem("agenda-maj-reperes")) s.onglets="marge";   // une seule fois : un « Aucun » choisi ensuite est gardé
   appliquer(s);
@@ -1703,12 +1744,12 @@ function ecrirePresets(profils){
 }
 function majPresets(choix){
   const l=lirePresets(), sel=el("preset");
-  el("annulerProfil").hidden=true;
+  el("annulerProfil").hidden=true; el("annulerCahier").hidden=true;
   sel.replaceChildren(new Option("— Aucun choisi —",""));
   Object.keys(l).forEach(n=>sel.add(new Option(n,n)));
   sel.value=choix&&Object.hasOwn(l,choix)?choix:"";
 }
-el("preset").addEventListener("change",e=>{ const l=lirePresets(), n=e.target.value; if(n&&Object.hasOwn(l,n)){ appliquer(l[n]); rendre(); } });
+el("preset").addEventListener("change",e=>{ el("pret").hidden=true; const l=lirePresets(), n=e.target.value; if(n&&Object.hasOwn(l,n)){ synchroniser(); utiliserPeriodeAffichee(); appliquer(l[n]); majPresets(n); rendre(); allerPage(0); } });
 el("presSave").addEventListener("click",()=>{
   const n=(prompt("Nom de ces réglages (ex. : Agenda travail)")||"").trim();
   if(!n) return;
@@ -1728,6 +1769,8 @@ const MAX_JSON=8*1024*1024;
 function modelePartage(options){
   const partage={};
   for(const id of [...IDS_LISTES,...IDS_COCHES,"fondCouleur"]) if(Object.hasOwn(options,id)) partage[id]=options[id];
+  for(const key of champsHoraires) delete partage[key];
+  delete partage.rythme;
   if(partage.couv==="perso") partage.couv="geo3";
   // Ne jamais transmettre un tirage partiel à la personne qui ouvre le modèle.
   partage.imprime="tout";
@@ -1806,7 +1849,7 @@ el("presFile").addEventListener("change",async e=>{
       nombre&&`Profils à ajouter : ${nombre}.`,copies&&`Profils homonymes conservés sous un nouveau nom : ${copies}.`].filter(Boolean).join(" ");
     if(!confirm(resume)){statut.textContent="Import annulé.";return;}
     if(nombre&&!ecrirePresets(fusion)){statut.textContent="Import annulé.";return;}
-    if(courant){appliquer(courant); rendre();}
+    if(courant){synchroniser(); utiliserPeriodeAffichee(); el("pret").hidden=true; appliquer(courant); rendre(); allerPage(0);}
     majPresets();
     statut.textContent=`Import terminé. ${nombre?nombre+" profil(s) ajouté(s).":""}${copies?" Les profils existants sont conservés.":""}`;
   }catch(x){statut.textContent=x instanceof SyntaxError?"JSON illisible. Vérifiez le fichier.":x.message;}
@@ -1830,7 +1873,22 @@ function onErreurImage(e){
   },60);
 }
 ["scene","planches","galContenu"].forEach(id=>el(id).addEventListener("error",onErreurImage,true));
-let GAL_CLE="";
+let GAL_CLE="", collectionActive=-1;
+function filtrerGalerie(index){
+  collectionActive=index;
+  for(const bouton of el("filtresGalerie").children)
+    bouton.setAttribute("aria-pressed",Number(bouton.value)===index);
+  for(const v of el("galContenu").children)
+    v.hidden=index!==-1&&Number(v.dataset.groupe)!==index;
+  el("galerie").scrollTop=0;
+  majEchelleGalerie();
+}
+["Toutes",...STYLES.map(([titre])=>titre)].forEach((nom,i)=>{
+  const bouton=document.createElement("button");
+  bouton.type="button"; bouton.value=i-1; bouton.textContent=nom;
+  bouton.onclick=()=>filtrerGalerie(i-1);
+  el("filtresGalerie").append(bouton);
+});
 const cleGalerie=()=>[O.annee,O.periode,O.titre,O.collection,O.papier,O.fondCouleur,O.imgmode,IMAGE_PERSO.length,IMAGE_PERSO.slice(-24),[...IMAGES_ABSENTES].sort().join(",")].join("\0");
 function majChoixGalerie(){
   const choisi=O.couv;
@@ -1843,22 +1901,22 @@ function majChoixGalerie(){
 function remplirGalerie(){
   const choisi=O.couv, vise=document.activeElement?.dataset?.couv;   // le redessin ne doit pas faire perdre la place au clavier
   try{
-    el("galContenu").innerHTML=STYLES.map(([style,liste])=>{
+    el("galContenu").innerHTML=STYLES.map(([style,liste],index)=>{
       const vignettes=liste.filter(v=>!IMAGES_ABSENTES.has(v)||v===choisi).map(v=>{
         const nom=el("couv").querySelector(`option[value="${v}"]`).textContent+(IMAGES_ABSENTES.has(v)?" (absente ici)":"");
         O.couv=v; const apercu=couverture(1,true);
-        return `<div class="vig${v===choisi?" choisie":""}" style="${habillage(v,"auto")}${fondPages(v)}"><div class="gal-page" aria-hidden="true" inert>${apercu}</div><div class="nom">${txt(nom)}</div><div class="accord" aria-hidden="true"><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--teinte)"></i><b>Lundi 4</b></div>
+        return `<div data-groupe="${index}" class="vig${v===choisi?" choisie":""}" style="${habillage(v,"auto")}${fondPages(v)}"><div class="gal-page" aria-hidden="true" inert>${apercu}</div><div class="nom">${txt(nom)}</div><div class="accord" aria-hidden="true"><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--teinte)"></i><b>${txt(style)}</b></div>
           <button type="button" data-couv="${v}" aria-label="${txt(nom)}" aria-pressed="${v===choisi}"></button></div>`;
       });
-      return vignettes.length?`<h3>${style}</h3><div class="vignettes">${vignettes.join("")}</div>`:"";
+      return vignettes.join("");
     }).join("");
   }finally{ O.couv=choisi; }
   GAL_CLE=cleGalerie();
-  if(el("galerie").open) majEchelleGalerie();
+  if(el("galerie").open) filtrerGalerie(collectionActive);
   if(vise) (el("galContenu").querySelector(`[data-couv="${vise}"]`)||el("galContenu").querySelector('[aria-pressed="true"]'))?.focus({preventScroll:true});
 }
 function majEchelleGalerie(){
-  const gp=el("galContenu").querySelector(".gal-page");
+  const gp=el("galContenu").querySelector(".vig:not([hidden]) .gal-page");
   if(!gp) return;
   const sc=gp.clientWidth/(210*96/25.4);
   if(sc>0) el("galerie").style.setProperty("--gal-sc",sc.toFixed(4));
@@ -1866,7 +1924,12 @@ function majEchelleGalerie(){
 function ouvrirGalerie(){
   if(GAL_CLE!==cleGalerie()||!el("galContenu").childElementCount) remplirGalerie();
   else majChoixGalerie();
-  el("galerie").showModal(); majEchelleGalerie(); el("galContenu").querySelector('[aria-pressed="true"]')?.focus();
+  el("galerie").showModal();
+  filtrerGalerie(-1);
+  el("filtresGalerie").scrollLeft=0;
+  const actuel=el("galContenu").querySelector('[aria-pressed="true"]');
+  actuel?.focus({preventScroll:true});
+  actuel?.scrollIntoView({block:"center"});
 }
 el("ouvrirGalerie").addEventListener("click",ouvrirGalerie);
 el("fermerGalerie").addEventListener("click",()=>el("galerie").close());
@@ -1880,11 +1943,13 @@ el("galContenu").addEventListener("click",e=>{
 Promise.all(["400","500","800"].map(p=>document.fonts.load(`${p} 20px "Hanken Grotesk"`)).concat(["400","700","900"].map(p=>document.fonts.load(`${p} 20px "Bodoni Moda"`)),document.fonts.load('900 20px "Fraunces"'),document.fonts.load('500 20px "Cormorant Garamond"'),document.fonts.load('400 20px "Shrikhand"'),document.fonts.load('700 20px "Oswald"'),document.fonts.load('800 20px "Jost"'),document.fonts.load('700 20px "Fredoka"'))).then(()=>{ GAL_CLE=""; rendre(); if(el("galerie").open) remplirGalerie(); }).catch(()=>{});
 chargerVacances();
 function modifie(){
+  el("pret").hidden=true;
   el("preset").value="";
-  el("annulerProfil").hidden=true;
+  el("annulerProfil").hidden=true; el("annulerCahier").hidden=true;
 }
 [...IDS_LISTES,...IDS_COCHES].forEach(id=>el(id).addEventListener("change",()=>{
   modifie();
+  if(["periode","imprime","carton"].includes(id)) utiliserPeriodeAffichee();
   if(id==="zoom"){lireOptions();memoriser();appliquerZoom();return;}
   rendre(); cibler(id);
 }));
@@ -1899,123 +1964,68 @@ function synchroniser(){
   clearTimeout(DEBOUNCE_TXT);
   DEBOUNCE_TXT=setTimeout(()=>{ synchroniser(); cibler(id); },160);
 }));
-el("fondCouleur").addEventListener("input",()=>{modifie(); majFondPerso();});
-const PROFILS={
-  pro:{couv:"grille",papier:"blanc",theme:"marine",rappels:"non",h1:8,h2:19,demi:true,pause:true,p1:12,p2:13,weekend:"cases",todo:true,mini:true,rappel:true,fond:"lignes",phrase:"pro",feries:true,vacances:false,fetes:false,saints:false},
-  epure:{couv:"galets",papier:"theme",theme:"auto",rappels:"discrets",h1:8,h2:18,demi:false,pause:true,p1:12,p2:13,weekend:"cases",todo:true,mini:true,rappel:false,fond:"points",phrase:"calme",feries:true,vacances:true,fetes:false,saints:false},
-  pop:{couv:"memphis",papier:"theme",theme:"auto",rappels:"auto",h1:8,h2:19,demi:false,pause:true,p1:12,p2:13,weekend:"cases",todo:true,mini:true,rappel:false,fond:"points",phrase:"pop",feries:true,vacances:true,fetes:true,saints:false},
-  famille:{couv:"folk",papier:"theme",theme:"auto",rappels:"auto",h1:7,h2:20,demi:false,pause:true,p1:12,p2:13,weekend:"colonnes",rappel:true,fond:"lignes",phrase:"dictons",feries:true,vacances:true,fetes:true,saints:true}
+el("fondCouleur").addEventListener("input",()=>{
+  modifie(); majFondPerso();
+  if(REPERE.partie!=="semaine") cibler("fondCouleur");
+});
+let profilPrecedent=null, decoupePrecedente=null;
+el("voirSemaine").onclick=()=>{
+  synchroniser();
+  if(TOUT){TOUT=false;rendre();}
+  allerPage(SECTIONS.semaine);
+  if(estMobile()) document.querySelector('[data-mob="apercu"]').click();
 };
-let profilPrecedent=null;
+function utiliserPeriodeAffichee(){
+  el("decoupe").value="1";
+  el("decoupe").dispatchEvent(new Event("change"));
+}
+function cahier(memphis){
+  synchroniser(); lireOptions(); profilPrecedent={...O};
+  decoupePrecedente=el("decoupe").value;
+  utiliserPeriodeAffichee();
+  const style=memphis?{...PROFILS.pop,papier:"blanc",pas:"30",formatLivret:"A4",grammage:"90",grammageCouv:"160"}:
+    {rappels:O.rappels,formatLivret:O.formatLivret};
+  appliquer({...style,periode:"T1",mode:"livret",carton:"oui",imprime:"tout",garde:true,
+    anneeCour:"aucune",anneeSuiv:"aucune",debut:"mois3",fin:"aucune",objectifs:"aucune",gouttiere:"0mm"});
+  el("pret").hidden=true;
+  majPresets(); rendre(); allerPage(0);
+  el("annulerProfil").hidden=false;
+  el("annulerCahier").hidden=false;
+}
+el("fractionner").onclick=()=>cahier(false);
+el("memphis").onclick=()=>cahier(true);
+el("annulerCahier").onclick=()=>el("annulerProfil").click();
 el("annulerProfil").addEventListener("click",()=>{
+  el("pret").hidden=true;
   if(!profilPrecedent) return;
-  appliquer(profilPrecedent); rendre(); cibler("h1");
-  el("annulerProfil").hidden=true;
+  if(decoupePrecedente!==null){
+    el("decoupe").value=decoupePrecedente;
+    el("decoupe").dispatchEvent(new Event("change"));
+    decoupePrecedente=null;
+  }
+  appliquer(profilPrecedent); rendre(); cibler("h1",false);
+  el("annulerProfil").hidden=true; el("annulerCahier").hidden=true;
 });
 document.querySelectorAll("[data-profil]").forEach(b=>b.addEventListener("click",()=>{
   const p=PROFILS[b.dataset.profil]; if(!p) return;
+  el("pret").hidden=el("annee").value!=="2027";
+  el("pret").href="exemples/"+b.dataset.profil+".pdf";
+  el("pret").textContent="↓ "+b.dataset.nom+" 2027 · PDF A4 sans personnalisation";
   track("profil",{nom:b.dataset.profil});
-  lireOptions(); profilPrecedent={...O};
-  appliquer(p); majPresets(); rendre(); cibler("h1");
+  synchroniser(); lireOptions(); profilPrecedent={...O}; decoupePrecedente=null;
+  appliquer(p); majPresets(); rendre(); allerPage(0);
   el("annulerProfil").hidden=false;
 }));
 document.querySelectorAll("[data-mob]").forEach(b=>b.addEventListener("click",()=>{
   const v=b.dataset.mob;
   document.body.dataset.mobile=v;
   document.querySelectorAll("[data-mob]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.mob===v));
-  if(v==="apercu"){
-    b.classList.remove("modif");
-    window.scrollTo(0,0);
-    appliquerZoom();
-  }
+  if(v==="reglages"&&TOUT){TOUT=false;rendre();}
+  b.classList.remove("modif");
+  window.scrollTo(0,0);
+  montrer(BLOC,REPERE.page,REPERE.groupe);
 }));
-function construireTestImpr(){
-  const livret=O.mode==="livret", bord=livret?"bord COURT (A3 paysage)":"bord LONG (A4 portrait)";
-  const m=parseFloat(O.marge)||10, g=parseFloat(O.gouttiere)||0;
-  /* mires claires en mm : 1 repère 5 mm, 1 cadre plein pour la marge choisie, et la zone spirale/pliure explicitement libellée */
-  const miresA4=(cote)=>{
-    const rx=cote==="gauche"?m:m+g, rw=210-2*m-g;
-    const gx=cote==="gauche"?210-m-g:m;
-    return `<svg class="test-mires" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="5" y="5" width="200" height="287" fill="none" stroke="#b8bec8" stroke-width=".25" stroke-dasharray="1.5 1.5"/>
-      <text x="7" y="8.2" font-size="2.5" fill="#6b7280">5 mm du bord (zone imprimable max)</text>
-      <rect x="${m}" y="${m}" width="${210-2*m}" height="${297-2*m}" fill="none" stroke="var(--c2)" stroke-width=".5"/>
-      <text x="${cote==="droite"?m+g+2:m+2}" y="${m+3.2}" font-size="2.6" font-weight="700" fill="var(--c2)">Marge de sécurité (${O.marge}) — ce cadre doit être entier</text>
-      ${g?`<rect x="${gx}" y="${m}" width="${g}" height="${297-2*m}" fill="var(--teinte)" opacity=".7" stroke="var(--c1)" stroke-width=".3" stroke-dasharray="2 1.5"/>
-        <text transform="translate(${gx+g/2+1} 148.5) rotate(-90)" text-anchor="middle" font-size="2.6" font-weight="600" fill="var(--c1)">ZONE RELIURE SPIRALE (${O.gouttiere})</text>`:""}
-      ${g?`<rect x="${rx}" y="${m}" width="${rw}" height="${297-2*m}" fill="none" stroke="var(--c1)" stroke-width=".25" stroke-dasharray="1.5 2"/>`:""}
-    </svg>`;
-  };
-  const miresA3=()=>`<svg class="test-mires" viewBox="0 0 420 297" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <rect x="5" y="5" width="410" height="287" fill="none" stroke="#b8bec8" stroke-width=".25" stroke-dasharray="1.5 1.5"/>
-    <text x="7" y="8.2" font-size="2.5" fill="#6b7280">5 mm du bord A3 (zone imprimable max)</text>
-    <rect x="${m}" y="${m}" width="${420-2*m}" height="${297-2*m}" fill="none" stroke="var(--c2)" stroke-width=".5"/>
-    <text x="${m+2}" y="${m+3.2}" font-size="2.6" font-weight="700" fill="var(--c2)">Marge de sécurité (${O.marge}) — ce cadre doit être entier sur les 4 bords du A3</text>
-    ${g?`<rect x="${210-g}" y="${m}" width="${2*g}" height="${297-2*m}" fill="var(--teinte)" opacity=".7"/>`:""}
-    <line x1="210" y1="0" x2="210" y2="297" stroke="var(--c1)" stroke-width=".45" stroke-dasharray="2.5 2"/>
-    <text transform="translate(208.5 148.5) rotate(-90)" text-anchor="middle" font-size="2.8" font-weight="700" fill="var(--c1)">PLIURE &amp; AGRAFAGE DU LIVRET A3${g?` (marge ${O.gouttiere})`:""}</text>
-  </svg>`;
-  const blocMarges=`<div class="test-bloc">
-    <h3>Comprendre les cadres sur cette feuille</h3>
-    <p>• <b style="color:var(--c2)">Cadre plein (${O.marge}) :</b> votre marge de sécurité. S'il est coupé sur un bord, passez à <b>13 mm</b> dans <i>Options avancées</i>.</p>
-    <p>• <b style="color:var(--c1)">Bande ${livret?"centrale":"sur le côté"} (${O.gouttiere}) :</b> zone réservée ${livret?"à la pliure et aux agrafes":"aux trous de la spirale"} (aucun texte important dedans).</p>
-    <p>• <b>Pointillé gris (5 mm) :</b> repère proche du bord physique de la feuille.</p>
-  </div>`;
-  const regle10cm=`<div class="test-bloc">
-    <h3>Contrôle d'échelle (règle témoin 10 cm)</h3>
-    <svg class="test-regle" viewBox="0 0 100 11" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <line x1="0" y1="6.5" x2="100" y2="6.5" stroke="var(--c1)" stroke-width=".5"/>
-      ${Array.from({length:21},(_,i)=>{const x=i*5,maj=i%2===0;return `<line x1="${x}" y1="${maj?1.8:3.8}" x2="${x}" y2="6.5" stroke="var(--c1)" stroke-width="${maj?.45:.25}"/>${maj?`<text x="${x===0?0.3:x===100?99.7:x}" y="10.2" text-anchor="${x===0?"start":x===100?"end":"middle"}" font-size="2.6" font-weight="600" fill="var(--c1)">${i/2}</text>`:""}`;}).join("")}
-    </svg>
-    <p>Mesurez ce trait de <b>0 à 10 cm</b> : s'il fait moins de 10 cm, décochez <b>« Ajuster à la page »</b> et forcez <b>Échelle : 100 %</b>.</p>
-  </div>`;
-  const pageRecto=(cote,avecMires,numLabel)=>`<section class="test-page ${cote}">${avecMires?miresA4(cote):""}
-    <div class="test-fleche"><b>▲</b><div><strong>HAUT DU RECTO — ${livret?(cote==="gauche"?"Page extérieure gauche":"Page extérieure droite"):"Pages A4 (spirale)"}</strong><br><small>${livret?"Pliez la feuille A3 en deux sur la ligne centrale.":"Les trous de spirale iront dans la bande « Zone reliure » à gauche."}</small></div><span class="test-num">${numLabel}</span></div>
-    <div class="test-bloc">
-      <h3>Réglages à cocher avant d'imprimer tout l'agenda</h3>
-      <ul>
-        <li><b>Navigateur conseillé :</b> Chrome ou Edge</li>
-        <li><b>Format papier :</b> ${livret?"A3 paysage":"A4 portrait"} · <b>Échelle :</b> 100 % (pas « Ajuster ») · <b>Marges :</b> Aucune</li>
-        <li><b>Graphiques / couleurs d'arrière-plan :</b> Activés</li>
-        <li><b>Recto-verso :</b> Retourner sur le <b>${bord}</b></li>
-      </ul>
-    </div>
-    ${regle10cm}
-    ${blocMarges}
-    <div class="test-bloc" style="background:var(--papier)">
-      <h3>Échantillon de papier, couleur et demi-heure</h3>
-      <p>Fond actif : <b>${txt(el("papier").selectedOptions[0]?.textContent||O.papier)}</b> · Marge : <b>${O.marge}</b> · Reliure : <b>${O.gouttiere}</b></p>
-      <div class="test-ech">
-        <div class="hcol"><div class="h"><b>9</b><s>30</s></div><div class="h"><b>10</b></div></div>
-        <div><div class="h premiere demi"></div><div class="h midi demi"></div></div>
-      </div>
-    </div>
-    <div style="margin-top:auto;font-size:2.7mm;color:var(--doux);text-align:center">Feuille de test — Recto · Face ${numLabel}</div>
-  </section>`;
-  const pageVerso=(cote,avecMires,numLabel)=>`<section class="test-page ${cote}">${avecMires?miresA4(cote):""}
-    <div class="test-fleche"><b>▲</b><div><strong>HAUT DU VERSO — Vérification recto-verso</strong><br><small>Comparez cette flèche avec celle du recto.</small></div><span class="test-num">${numLabel}</span></div>
-    <div class="test-bloc">
-      <h3>Comment vérifier le recto-verso ?</h3>
-      <p>1. Prenez la feuille imprimée et ${livret?"pliez-la en deux sur la ligne centrale : les gros numéros doivent se suivre dans l'ordre <b>1 → 2 → 3 → 4</b>, tous avec la flèche ▲ vers le haut.":"tournez-la comme une page de livre (spirale à droite au verso)."}</p>
-      <p>2. <b>La flèche ▲ ci-dessus doit pointer vers le haut</b>, dans le même sens que la flèche ▲ du recto.</p>
-      <p>3. Si elle est tête en bas, inversez <b>bord court / bord long</b> dans les options recto-verso de votre imprimante.</p>
-    </div>
-    ${blocMarges}
-    <div style="margin-top:auto;font-size:2.7mm;color:var(--doux);text-align:center">Feuille de test — Verso · Face ${numLabel}</div>
-  </section>`;
-  if(livret){
-    return `<div class="test-feuille">${miresA3()}${pageRecto("gauche",false,"4")}${pageRecto("droite",false,"1")}</div><div class="test-feuille">${miresA3()}${pageVerso("gauche",false,"2")}${pageVerso("droite",false,"3")}</div>`;
-  }
-  return pageRecto("droite",true,"1")+pageVerso("gauche",true,"2");
-}
-el("mobPrint").addEventListener("click",()=>{
-  synchroniser();
-  el("mobPrintTexte").textContent=el("aide").textContent+" "+el("avisTirage").textContent;
-  el("mobAidePrint").showModal();
-});
-el("mobPrintAnnuler").addEventListener("click",()=>el("mobAidePrint").close());
-el("mobPrintTest").addEventListener("click",()=>{ el("mobAidePrint").close(); lancerTestImpr(); });
-el("mobPrintLancer").addEventListener("click",()=>{ el("mobAidePrint").close(); track("print",{mode:O.mode,periode:O.periode,couv:O.couv,carton:O.carton,garde:O.garde}); window.print(); });
+el("mobPrintLancer").addEventListener("click",()=>{ el("mobAidePrint").close(); imprimerAgenda(); });
 el("mobPageMode").addEventListener("click",()=>{ MOB_SIMPLE=!MOB_SIMPLE; montrer(BLOC,REPERE.page,REPERE.groupe); });
 // swipe horizontal sur l'aperçu mobile pour tourner les pages
 let TX=0, TY=0, TACTIF=false;
@@ -2033,6 +2043,7 @@ el("scene").addEventListener("touchend",e=>{
 document.querySelectorAll("[data-partie]").forEach(b=>b.addEventListener("click",()=>{ el("msg").textContent=""; allerPage(SECTIONS[b.dataset.partie]); }));
 const ongletsReglages=[...document.querySelectorAll('.onglets-reglages [role="tab"]')];
 function activerOnglet(tab){
+  document.querySelector(".options").scrollTop=0;
   ongletsReglages.forEach(t=>{
     const actif=t===tab;
     t.setAttribute("aria-selected",String(actif));
@@ -2040,7 +2051,39 @@ function activerOnglet(tab){
     const panel=el(t.getAttribute("aria-controls"));
     if(panel) panel.hidden=!actif;
   });
-  if(tab.dataset.tab==="contenu"&&REPERE.partie==="couv"&&!TOUT) allerPage(SECTIONS.semaine);
+  const etape=tab.dataset.tab;
+  const [conseil,suite]={
+    style:["Choisissez un modèle","Configurer la semaine →"],
+    contenu:["Ajustez votre semaine","Mon format →"],
+    impression:["Vérifiez le format","Voir l’agenda"]
+  }[etape];
+  el("conseilEtape").textContent=conseil;
+  el("etapeSuivante").textContent=suite;
+  if(!TOUT&&etape==="contenu") allerPage(SECTIONS.semaine);
+  if(!TOUT&&etape==="style") allerPage(0);
+}
+el("etapeSuivante").onclick=()=>{
+  const actif=ongletsReglages.findIndex(t=>t.getAttribute("aria-selected")==="true");
+  if(actif===2){
+    if(TOUT){TOUT=false;rendre();}
+    if(estMobile()) document.querySelector('[data-mob="apercu"]').click();
+    allerPage(0);
+    el("suiv").focus({preventScroll:true});
+    return;
+  }
+  if(actif===0) el("maSemaine").open=true;
+  const prochain=ongletsReglages[actif+1];
+  activerOnglet(prochain);
+  prochain.focus({preventScroll:true});
+};
+for(const id of ["personnaliser","maSemaine","mesNotes","mesCalendriers"]){
+  el(id).addEventListener("toggle",()=>{
+    if(!el(id).open||TOUT||el(id).closest(".tab-panel").hidden) return;
+    if(id==="personnaliser") allerPage(0);
+    if(id==="maSemaine") allerPage(SECTIONS.semaine);
+    if(id==="mesNotes") allerPage(SECTIONS.semaine+1);
+    if(id==="mesCalendriers") allerPage(SECTIONS.annee??SECTIONS.mois??SECTIONS.finAnnee??SECTIONS.semaine);
+  });
 }
 ongletsReglages.forEach((tab,idx)=>{
   tab.addEventListener("click",()=>activerOnglet(tab));
@@ -2061,50 +2104,87 @@ el("reinit").addEventListener("click",()=>{
   try{ localStorage.removeItem("agenda-options-v2"); localStorage.removeItem("agenda-image"); }catch(e){}
   location.reload();
 });
-function lancerTestImpr(){
-  track("print-test",{mode:O.mode});
-  el("testImpr").innerHTML=construireTestImpr();
-  document.body.classList.add("test-impr");
-  window.print();
-}
-el("imprimer").addEventListener("click",()=>{ track("print",{mode:O.mode,periode:O.periode,couv:O.couv,carton:O.carton,garde:O.garde}); window.print(); });
+el("imprimer").addEventListener("click",()=>{ imprimerAgenda(); });
 el("imprimerTest").addEventListener("click",lancerTestImpr);
 // le navigateur nomme le PDF d'après le titre de la page : un nom court et exact le temps d'imprimer
 const TITRE_PAGE=document.title;
 addEventListener("beforeprint",()=>{
-  if(document.body.classList.contains("test-impr")) document.title=`Test impression - ${O.mode==="livret"?"livret A3":"A4"}`;
-  else document.title=[O.titre,titrePeriode(),O.mode==="livret"?"livret A3":"",{couv:"couvertures",interieur:"intérieur"}[document.body.dataset.imprime]].filter(Boolean).join(" - ");
+  synchroniser();
+  if(document.body.classList.contains("test-impr")) document.title=`Test impression - ${O.mode==="livret"?"livret "+papierLivret():"A4"}`;
+  else document.title=[O.titre,titrePeriode(),O.mode==="livret"?"livret "+papierLivret():"",{couv:"couvertures",interieur:"intérieur"}[document.body.dataset.imprime]].filter(Boolean).join(" - ");
 });
 addEventListener("afterprint",()=>{
   document.title=TITRE_PAGE;
   if(document.body.classList.contains("test-impr")){ document.body.classList.remove("test-impr"); el("testImpr").innerHTML=""; }
 });
-try{ IMAGE_PERSO=localStorage.getItem("agenda-image")||""; }catch(e){}
-function reduireImage(dataUrl){
-  return new Promise(res=>{
-    const img=new Image();
-    img.onload=()=>{
-      const max=1600, w=img.naturalWidth, h=img.naturalHeight;
-      if(!w||!h||(w<=max&&h<=max&&dataUrl.length<1200000)) return res(dataUrl);
-      const ratio=Math.min(1,max/Math.max(w,h));
-      const c=document.createElement("canvas"); c.width=Math.round(w*ratio); c.height=Math.round(h*ratio);
-      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-      try{ res(c.toDataURL("image/jpeg",.86)); }catch(e){ res(dataUrl); }
-    };
-    img.onerror=()=>res(dataUrl);
-    img.src=dataUrl;
-  });
+// Une nouvelle sélection invalide la précédente, même pendant le décodage.
+let lecturePhoto=0, sequencePhoto=0;
+function effacerPhotoLocale(){
+  try{localStorage.removeItem("agenda-image");}
+  catch(e){ AVIS_IMAGE_PERSO+=" Impossible de supprimer la copie enregistrée dans ce navigateur."; }
 }
-el("fichier").addEventListener("change",e=>{
-  const f=e.target.files[0]; if(!f) return;
-  const r=new FileReader();
-  r.onload=async ()=>{
-    IMAGE_PERSO=await reduireImage(r.result);
+el("retirerPhoto").addEventListener("click",()=>{
+  if(!confirm("Retirer l’image personnelle de tous les profils de cet appareil ?")) return;
+  sequencePhoto++;
+  lecturePhoto=0;
+  IMAGE_PERSO="";
+  AVIS_IMAGE_PERSO="";
+  effacerPhotoLocale();
+  el("fichier").value="";
+  GAL_CLE="";
+  el("galContenu").replaceChildren();
+  rendre();
+});
+async function chargerPhoto(url,restauration=false){
+  const id=++sequencePhoto;
+  lecturePhoto=id;
+  try{
+    const img=new Image();
+    img.src=url;
+    await img.decode();
+    if(id!==sequencePhoto) return;
+    const w=img.naturalWidth,h=img.naturalHeight;
+    if(!w||!h) throw new Error("Image vide");
+    let source=url;
+    if(!restauration){
+      const ratio=Math.min(1,1600/Math.max(w,h));
+      const canvas=document.createElement("canvas");
+      canvas.width=Math.max(1,Math.round(w*ratio));
+      canvas.height=Math.max(1,Math.round(h*ratio));
+      canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+      source=canvas.toDataURL("image/webp",.9);
+      if(!source.startsWith("data:image/")) throw new Error("Conversion impossible");
+    }
+    IMAGE_PERSO=source;
     AVIS_IMAGE_PERSO="";
-    try{ localStorage.setItem("agenda-image",IMAGE_PERSO); }
-    catch(x){ AVIS_IMAGE_PERSO="Image trop lourde pour être mémorisée dans le navigateur : elle reste affichée pour cette session mais disparaîtra au rechargement."; }
-    rendre();
-  };
-  r.readAsDataURL(f);
+    GAL_CLE="";
+    if(!restauration){
+      try{ localStorage.setItem("agenda-image",source); }
+      catch(e){
+        AVIS_IMAGE_PERSO="Image disponible pour cette session seulement.";
+        effacerPhotoLocale();
+      }
+    }
+  }catch(e){
+    if(id!==sequencePhoto) return;
+    AVIS_IMAGE_PERSO="Image illisible. Essayez un fichier JPG, PNG ou WebP."+(IMAGE_PERSO?" L’image précédente est conservée.":"");
+  }finally{
+    if(id===sequencePhoto){
+      lecturePhoto=0;
+      rendre();
+      if(el("galerie").open) remplirGalerie();
+    }
+  }
+}
+el("fichier").addEventListener("change",async e=>{
+  const f=e.target.files[0];
+  if(!f) return;
+  e.target.value="";
+  const url=URL.createObjectURL(f);
+  try{await chargerPhoto(url);}finally{URL.revokeObjectURL(url);}
 });
 rendre();
+try{
+  const sauvegarde=localStorage.getItem("agenda-image");
+  if(sauvegarde?.startsWith("data:image/")) chargerPhoto(sauvegarde,true);
+}catch(e){ /* stockage indisponible */ }

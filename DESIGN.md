@@ -17,6 +17,6 @@
 - **Contrôles, labels & micro-texte:** `Hanken Grotesk` (`--sans`), `font-variant-numeric: lining-nums`
 
 ## Architecture de l'interface
-- **Panneau latéral (`320px`) :** en-tête fixe avec action principale (*Imprimer / PDF*), test d'impression, résumé 1 ligne (`#resumeFormat`), puis **3 onglets** (`Style` · `Contenu` · `Impression`) pour éviter tout mur vertical de formulaires.
+- **Panneau latéral de 332 à 376 px** avec trois onglets fixes, une zone de réglages défilante et les actions d’impression en bas. Sur téléphone, le résumé et les raccourcis précèdent les onglets, avec l’impression dans la barre du bas.
 - **Barre de navigation haute (`.navvue`) :** fond translucide `#f8f6f0` (`blur(8px)`), boutons silencieux sans bordure (actif en `--c1`), pas de page unifié (`.nav-pas`).
 - **Isolation impression :** toute l'interface est masquée sous `@media print` ; seules les feuilles A4 / planches A3 ou `#testImpr` s'impriment.

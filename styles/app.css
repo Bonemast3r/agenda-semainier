@@ -175,7 +175,7 @@ details:not([open])::details-content{block-size:0}
 /* colonne des heures : une seule fois par page, à gauche */
 .hcol .h{border-top:0;background:none}
 .hcol .h.demi::after{display:none}
-.hcol .h b{position:absolute;right:0;top:.6mm;font-size:2.8mm;font-weight:500;color:var(--doux)}
+.hcol .h b{position:absolute;right:0;top:.25mm;font-size:3.1mm;font-weight:650;line-height:1.05;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--c1) 78%,var(--doux))}
 .hcol .h s{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:1.95mm;font-weight:400;text-decoration:none;color:color-mix(in srgb,var(--doux) 72%,transparent)}
 
 /* ---------- notes ---------- */
@@ -249,9 +249,7 @@ details:not([open])::details-content{block-size:0}
 #msg{color:var(--c2);font-weight:600}
 @media screen{
   .masque{display:none !important}
-  .flash{animation:flash 2.6s ease-out}
 }
-@keyframes flash{0%,55%{outline:.9mm solid #f08a24;outline-offset:.4mm;background-color:rgba(255,196,84,.35)}100%{outline:.9mm solid transparent;outline-offset:.4mm}}
 
 .cal{margin:10px 0 14px}
 .cal[hidden]{display:none}
@@ -441,7 +439,6 @@ details:not([open])::details-content{block-size:0}
   .navvue>div{min-width:0}
   .navvue button.actif:hover{background:var(--c1);color:white}
 }
-@media (prefers-reduced-motion:reduce){.flash{animation:none}}
 @media screen and (max-width:900px){
   html{scroll-padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   body{grid-template-columns:minmax(0,1fr)}
@@ -492,3 +489,38 @@ details:not([open])::details-content{block-size:0}
   .vig .gal-page{width:100%;height:auto;aspect-ratio:210/297}
   .vig .gal-page .page{transform:scale(var(--gal-sc,.2394))}
 }
+
+.reglages [hidden]{display:none!important}
+.profils button img{width:calc(100% + 23px);height:auto;display:block;margin:-9px -10px 7px -13px}
+.raccourcis{display:flex;justify-content:space-between;align-items:center;margin:10px 0 16px}
+.raccourcis a,.raccourcis button{font:600 12px var(--sans);color:var(--c1);text-underline-offset:3px}
+.raccourcis button{border:1px solid #d6d0c2;border-radius:6px;padding:8px;background:#fffdf9;cursor:pointer}
+#horaires fieldset{margin:8px 0;padding:7px;border:1px solid #dfd9cc;border-radius:8px;min-width:0}
+.horaire{display:grid;grid-template-columns:1fr 30% 28%;gap:5px;align-items:center;margin:4px 0;font-size:12px}
+.horaire select{min-width:0;padding:6px 12px 6px 4px;font-size:12px}
+.jour .h.subdivision{border-top-style:dashed}
+.jour:not(.hcol)>.h:not(.subdivision,.premiere){border-top-color:color-mix(in srgb,var(--c1) 10%,var(--ligne))}
+.jour .tete .num{font-variant-numeric:lining-nums tabular-nums;font-weight:600}
+.jour .tete .nom{letter-spacing:.23mm;font-weight:700}
+.jours .tete{padding-top:1.65mm;gap:1.4mm}
+.jours .tete small{letter-spacing:.1mm}
+.jour .repos{background:#e5e6e9}
+.jour .hcol,.jour .h{min-height:0}
+.jour.hcol .h b.complet{font-size:2.2mm}
+.jour.hcol .h s{top:.1mm;transform:none;color:var(--doux);font-size:2.25mm;line-height:1;font-weight:500;font-variant-numeric:tabular-nums}
+[data-a5] .jour .tete .nom{font-size:3mm}
+[data-a5] .jour .h{border-top-width:.3mm}
+[data-a5] .hcol .h{border:0}
+[data-a5] .hcol .h b{font-size:3.3mm}
+[data-a5] .hcol .h s{font-size:2.5mm}
+.standard{display:block;color:var(--c1);text-underline-offset:3px;font-size:13px;font-weight:600;margin:12px 0}
+@media screen{
+  body[data-reliure="spirale"][data-aspect="peigne"] .double::after{
+    width:15mm;margin-left:-7.5mm;
+    background:linear-gradient(to right,#20222a,#454750 35%,#14161d 70%,#2e3037) center/3mm 100% no-repeat,
+      repeating-linear-gradient(to bottom,#202129 0 1mm,#464951 1mm 4mm,#14151a 4mm 5mm,transparent 5mm 14mm);
+  }
+}
+.jour .h .midi{background:var(--teinte)}
+.horaire select:disabled{opacity:.55}
+@media (max-width:360px){.raccourcis{flex-wrap:wrap;gap:6px}}
