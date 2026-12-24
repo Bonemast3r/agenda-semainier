@@ -29,6 +29,13 @@
 <style id="habillage"></style>
 <style id="format-page">@page{size:A4 portrait;margin:0}</style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="35a00c29-b345-40d8-b66e-276396c8cb9a" data-domains="agenda-semainier.vercel.app,bonemast3r.github.io"></script>
+<script>
+// Statistiques Vercel : le script n'existe que sur l'hébergement Vercel, pas sur github.io ni hors ligne
+if(location.hostname==="agenda-semainier.vercel.app"){
+  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};
+  const s=document.createElement("script"); s.defer=true; s.src="/_vercel/insights/script.js"; document.head.append(s);
+}
+</script>
 </head>
 <body data-mobile="apercu">
 
