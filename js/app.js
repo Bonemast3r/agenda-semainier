@@ -188,7 +188,8 @@ function miniMois(ref, lundi){
 
 function bas(lundi){
   const cases=O.weekend==="cases";
-  if(!O.mini && !cases) return "";
+  if(miniEnHaut()) return "";
+  if(!cases && O.rythme==="standard") return O.mini?`<div class="bas">${miniMois(moisRef(lundi),lundi)}<div class="bas-citation">${citationSemaine(lundi)}</div></div>`:citationSemaine(lundi);
   const we=[5,6].map(i=>{const d=plusJours(lundi,i);
     return `<div class="wbox"><div class="we-t"><span class="num">${d.getDate()}</span><span class="nom">${i===5?"Samedi":"Dimanche"}</span>${d.getDate()===1?`<small>${MOIS[d.getMonth()].slice(0,4).toLowerCase()}.</small>`:""}</div>${vacJour(d,i===5,i===5)}<div class="info">${infoJour(d)}</div><div class="we-l"></div></div>`;}).join("");
   return `<div class="bas">${O.mini?miniMois(moisRef(lundi),lundi):""}${cases?`<div class="wes">${we}</div>`:""}</div>`;
@@ -206,7 +207,10 @@ function citationSemaine(lundi){
 }
 
 const lignesNum = k => Array.from({length:k},(_,i)=>`<div class="lc"><em>${i+1}</em></div>`).join("");
-const todoSemaine = () => O.todo ? `<div class="todo"><div><h5>Priorités</h5>${lignesNum(3)}</div><div><h5>À faire</h5>${lignesCase(6)}</div></div>` : "";
+/* Sans week-end, le calendrier monte à côté des tâches : les notes gagnent toute la hauteur libérée. */
+const sansWeekend = () => O.rythme==="standard" && O.weekend==="aucun";
+const miniEnHaut = () => sansWeekend() && O.mini && O.todo;
+const todoSemaine = lundi => O.todo ? `<div class="todo${miniEnHaut()?" avec-mini":""}"><div><h5>Priorités</h5>${lignesNum(3)}</div><div><h5>À faire</h5>${lignesCase(6)}</div>${miniEnHaut()?miniMois(moisRef(lundi),lundi):""}</div>` : "";
 const pageGauche = (n,l) => { if(O.rythme!=="standard") return pageRythme(n,l,false); O.vacActif=semaineAvecVac(l); return page(n,"", enteteSemaine(l)+
   `<div class="jours">${colonneHeures()}${[0,1,2,3].map(i=>colonneJour(plusJours(l,i),JOURS[i],i<3,i===0)).join("")}</div>`); };
 const pageDroite = (n,l) => { if(O.rythme!=="standard") return pageRythme(n,l,true); O.vacActif=semaineAvecVac(l); return page(n,"", enteteSemaine(l)+
@@ -214,7 +218,7 @@ const pageDroite = (n,l) => { if(O.rythme!=="standard") return pageRythme(n,l,tr
   ? `<div class="jours" style="grid-template-columns:7mm repeat(4,1fr)">${colonneHeures()}${colonneJour(plusJours(l,4),"Vendredi",true,true)}${colonneJour(plusJours(l,5),"Samedi",true,false)}${colonneJour(plusJours(l,6),"Dimanche",false,false)}
      <div class="notes etroit" style="grid-column:span 1"><div class="notes-tete">Notes</div><div class="points f-${O.fond}"></div>${citationSemaine(l)}</div></div>`
   : `<div class="jours">${colonneHeures()}${colonneJour(plusJours(l,4),JOURS[4],false,true)}
-     <div class="notes"><div class="notes-tete">Notes</div>${todoSemaine()}<div class="points f-${O.fond}"></div>${citationSemaine(l)}${bas(l)}</div></div>`)); };
+     <div class="notes"><div class="notes-tete">Notes</div>${todoSemaine(l)}<div class="points f-${O.fond}"></div>${sansWeekend()&&!miniEnHaut()?"":citationSemaine(l)}${bas(l)}</div></div>`)); };
 const pageNotes = n => page(n,"",
   `<div class="entete"><span class="sem">Notes</span></div><div class="jours" style="grid-template-columns:1fr"><div class="notes" style="grid-column:1">
    <div class="points f-${O.fond}" style="margin-top:0"></div></div></div>`);

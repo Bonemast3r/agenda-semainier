@@ -339,6 +339,9 @@ details:not([open])::details-content{block-size:0}
 .todo{display:grid;grid-template-columns:1fr 1.5fr;gap:6mm;margin:2.5mm 1mm 0}
 .todo h5{margin:0 0 .5mm;font-size:2.7mm;letter-spacing:.4mm;text-transform:uppercase;font-weight:600;color:var(--c1)}
 .todo .lc{height:7.2mm}
+.todo.avec-mini{grid-template-columns:1fr 1.25fr auto;gap:4mm;align-items:start}
+.todo.avec-mini .mini caption{font-size:3.2mm;padding-bottom:.4mm}
+.bas-citation{flex:1;align-self:end}
 .lc em{font-family:var(--serif);font-style:normal;font-size:4.2mm;color:var(--c2);width:4mm}
 
 /* 3 mois par page : une ligne par jour */
