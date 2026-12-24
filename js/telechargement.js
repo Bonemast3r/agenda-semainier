@@ -47,12 +47,19 @@ function documentPDF(images,largeur,hauteur){
 
 function cahiersPDF(options,n,saisons){
   if(n===1) return [options];
-  const prefixe={2:"S",4:"T",12:"M"}[n];
-  return Array.from({length:n},(_,i)=>({
-    ...options,periode:prefixe+(i+1),anneeCour:"aucune",anneeSuiv:"aucune",
+  // L’année scolaire ne suit pas les trimestres civils : carnets de septembre à août.
+  const scolaire=options.periode==="SC", an=options.annee;
+  const decoupes=scolaire?{
+      2:[["R1",an],["R3",an+1]],
+      4:[["R1",an],["T1",an+1],["T2",an+1],["R2",an+1]],
+      12:Array.from({length:12},(_,i)=>["M"+((i+8)%12+1),i<4?an:an+1])
+    }[n]:Array.from({length:n},(_,i)=>[{2:"S",4:"T",12:"M"}[n]+(i+1),an]);
+  const couvertures=scolaire?["foret","memphis","fleurs70","olivier"]:["memphis","fleurs70","olivier","foret"];
+  return decoupes.map(([periode,annee],i)=>({
+    ...options,periode,annee,anneeCour:"aucune",anneeSuiv:"aucune",
     debut:"mois3",fin:"aucune",objectifs:"aucune",garde:true,carton:"oui",imprime:"tout",
-    origineCycle:new Date(options.annee,0,1),
-    couv:saisons?["memphis","fleurs70","olivier","foret"][Math.floor(i*4/n)]:options.couv
+    origineCycle:new Date(an,scolaire?8:0,1),
+    couv:saisons?couvertures[Math.floor(i*4/n)]:options.couv
   }));
 }
 
@@ -143,25 +150,24 @@ async function dessinerPage(html,style,css,petit,canvas){
 function texteExport(){
   const multi=el("decoupe").value!=="1";
   el("ligneSaison").hidden=!multi;
-  el("libellePDF").textContent=multi?"Télécharger les "+el("decoupe").value+" cahiers en PDF":"Télécharger le PDF";
-  el("mobPrint").textContent=multi?el("decoupe").value+" cahiers":"PDF";
-  el("mobPrint").setAttribute("aria-label",el("libellePDF").textContent);
+  el("libellePDF").textContent=multi?"Télécharger les "+el("decoupe").value+" carnets (PDF)":"Télécharger le PDF";
   el("resumeFormat").hidden=multi;
-  el("detailExport").closest("details").querySelector("summary small").textContent=multi?el("decoupe").selectedOptions[0].textContent+" · année civile":"Semestres, trimestres ou mois";
   el("detailExport").textContent=multi?
-    "Un PDF pour l’année civile, avec des cahiers complets (même en mode intérieur seul) à séparer avant pliage ou reliure. Chaque cahier inclut sa couverture, sa garde et les semaines entières, même à cheval sur deux périodes.":
-    "Les réglages et la sélection de pages en cours seront utilisés.";
+    "Un seul PDF contient tous les carnets de l’année, l’un après l’autre. Chacun a sa couverture. Une semaine à cheval sur deux carnets figure dans les deux.":
+    "Le PDF contient la période choisie, en un seul carnet.";
+  majImpression();
 }
 el("decoupe").onchange=texteExport;
 texteExport();
+proposerCarnets();
 let arretPDF=false;
 el("annulerPDF").onclick=()=>{arretPDF=true;};
 const fenetrePDF=el("mobAidePrint");
 el("fermerPDF").onclick=()=>fenetrePDF.close();
 fenetrePDF.oncancel=e=>{if(el("pdfDirect").disabled){e.preventDefault();arretPDF=true;}};
-el("mobPrint").onclick=()=>el("pdfDirect").click();
 el("pdfDirect").onclick=async()=>{
   synchroniser();
+  track("pdf",{mode:O.mode,periode:O.periode,couv:O.couv,cahiers:el("decoupe").value});
   const n=+el("decoupe").value, sortie=el("progres"), petit=petitLivret(), livret=O.mode==="livret";
   const plans=cahiersPDF({...O},n,el("saisons").checked);
   texteExport();
@@ -193,7 +199,7 @@ el("pdfDirect").onclick=async()=>{
       for(const [i,html] of faces.entries()){
         if(arretPDF) break;
         barre.value=images.length;
-        sortie.textContent=`Cahier ${k+1}/${n} · face ${i+1}/${faces.length}`;
+        sortie.textContent=(n>1?`Carnet ${k+1} sur ${n} · `:"")+`page ${i+1} sur ${faces.length}`;
         const face=[];
         for(const page of html){
           if(arretPDF) break;
@@ -209,7 +215,7 @@ el("pdfDirect").onclick=async()=>{
     a.href=URL.createObjectURL(documentPDF(images,largeur,hauteur));
     a.download="agenda-"+plans[0].annee+"-"+(n===1?plans[0].periode:n+"-cahiers")+"-"+largeur+"mm.pdf";
     a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-    sortie.textContent="PDF créé · "+images.length+" pages."+(n>1?" Pages par cahier : "+limites.join(", "):"");
+    sortie.textContent="PDF créé · "+images.length+" pages."+(n>1?" Pages de chaque carnet : "+limites.join(", "):"");
   }catch(e){
     el("mobPrintLancer").hidden=n!==1;
     sortie.textContent="Création du PDF impossible. Essayez dans Chrome." ;

@@ -28,7 +28,7 @@ function construireTestImpr(){
   </svg>`;
   const blocMarges=`<div class="test-bloc">
     <h3>Comprendre les cadres sur cette feuille</h3>
-    <p>• <b style="color:var(--c2)">Cadre plein (${mm(m)}) :</b> votre marge de sécurité. S'il est coupé sur un bord, passez à <b>13 mm</b> dans <i>Options avancées</i>.</p>
+    <p>• <b style="color:var(--c2)">Cadre plein (${mm(m)}) :</b> votre marge de sécurité. S'il est coupé sur un bord, passez à <b>13 mm</b> dans <i>Marges et qualité</i>.</p>
     <p>• <b style="color:var(--c1)">Bande ${livret?"centrale":"sur le côté"} (${mm(g)}) :</b> zone réservée ${livret?"à la pliure et aux agrafes":"aux trous de la spirale"} (aucun texte important dedans).</p>
     <p>• <b>Pointillé gris (${mm(5)}) :</b> repère proche du bord physique de la feuille.</p>
   </div>`;

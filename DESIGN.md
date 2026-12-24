@@ -17,6 +17,10 @@
 - **Contrôles, labels & micro-texte:** `Hanken Grotesk` (`--sans`), `font-variant-numeric: lining-nums`
 
 ## Architecture de l'interface
-- **Panneau latéral de 332 à 376 px** avec trois onglets fixes, une zone de réglages défilante et les actions d’impression en bas. Sur téléphone, le résumé et les raccourcis précèdent les onglets, avec l’impression dans la barre du bas.
-- **Barre de navigation haute (`.navvue`) :** fond translucide `#f8f6f0` (`blur(8px)`), boutons silencieux sans bordure (actif en `--c1`), pas de page unifié (`.nav-pas`).
+- **Deux écrans seulement :** « Votre agenda est prêt » (modèle, période, tiroirs facultatifs) et « Où allez-vous l’imprimer ? ». Un seul bouton principal, toujours visible en bas du panneau.
+- **Tiroirs :** un seul ouvert à la fois, avec le choix en cours affiché à droite du titre. Tout nouveau réglage va dans un tiroir, jamais à côté du modèle et de la période.
+- **Mots :** ceux d’une personne qui n’a jamais fabriqué d’agenda. Pas de jargon d’impression sans explication.
+- **Panneau latéral de 380 à 440 px** sur ordinateur. Sur téléphone, l’aperçu occupe le haut de l’écran et « Agrandir » l’affiche seul.
+- **Commandes tactiles :** 44 px de haut au minimum, texte de 14 px au minimum.
+- **Aperçu (`.navvue`) :** bascule « Une semaine / La couverture », accès aux autres parties par une liste.
 - **Isolation impression :** toute l'interface est masquée sous `@media print` ; seules les feuilles A4 / planches A3 ou `#testImpr` s'impriment.

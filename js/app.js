@@ -9,6 +9,8 @@ const PERIODES = {
   "SC":["Année scolaire (sept. → août)",8,7]
 };
 MOIS.forEach((nom,i)=>{PERIODES["M"+(i+1)]=[nom,i,i];});
+// Carnets d’une année scolaire : absents de la liste des périodes, voir cahiersPDF.
+const PERIODES_CARNETS={R1:["Septembre à décembre",8,11],R2:["Juillet et août",6,7],R3:["Janvier à août",0,7]};
 const estScolaire = () => O.periode==="SC";
 const anneeFin = () => O.annee + (estScolaire()?1:0);
 const libAnnee = () => estScolaire() ? `${O.annee}–${O.annee+1}` : String(O.annee);
@@ -136,7 +138,7 @@ function annexesDates(premiere){
     const contenu=lignes.slice(i,i+30).map(([date,t])=>`<div class="date-detail"><b>${date}</b><span>${txt(t)}</span></div>`).join("");
     pages.push(n=>page(n,"",`<div class="entete"><span class="sem">Dates personnelles</span><span class="mois">${libAnnee()}</span></div>${contenu}`));
   }
-  bilanDates=`${total} occurrence${total===1?"":"s"} sur la période.`;
+  bilanDates=total?`${total} date${total===1?"":"s"} dans l’agenda.`:"Aucune de ces dates ne tombe dans la période choisie.";
   if(reportees) bilanDates+=` Détail des dates longues, multiples ou masquées ${pages.length===1?"page "+premiere:"pages "+premiere+" à "+(premiere+pages.length-1)}.`;
   return pages;
 }
@@ -544,7 +546,7 @@ function titreSVG({x,y,l,t,couleur,poids=500,famille="sans",ecart=t*.6,ancre="st
   const gauche=ancre==="end"?x+l-total:ancre==="middle"?x+(l-total)/2:x;
   return `<text class="cg-titre" x="${gauche}" y="${y}" font-family="${POLICES[famille].replace(/"/g,"'")}" font-weight="${poids}" font-size="${corps}" letter-spacing="${esp}" fill="${couleur}">${txt(mot)}</text>`;
 }
-const periodeCouv=()=>{ const [nom,m1,m2]=PERIODES[O.periode], n=nom.replace(/ \(.*\)$/,""); if(m1===m2) return n; return estScolaire()?`${n} · ${MOIS[m1]} ${O.annee} — ${MOIS[m2]} ${O.annee+1}`:`${n} · ${MOIS[m1]} — ${MOIS[m2]}`; };
+const periodeCouv=()=>{ const [nom,m1,m2]=PERIODES[O.periode], n=nom.replace(/ \(.*\)$/,""); if(m1===m2||O.periode in PERIODES_CARNETS) return n; return estScolaire()?`${n} · ${MOIS[m1]} ${O.annee} — ${MOIS[m2]} ${O.annee+1}`:`${n} · ${MOIS[m1]} — ${MOIS[m2]}`; };
 const anneeSVG=(x,y,t,l,couleur,famille,poids,extra="")=>
   `<text x="${x}" y="${y}" font-family="${POLICES[famille]}" font-weight="${poids}" font-size="${estScolaire()?(t*0.62).toFixed(1):t}" fill="${couleur}" textLength="${l}" lengthAdjust="spacingAndGlyphs" ${extra}>${libAnneeCourt()}</text>`;
 /* page de couverture dessinée : un SVG plein format, puis les petites lignes de texte */
@@ -1221,7 +1223,7 @@ const MQ_MOB=matchMedia("(max-width:900px)");
 let TOUT=false, BLOC=0, VUS=[0], REPERE={partie:"couv",decalage:0,groupe:false,page:0}, MOB_SIMPLE=true;
 const estMobile=()=>MQ_MOB.matches;
 const apercuIntegre=()=>estMobile()&&document.body.dataset.mobile==="reglages"&&!TOUT;
-const estMobileSimple=()=>apercuIntegre()||(estMobile()&&MOB_SIMPLE&&!TOUT);
+const estMobileSimple=()=>!apercuIntegre()&&estMobile()&&MOB_SIMPLE&&!TOUT;
 const CALENDRIERS=["annee","mois","finMois","finAnnee"];   // montrés avec toutes leurs pages d'un coup
 const blocs=()=>[...el("scene").children];
 const blocDe=i=>Math.max(0,blocs().findIndex(b=>b.querySelector(`[data-i="${i}"]`)));
@@ -1256,17 +1258,7 @@ function montrer(k,i,groupe){
   if(btnMode){ btnMode.textContent=MOB_SIMPLE?"Double":"1 page"; btnMode.hidden=TOUT; }
   el("scene").classList.toggle("plat",!TOUT&&(p==="couv"||p==="dos"));
   REPERE={partie:p,decalage:Math.max(0,i-SECTIONS[p]),groupe:!!groupe,page:i};
-  document.querySelectorAll("[data-partie]").forEach(x=>{
-    const actif=x.dataset.partie===p;
-    x.disabled=SECTIONS[x.dataset.partie]===undefined;
-    x.hidden=x.disabled;
-    x.classList.toggle("actif",actif);
-    if(actif) x.setAttribute("aria-current","page"); else x.removeAttribute("aria-current");
-    if(actif&&estMobile()){
-      const rail=x.parentElement, dx=x.getBoundingClientRect().left-rail.getBoundingClientRect().left;
-      rail.scrollLeft+=Math.min(0,dx-3)+Math.max(0,dx+x.offsetWidth+3-rail.clientWidth);
-    }
-  });
+  majNavigation(p);
   appliquerZoom();
 }
 function precedent(){ if(TOUT) return; if(estMobileSimple()){ if(REPERE.page>0) montrer(blocDe(REPERE.page-1),REPERE.page-1,false); } else if(VUS[0]>0) montrer(VUS[0]-1); }
@@ -1354,27 +1346,24 @@ function majAvisVacances(){
   }
   el("avisAnnee").textContent=avert;
   el("avisAnnee").classList.toggle("alerte",!!avert);
-  el("etatVac").textContent=!O.vacances?"":!zones.length?"Cochez au moins une zone pour afficher les vacances.":STATUT_VAC+" "+avert;
-  el("etatVac").classList.toggle("alerte",!!avert||(O.vacances&&!zones.length));
+  el("etatVac").textContent=!O.vacances?"":!zones.length?"":avert;
+  el("etatVac").title=STATUT_VAC;
+  el("etatVac").classList.toggle("alerte",!!avert);
 }
 function majCalendriers(){
   const [,m1,m2]=PERIODES[O.periode], scol=estScolaire();
   const anCur=libAnnee(), anNext=scol?`${O.annee+1}–${O.annee+2}`:String(O.annee+1);
-  [...el("annee").options].forEach(o=>{ const a=+o.value; o.textContent=scol?`${a}–${a+1}`:String(a); });
+  [...el("annee").options].forEach(o=>{ const a=+o.value; o.textContent=scol?`Septembre ${a} à août ${a+1}`:String(a); });
   const plage=(a,b)=>a===b?MOIS[a]:`${MOIS[a]} → ${MOIS[b].toLowerCase()}`;
   Object.assign(NOMS,{annee:`Année ${anCur}`,mois:plage(m1,m2),finMois:m2<11?plage(m2+1,11):"Reste de l'année",finAnnee:`Année ${anNext}`});
-  document.querySelectorAll("[data-partie]").forEach(b=>b.textContent=NOMS[b.dataset.partie]);
-  document.querySelector('[data-partie="garde"]').hidden=!O.garde;
   el("lblCour").textContent=`Vue annuelle ${anCur}`;
   el("lblSuiv").textContent=`Vue annuelle ${anNext}`;
   const entiere=O.periode==="A"||scol, double=O.anneeCour!=="aucune";
   if(entiere&&double) NOMS.mois=`${anCur}, 2e vue`;
-  document.querySelector('[data-partie="mois"]').textContent=NOMS.mois;
   el("lblDebut").textContent=entiere?`Mois détaillés ${anCur}`:NOMS.mois;
   el("lblFin").textContent=NOMS.finMois;
   const rest=moisSuivants().length;
   el("calFin").hidden=!rest;
-  document.querySelector('[data-partie="finMois"]').hidden=!rest;
   el("aideDebut").textContent=double?"En plus de la vue annuelle":"Les mois de la période choisie";
   el("aideFin").textContent="Les mois restants de "+O.annee;
   majAvisVacances();
@@ -1444,7 +1433,6 @@ function cibler(id,avecRepere=true){
       if(autre!==undefined) montrer(BLOC,autre,false);
     }
   }
-  if(estMobile()&&document.body.dataset.mobile==="reglages") document.querySelector('[data-mob="apercu"]')?.classList.add("modif");
   // Un seul exemple, sauf pour les deux colonnes du week-end.
   if(!avecRepere||!quoi||TOUT||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const support=estMobileSimple()?el("scene").querySelector(".p-vue"):visibles()[0];
@@ -1469,7 +1457,7 @@ function appliquerZoom(){
   const pw=(simple?210:el("scene").classList.contains("plat")?226:420)*96/25.4, ph=297*96/25.4, ecart=mob?16:30;
   const barBas=mob?(document.querySelector(".mob-bar")?.offsetHeight||64):0;
   const W=Math.max(120,(el("scene").parentElement.clientWidth||innerWidth)-(mob?16:40));
-  const H=apercuIntegre()?el("scene").parentElement.clientHeight-20:TOUT?Infinity:Math.max(180,innerHeight-el("navvue").offsetHeight-barBas-(mob?24:60));
+  const H=apercuIntegre()?el("scene").parentElement.clientHeight-el("navvue").offsetHeight-14:TOUT?Infinity:Math.max(180,innerHeight-el("navvue").offsetHeight-barBas-(mob?24:60));
   const n=TOUT?1:VUS.length;
   let fit=0;
   for(let col=1;col<=Math.min(3,n);col++){
@@ -1492,6 +1480,7 @@ addEventListener("resize",()=>{
 function lireOptions(){
   O={}; IDS_LISTES.forEach(id=>O[id]=el(id).value); IDS_COCHES.forEach(id=>O[id]=el(id).checked); IDS_TEXTES.forEach(id=>O[id]=el(id).value);
   O.demi=el("demi").checked=O.pas==="30";
+  O.vacances=el("vacances").checked=O.zA||O.zB||O.zC;
   O.annee=+O.annee; O.h1=+O.h1; O.h2=+O.h2; O.p1=+O.p1; O.p2=+O.p2;
   if(O.h2<=O.h1){ O.h2=O.h1+1; el("h2").value=O.h2; }
   if(O.p2<=O.p1){ O.p2=O.p1+1; el("p2").value=O.p2; }
@@ -1500,10 +1489,10 @@ function lireOptions(){
 function memoriser(){
   try{
     const {vacActif,...reglages}=O;
-    localStorage.setItem("agenda-options-v2",JSON.stringify({...reglages,coinVersion:1,dernierWeekend}));
+    localStorage.setItem("agenda-options-v2",JSON.stringify({...reglages,coinVersion:1}));
     el("avisStockage").textContent="";
   }catch(e){
-    el("avisStockage").textContent="Enregistrement local impossible. Utilisez la sauvegarde privée dans Style → Mes réglages.";
+    el("avisStockage").textContent="Enregistrement local impossible. Utilisez la l’enregistrement dans un fichier, dans « Enregistrer mes choix ».";
   }
 }
 let AVIS_IMAGE_PERSO="";
@@ -1512,31 +1501,14 @@ function majFondPerso(){
   memoriser();
   el("habillage").textContent=`.scene,#testImpr{${habillage(O.couv,O.theme)}${fondPages(O.couv)}}`;
   el("avisFond").textContent=O.papier==="perso"&&clarte(O.fondCouleur)<.6?"Couleur foncée : ce que vous écrirez dessus se lira mal.":"";
-  if(estMobile()&&document.body.dataset.mobile==="reglages") document.querySelector('[data-mob="apercu"]')?.classList.add("modif");
 }
-
-// Le format enregistré reste cases / colonnes / aucun pour les anciens profils.
-let dernierWeekend="cases";
-el("afficherWeekend").addEventListener("change",e=>{
-  el("weekend").value=e.target.checked?dernierWeekend:"aucun";
-  el("weekend").dispatchEvent(new Event("change",{bubbles:true}));
-});
 
 function rendre(){
   lireOptions();
   reglerHoraires(O);
   el("standardSemaine").hidden=O.rythme!=="standard";
-  const afficherWeekend=O.weekend!=="aucun";
-  if(afficherWeekend) dernierWeekend=O.weekend;
-  el("afficherWeekend").checked=afficherWeekend;
-  el("dispositionWeekend").hidden=!afficherWeekend;
-  el("infoWeekend").textContent=O.weekend==="colonnes"
-    ?"Les notes occupent une colonne. Les priorités, les tâches et le mini-calendrier sont masqués."
-    :afficherWeekend?"":"Du lundi au vendredi, avec plus de place pour les notes.";
-  el("zA").closest(".zones").hidden=!O.vacances;
   el("vacLettres").closest("label").hidden=!O.vacances||zonesChoisies().length<2;
   el("pauseHeures").hidden=!O.pause;
-  el("resumeHeures").textContent=(O.rythme==="standard"?O.h1+" h – "+O.h2+" h":el("rythme").selectedOptions[0].textContent)+" · "+O.pas+" min"+(O.rythme==="standard"?(O.weekend==="aucun"?" · lun–ven":" · lun–dim"):"");
   document.querySelectorAll("[data-profil]").forEach(b=>{
     const profil=PROFILS[b.dataset.profil];
     const actif=O.rythme==="standard"&&+O.pas===(profil.demi?30:60)
@@ -1559,14 +1531,14 @@ function rendre(){
   el("retirerPhoto").hidden=!IMAGE_PERSO;
   const weCol=O.weekend==="colonnes"||O.rythme!=="standard";
   el("todo").disabled=weCol; el("mini").disabled=weCol;
-  el("aideWe").textContent=weCol?"Pour afficher ces deux options, choisissez le même horaire chaque jour et placez le week-end sous les notes ou masquez-le.":"";
+  el("aideWe").textContent=weCol?"Ces deux options demandent les mêmes horaires chaque jour, avec un week-end en petit ou sans week-end.":"";
   const indexerPage=(h,i)=>h.replace("<section ",`<section data-i="${i}" `);
   const p=construire().map(indexerPage), N=p.length;
   afficherReliure(N);
-  el("ouvrirGalerie").textContent=`${el("couv").selectedOptions[0].textContent} — changer…`;
+  el("ouvrirGalerie").textContent="Changer de couverture";
   const dp=parseDatesPerso(O.datesPerso||"");
   const erreurs=dp.err?`Ligne${dp.err>1?"s":""} ${dp.erreurs.slice(0,8).join(", ")}${dp.err>8?"…":""} ignorée${dp.err>1?"s":""}. Utilisez JJ/MM ou JJ/MM/AAAA suivi du texte.`:"";
-  el("avisDatesPerso").textContent=[bilanDates,erreurs].filter(Boolean).join(" ")||"Une date par ligne. JJ/MM pour chaque année, JJ/MM/AAAA pour une date unique, puis le texte.";
+  el("avisDatesPerso").textContent=[bilanDates,erreurs].filter(Boolean).join(" ");
   el("avisDatesPerso").classList.toggle("alerte",!!dp.err);
   el("avisCouv").textContent=IMAGES_ABSENTES.has(O.couv)?"Cette image de couverture ne se charge pas ici : « Grand disque » est affichée à sa place. Votre choix est conservé."
     :O.couv in ANNEE_IMAGE?"Cette image contient déjà son texte : titre, nom et période n'y sont pas ajoutés."+((estScolaire()||ANNEE_IMAGE[O.couv]!==O.annee)?` Elle affiche « ${ANNEE_IMAGE[O.couv]} », pas ${libAnnee()}.`:"")
@@ -1585,8 +1557,6 @@ function rendre(){
   }
   const btnTest=el("imprimerTest");
   if(btnTest){
-    btnTest.classList.toggle("recommande",O.mode==="livret");
-    btnTest.textContent="Feuille de test";
     btnTest.title=O.mode==="livret"?"Essai conseillé avant de lancer le livret":"Imprimer une feuille de contrôle";
   }
   // doubles pages telles qu'on les lit ; en livret, l'aperçu ciblé les garde et les feuilles A3 attendent l'impression à part
@@ -1633,6 +1603,7 @@ function rendre(){
   ].filter(Boolean).join(" ");
   const d=SECTIONS[REPERE.partie];
   const i=Math.min(N-1,d===undefined?REPERE.page:d+REPERE.decalage);
+  majInterface();
   montrer(blocDe(i),i,d!==undefined&&REPERE.groupe);
 }
 
@@ -1699,6 +1670,8 @@ async function chargerVacances(){
 /* ============ Initialisation ============ */
 for(let a=2026;a<=2040;a++) el("annee").add(new Option(a,a,false,a===2027));
 for(const [k,v] of Object.entries(PERIODES)) el("periode").add(new Option(v[0],k,false,k==="A"));
+Object.assign(PERIODES,PERIODES_CARNETS);
+installerInterface();
 for(let h=5;h<=11;h++) el("h1").add(new Option(h+" h",h,false,h===8));
 for(let h=17;h<=23;h++) el("h2").add(new Option(h+" h",h,false,h===19));
 for(let h=11;h<=13;h++) el("p1").add(new Option(h+" h",h,false,h===12));
@@ -1719,16 +1692,17 @@ function appliquer(s){
   IDS_LISTES.forEach(id=>{ if(s[id]!=null && [...el(id).options].some(o=>o.value===String(s[id]))) el(id).value=s[id]; });
   IDS_COCHES.forEach(id=>{ if(typeof s[id]==="boolean") el(id).checked=s[id]; });
   IDS_TEXTES.forEach(id=>{ if(typeof s[id]==="string") el(id).value=s[id]; });
+  // Les vacances sont affichées dès qu’une zone est cochée. Les anciens réglages les coupaient à part.
+  if(s.vacances===false) ["zA","zB","zC"].forEach(id=>{ el(id).checked=false; });
 }
 try{
   const s=JSON.parse(localStorage.getItem("agenda-options-v2")||"null");
   // L'ancien état automatique enregistrait false même sans intervention.
   // Seule la session courante est migrée, jamais les modèles ou imports.
-  if(s?.dernierWeekend==="colonnes") dernierWeekend="colonnes";
   if(s&&s.coinVersion===undefined) s.coin=true;
   if(s&&s.theme==="marine"&&!localStorage.getItem("agenda-maj-habillage")) s.theme="auto";   // « Marine » était la valeur d'office
   if(s&&s.onglets==="non"&&!localStorage.getItem("agenda-maj-reperes")) s.onglets="marge";   // une seule fois : un « Aucun » choisi ensuite est gardé
-  appliquer(s);
+  appliquer(s||PROFILS.famille);   // premier passage : un agenda déjà prêt
   localStorage.setItem("agenda-maj-reperes","1");
   localStorage.setItem("agenda-maj-habillage","1");
 }catch(e){}
@@ -1755,7 +1729,7 @@ function majPresets(choix){
 }
 el("preset").addEventListener("change",e=>{ el("pret").hidden=true; const l=lirePresets(), n=e.target.value; if(n&&Object.hasOwn(l,n)){ synchroniser(); utiliserPeriodeAffichee(); appliquer(l[n]); majPresets(n); rendre(); allerPage(0); } });
 el("presSave").addEventListener("click",()=>{
-  const n=(prompt("Nom de ces réglages (ex. : Agenda travail)")||"").trim();
+  const n=(prompt("Nom de cet agenda (ex. : Travail)")||"").trim();
   if(!n) return;
   const l=lirePresets();
   if(Object.hasOwn(l,n) && !confirm(`« ${n} » existe déjà. Le remplacer ?`)) return;
@@ -1764,8 +1738,8 @@ el("presSave").addEventListener("click",()=>{
   if(ecrirePresets({...l,[n]:O})) majPresets(n);
 });
 el("presDel").addEventListener("click",()=>{
-  const n=el("preset").value; if(!n) return alert("Choisissez d'abord des réglages dans la liste.");
-  if(!confirm(`Supprimer les réglages « ${n} » ? Cette action est définitive.`)) return;
+  const n=el("preset").value; if(!n) return alert("Choisissez d’abord un agenda dans la liste.");
+  if(!confirm(`Supprimer « ${n} » ? Cette action est définitive.`)) return;
   const l=lirePresets(); delete l[n]; if(ecrirePresets(l)) majPresets();
 });
 const track=(nom,data)=>{ try{ window.umami?.track?.(nom,data); }catch(e){} };
@@ -1956,6 +1930,7 @@ function modifie(){
   if(["periode","imprime","carton"].includes(id)) utiliserPeriodeAffichee();
   if(id==="zoom"){lireOptions();memoriser();appliquerZoom();return;}
   rendre(); cibler(id);
+  if(["periode","carton","mode","formatLivret"].includes(id)) proposerCarnets();
 }));
 let DEBOUNCE_TXT=0;
 function synchroniser(){
@@ -1973,12 +1948,6 @@ el("fondCouleur").addEventListener("input",()=>{
   if(REPERE.partie!=="semaine") cibler("fondCouleur");
 });
 let profilPrecedent=null, decoupePrecedente=null;
-el("voirSemaine").onclick=()=>{
-  synchroniser();
-  if(TOUT){TOUT=false;rendre();}
-  allerPage(SECTIONS.semaine);
-  if(estMobile()) document.querySelector('[data-mob="apercu"]').click();
-};
 function utiliserPeriodeAffichee(){
   el("decoupe").value="1";
   el("decoupe").dispatchEvent(new Event("change"));
@@ -2014,7 +1983,7 @@ document.querySelectorAll("[data-profil]").forEach(b=>b.addEventListener("click"
   const p=PROFILS[b.dataset.profil]; if(!p) return;
   el("pret").hidden=el("annee").value!=="2027";
   el("pret").href="exemples/"+b.dataset.profil+".pdf";
-  el("pret").textContent="↓ "+b.dataset.nom+" 2027 · PDF A4 sans personnalisation";
+  el("pret").textContent="Télécharger l’agenda "+b.dataset.nom+" 2027 tout prêt (PDF)";
   track("profil",{nom:b.dataset.profil});
   synchroniser(); lireOptions(); profilPrecedent={...O}; decoupePrecedente=null;
   appliquer(p); majPresets(); rendre(); allerPage(0);
@@ -2023,9 +1992,7 @@ document.querySelectorAll("[data-profil]").forEach(b=>b.addEventListener("click"
 document.querySelectorAll("[data-mob]").forEach(b=>b.addEventListener("click",()=>{
   const v=b.dataset.mob;
   document.body.dataset.mobile=v;
-  document.querySelectorAll("[data-mob]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.mob===v));
   if(v==="reglages"&&TOUT){TOUT=false;rendre();}
-  b.classList.remove("modif");
   window.scrollTo(0,0);
   montrer(BLOC,REPERE.page,REPERE.groupe);
 }));
@@ -2044,68 +2011,14 @@ el("scene").addEventListener("touchend",e=>{
   const dx=e.changedTouches[0].clientX-TX, dy=e.changedTouches[0].clientY-TY;
   if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.4){ if(dx<0) suivant(); else precedent(); }
 },{passive:true});
-document.querySelectorAll("[data-partie]").forEach(b=>b.addEventListener("click",()=>{ el("msg").textContent=""; allerPage(SECTIONS[b.dataset.partie]); }));
-const ongletsReglages=[...document.querySelectorAll('.onglets-reglages [role="tab"]')];
-function activerOnglet(tab){
-  document.querySelector(".options").scrollTop=0;
-  ongletsReglages.forEach(t=>{
-    const actif=t===tab;
-    t.setAttribute("aria-selected",String(actif));
-    t.tabIndex=actif?0:-1;
-    const panel=el(t.getAttribute("aria-controls"));
-    if(panel) panel.hidden=!actif;
-  });
-  const etape=tab.dataset.tab;
-  const [conseil,suite]={
-    style:["Choisissez un modèle","Configurer la semaine →"],
-    contenu:["Ajustez votre semaine","Mon format →"],
-    impression:["Vérifiez le format","Voir l’agenda"]
-  }[etape];
-  el("conseilEtape").textContent=conseil;
-  el("etapeSuivante").textContent=suite;
-  if(!TOUT&&etape==="contenu") allerPage(SECTIONS.semaine);
-  if(!TOUT&&etape==="style") allerPage(0);
-}
-el("etapeSuivante").onclick=()=>{
-  const actif=ongletsReglages.findIndex(t=>t.getAttribute("aria-selected")==="true");
-  if(actif===2){
-    if(TOUT){TOUT=false;rendre();}
-    if(estMobile()) document.querySelector('[data-mob="apercu"]').click();
-    allerPage(0);
-    el("suiv").focus({preventScroll:true});
-    return;
-  }
-  if(actif===0) el("maSemaine").open=true;
-  const prochain=ongletsReglages[actif+1];
-  activerOnglet(prochain);
-  prochain.focus({preventScroll:true});
-};
-for(const id of ["personnaliser","maSemaine","mesNotes","mesCalendriers"]){
-  el(id).addEventListener("toggle",()=>{
-    if(!el(id).open||TOUT||el(id).closest(".tab-panel").hidden) return;
-    if(id==="personnaliser") allerPage(0);
-    if(id==="maSemaine") allerPage(SECTIONS.semaine);
-    if(id==="mesNotes") allerPage(SECTIONS.semaine+1);
-    if(id==="mesCalendriers") allerPage(SECTIONS.annee??SECTIONS.mois??SECTIONS.finAnnee??SECTIONS.semaine);
-  });
-}
-ongletsReglages.forEach((tab,idx)=>{
-  tab.addEventListener("click",()=>activerOnglet(tab));
-  tab.addEventListener("keydown",e=>{
-    if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) return;
-    e.preventDefault();
-    const next=e.key==="Home"?ongletsReglages[0]:e.key==="End"?ongletsReglages.at(-1):ongletsReglages[(idx+(e.key==="ArrowRight"?1:-1)+ongletsReglages.length)%ongletsReglages.length];
-    activerOnglet(next); next.focus();
-  });
-});
 el("prec").addEventListener("click",precedent);
 el("suiv").addEventListener("click",suivant);
 el("scene").addEventListener("click",e=>{ if(TOUT||VUS.length<2) return; const k=blocs().findIndex(b=>b.contains(e.target)); if(k>=0) montrer(k); });
 el("tout").addEventListener("click",()=>{ TOUT=!TOUT;  rendre(); if(TOUT) blocs()[BLOC].scrollIntoView({block:"center"}); else window.scrollTo(0,0); });
 addEventListener("keydown",e=>{ if(TOUT||el("galerie").open||/INPUT|SELECT|TEXTAREA|BUTTON|SUMMARY/.test(e.target.tagName)||e.target.closest(".choix, dialog")) return; if(e.key==="ArrowLeft") precedent(); if(e.key==="ArrowRight") suivant(); });
 el("reinit").addEventListener("click",()=>{
-  if(!confirm("Revenir aux réglages d'origine ? Vos choix actuels et votre image personnelle seront effacés.")) return;
-  try{ localStorage.removeItem("agenda-options-v2"); localStorage.removeItem("agenda-image"); }catch(e){}
+  if(!confirm("Tout remettre comme au début ? Vos choix actuels et votre image personnelle seront effacés.")) return;
+  try{ localStorage.removeItem("agenda-options-v2"); localStorage.removeItem("agenda-image"); localStorage.removeItem("agenda-lieu"); }catch(e){}
   location.reload();
 });
 el("imprimer").addEventListener("click",()=>{ imprimerAgenda(); });

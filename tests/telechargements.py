@@ -1,4 +1,5 @@
 """Téléchargements réels avec Chrome, hors ligne et sur une origine simulée."""
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import urlparse
@@ -20,7 +21,7 @@ def servir(route):
 
 def verifier():
     with sync_playwright() as pw, TemporaryDirectory() as tmp:
-        browser = pw.chromium.launch(channel="chrome")
+        browser = pw.chromium.launch(**({"executable_path":os.environ["CHROME"]} if os.getenv("CHROME") else {"channel":"chrome"}))
         for local in (True, False):
             p = browser.new_page()
             erreurs = []
@@ -29,13 +30,11 @@ def verifier():
             p.goto((ROOT/"index.html").as_uri() if local else "http://agenda.test/index.html")
             for largeur in [1440, 390, 320]:
                 p.set_viewport_size(dict(width=largeur, height=850))
-                if largeur <= 390:
-                    p.locator('[data-mob="reglages"]').click()
-                for onglet in ["contenu","impression","style"]:
-                    p.locator("#tab-"+onglet).click()
-                    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth"), (largeur,onglet)
-            p.click("#tab-impression")
-            p.click("#exportRapide summary")
+                for ecran in ["imprimer","agenda"]:
+                    p.click("#allerImprimer" if ecran=="imprimer" else "#retourAgenda")
+                    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth"), (largeur,ecran)
+            p.click("#allerImprimer")
+            p.click("#exportRapide>summary")
             p.locator("#memphis").click()
             if local:
                 p.evaluate('appliquer({couv:"folk",formatLivret:"A5",contraste:true}); rendre()')
@@ -46,7 +45,7 @@ def verifier():
                 p.set_viewport_size(dict(width=1440,height=900))
             avant = p.evaluate('localStorage.getItem("agenda-options-v2")')
             with p.expect_download(timeout=300000) as transfert:
-                p.click("#pdfDirect" if local else "#mobPrint")
+                p.click("#pdfDirect")
             p.click("#fermerPDF")
             assert not p.is_visible("#mobAidePrint")
             chemin = Path(tmp)/"sortie.pdf"
