@@ -2,7 +2,7 @@
 
 Composez votre agenda sur mesure de **2026 à 2040**, visualisez chaque page en direct, puis imprimez-le ou enregistrez-le en PDF — **gratuit et sans compte**. Imposition automatique en **livret A3 plié** ou en **pages A4 pour reliure spirale**, avec grille horaire **par demi-heures (`:30`)**.
 
-👉 **[Ouvrir le générateur d'agenda en ligne](https://bonemast3r.github.io/agenda-semainier/)**
+👉 **[Ouvrir le générateur d'agenda en ligne](https://agenda-semainier.vercel.app/)**
 
 ![Double page de semaine, avec la reliure spirale simulée](captures/semaine.png)
 
